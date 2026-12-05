@@ -1,28 +1,20 @@
-# Simple workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
+name: Deploy hardened DodgyCheck to Pages
 
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
   deploy:
     environment:
       name: github-pages
@@ -31,13 +23,35 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
+
+      - name: Bundle self-hosted pinned OCR engine
+        run: |
+          mkdir -p _site/vendor/tesseract/core _site/vendor/tesseract/lang
+          cp index.html sw.js _site/
+          [ -f manifest.json ] && cp manifest.json _site/ || true
+          npm install --no-save --ignore-scripts tesseract.js@5.1.1 tesseract.js-core@5.1.1 @tesseract.js-data/eng@1.0.0
+          cp node_modules/tesseract.js/dist/tesseract.min.js _site/vendor/tesseract/
+          cp node_modules/tesseract.js/dist/worker.min.js _site/vendor/tesseract/
+          cp node_modules/tesseract.js-core/tesseract-core*.wasm* _site/vendor/tesseract/core/
+          cp node_modules/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz _site/vendor/tesseract/lang/
+
+      - name: AegisCore-Lite Deploy Security Gate
+        run: |
+          grep -q 'http-equiv="Content-Security-Policy"' _site/index.html
+          grep -q 'name="referrer" content="no-referrer"' _site/index.html
+          if grep -Eqi 'cdn\.jsdelivr\.net|unpkg\.com|tessdata\.projectnaptha\.com' _site/index.html _site/sw.js; then
+            echo "Blocked: external CDN URL detected in production bundle."
+            exit 1
+          fi
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: '.'
+          path: '_site'
+
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4
