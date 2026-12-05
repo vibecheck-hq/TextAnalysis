@@ -709,15 +709,45 @@
       border-width: 1.5px;
     }
 
+    .msg-card.ignored-card {
+      background-color: #151920;
+      border: 1px dashed #334054;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ignored-text {
+      flex: 1 1 200px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .ignored-label {
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+
     .msg-header {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       margin-bottom: 6px;
       font-size: 0.84rem;
       color: var(--text-muted);
+    }
+
+    .msg-header-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
     }
 
     .msg-sender {
@@ -728,6 +758,23 @@
     .msg-time {
       font-size: 0.78rem;
       color: #7c8798;
+    }
+
+    .msg-toggle-btn {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 4px 10px;
+      min-height: 30px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .msg-toggle-btn:hover {
+      color: #ffffff;
+      border-color: #4b5a73;
     }
 
     .msg-body {
@@ -1217,7 +1264,7 @@
           </div>
           <p class="summary-verdict-line" id="summaryVerdictLine"></p>
           <p class="summary-filter-tag" id="summaryFilterTag"></p>
-          <p class="summary-note">These are warning signs of a lie, not 100% proof. Tap any item below for psychology and details.</p>
+          <p class="summary-note">These are warning signs of a lie, not 100% proof. Tap any card below for psychology and details.</p>
         </div>
 
         <!-- Simple Legend & Filters -->
@@ -1316,7 +1363,6 @@
         }
       };
 
-      // Sub-type explanations so every expandable box gives tailored Psychology + Technical insight
       const SUBTYPE_INFO = {
         truth_oath: {
           psych: "When someone is being truthful, they assume you will believe the facts on their own. Adding dramatic oaths or promises is often a subconscious attempt to force trust when the person knows their story is shaky.",
@@ -1559,7 +1605,6 @@
 
       function getSentenceContext(fullText, start, end) {
         const clean = fullText.replace(/\s+/g, " ");
-        // Approximate snippet around the match
         const pad = 34;
         const left = Math.max(0, start - pad);
         const right = Math.min(fullText.length, end + pad);
@@ -1629,7 +1674,6 @@
          4. SCREENSHOT MANAGER + CHAT APP / BUBBLE SIDE / MEDIA CONTROLS
          ====================================================================== */
       const MAX_SHOTS = 5;
-      // Each shot: { id, file, url, ocrCache: { skip: null, include: null } }
       let screenshots = [];
       let nextShotId = 1;
       let tesseractLoadPromise = null;
@@ -1743,9 +1787,7 @@
       });
 
       document.querySelectorAll('input[name="chatApp"], input[name="targetSide"], input[name="mediaMode"]').forEach(function (inp) {
-        inp.addEventListener("change", function () {
-          syncModeUI();
-        });
+        inp.addEventListener("change", syncModeUI);
       });
 
       mainInput.addEventListener("input", function () {
@@ -1900,7 +1942,7 @@
       });
 
       /* ======================================================================
-         5. IMAGE PREPROCESSING, MEDIA MASKING & BUBBLE-SIDE OCR ENGINE
+         5. IMAGE PREPROCESSING, MEDIA/QR NOISE FILTERING & BUBBLE-SIDE OCR
          ====================================================================== */
       function loadTesseract() {
         if (window.Tesseract) return Promise.resolve(window.Tesseract);
@@ -1937,14 +1979,11 @@
         });
       }
 
-      // Prepares a cropped chat canvas (strips phone top bar / bottom input bar on full screenshots)
-      // and optionally masks out rich-color photo/media regions when skipMedia is true.
       async function prepareShotCanvas(shotUrl, skipMedia) {
         const img = await loadImageFromURL(shotUrl);
         const natW = img.naturalWidth || img.width;
         const natH = img.naturalHeight || img.height;
 
-        // If full portrait screenshot, trim top status/contact header & bottom input bar
         const aspect = natH / Math.max(1, natW);
         let cropTop = 0;
         let cropBottom = 0;
@@ -1959,14 +1998,12 @@
         const outW = Math.max(1, Math.round(natW * scale));
         const outH = Math.max(1, Math.round(srcH * scale));
 
-        // Original cropped canvas (kept intact for accurate bubble color sampling)
         const origCanvas = document.createElement("canvas");
         origCanvas.width = outW;
         origCanvas.height = outH;
         const origCtx = origCanvas.getContext("2d", { willReadFrequently: true });
         origCtx.drawImage(img, 0, cropTop, natW, srcH, 0, 0, outW, outH);
 
-        // OCR canvas (may have photo/media blocks masked out when skipMedia is enabled)
         const ocrCanvas = document.createElement("canvas");
         ocrCanvas.width = outW;
         ocrCanvas.height = outH;
@@ -1980,8 +2017,6 @@
         return { origCtx: origCtx, ocrCanvas: ocrCanvas, width: outW, height: outH };
       }
 
-      // Detects rich-color photo tiles (many distinct quantized colors, unlike 2-tone chat text bubbles)
-      // and masks contiguous photo blocks so OCR ignores selfies/images inside chats.
       function maskMediaBlocks(ctx, w, h) {
         const imgData = ctx.getImageData(0, 0, w, h);
         const data = imgData.data;
@@ -1991,7 +2026,6 @@
         const rows = Math.ceil(h / tile);
         const isPhotoTile = new Uint8Array(cols * rows);
 
-        // Sample chat wallpaper color near top-left margin for clean fill
         const bgR = data[4 * 4] || 235;
         const bgG = data[4 * 4 + 1] || 230;
         const bgB = data[4 * 4 + 2] || 222;
@@ -2014,7 +2048,6 @@
                 const G = data[idx + 1];
                 const B = data[idx + 2];
 
-                // 4-bit quantization per channel (16 levels)
                 const key = ((R >> 4) << 8) | ((G >> 4) << 4) | (B >> 4);
                 buckets[key] = (buckets[key] || 0) + 1;
                 count++;
@@ -2022,7 +2055,6 @@
                 const maxC = Math.max(R, G, B);
                 const minC = Math.min(R, G, B);
                 const spread = maxC - minC;
-                // Warm/skin/red/orange/strong colors that are not WhatsApp green or SMS blue
                 if (spread > 38 && !(G > R + 8 && G > B + 6) && !(B > R + 15 && B > G)) {
                   saturatedNonBubble++;
                 }
@@ -2034,14 +2066,12 @@
             const top2Coverage = ((counts[0] || 0) + (counts[1] || 0)) / count;
             const uniqueBuckets = counts.length;
 
-            // Text bubbles are flat (top 2 colors cover >70% of pixels). Photos have rich gradients.
             if ((top2Coverage < 0.48 && uniqueBuckets >= 12) || (saturatedNonBubble / count > 0.35 && uniqueBuckets >= 8)) {
               isPhotoTile[r * cols + c] = 1;
             }
           }
         }
 
-        // Connected-component check: only mask clusters of >= 6 photo tiles (avoids tiny emoji/icons)
         const visited = new Uint8Array(cols * rows);
         ctx.fillStyle = "rgb(" + bgR + "," + bgG + "," + bgB + ")";
 
@@ -2090,7 +2120,6 @@
         }
       }
 
-      // Samples the dominant background pixel color around an OCR line's bounding box
       function sampleLineBgColor(ctx, bbox, w, h) {
         const padX = Math.max(4, Math.round((bbox.x1 - bbox.x0) * 0.04));
         const padY = 4;
@@ -2102,9 +2131,7 @@
         const rh = Math.max(1, y1 - y0);
 
         const data = ctx.getImageData(x0, y0, rw, rh).data;
-        // Bucket colors to find the modal (most frequent) pixel — always the bubble background, not the thin text strokes
         const buckets = Object.create(null);
-        let bestKey = "";
         let bestCount = 0;
         let bestRGB = [240, 240, 240];
 
@@ -2117,10 +2144,7 @@
             const R = data[idx];
             const G = data[idx + 1];
             const B = data[idx + 2];
-            const qR = R & 0xf0;
-            const qG = G & 0xf0;
-            const qB = B & 0xf0;
-            const key = qR + "," + qG + "," + qB;
+            const key = (R & 0xf0) + "," + (G & 0xf0) + "," + (B & 0xf0);
             const entry = buckets[key] || { count: 0, rSum: 0, gSum: 0, bSum: 0 };
             entry.count++;
             entry.rSum += R;
@@ -2129,7 +2153,6 @@
             buckets[key] = entry;
             if (entry.count > bestCount) {
               bestCount = entry.count;
-              bestKey = key;
               bestRGB = [
                 Math.round(entry.rSum / entry.count),
                 Math.round(entry.gSum / entry.count),
@@ -2140,14 +2163,11 @@
         }
 
         const r = bestRGB[0], g = bestRGB[1], b = bestRGB[2];
-        // WhatsApp right bubbles: light green (#d9fdd3 / #e7ffdb) or dark teal-green (#005c4b / #054640)
         const isGreen = (g >= r + 7 && g >= b + 6) || (g >= r + 12 && r < 45 && g > 50);
-        // SMS right bubbles: blue (#0b84fe / #1a73e8 / #d3e3fd / #2563eb)
         const isBlue = (b >= r + 14 && b >= g + 3);
         return { r: r, g: g, b: b, isGreen: isGreen, isBlue: isBlue };
       }
 
-      // Extracts line objects with bounding boxes from Tesseract.js v5 output
       function extractOcrLines(data) {
         const lines = [];
         if (data && Array.isArray(data.lines) && data.lines.length > 0) {
@@ -2165,23 +2185,101 @@
         return lines;
       }
 
-      const SYSTEM_MEDIA_RE = /^(aud-\d|img-\d|vid-\d|ptt-\d|doc-\d|missed (video|voice) call|video call|voice call|answered on other device|tap to call back|tap to load preview|tap to download|forwarded|this message was deleted|you deleted this message|read more|no answer|sticker|gif|photo|\+\s*\d{1,2})$/i;
+      // System / Call / UI noise regexes (substring-safe so OCR stray chars don't bypass them)
+      const SYSTEM_UI_LINE_RE = /(\b(missed\s+)?(video|voice)\s+call\b|\banswered\s+on\s+other\s+device\b|\btap\s+to\s+call\s+back\b|\btap\s+to\s+(load\s+preview|download)\b|\bthis\s+message\s+was\s+deleted\b|\byou\s+deleted\s+this\s+message\b|\bend-to-end\s+encrypted\b|\b(aud|img|vid|ptt|doc)-\d{5,}\b|^\W*(read\s+more|forwarded|no\s+answer|sticker|gif|photo|edited)\b)/i;
       const DATE_PILL_RE = /^(today|yesterday|monday|tuesday|wednesday|thursday|friday|saturday|sunday|\d{1,2}\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*(\s+\d{2,4})?|\d{1,2}\/\d{1,2}\/\d{2,4})$/i;
-      const LONE_TIME_RE = /^(\d{1,2}:\d{2}(\s?[ap]m)?|0:\d{2})$/i;
+      const LONE_TIME_RE = /^[\W]*\d{1,2}[:.]\d{2}(\s?[ap]m)?[\W✓✔vW]*$/i;
+      const COMMON_SHORT_WORDS = new Set([
+        "a", "i", "u", "r", "k", "y", "n", "ok", "no", "hi", "my", "me", "we", "he", "it",
+        "is", "in", "on", "at", "to", "do", "go", "so", "up", "by", "of", "or", "if", "as",
+        "am", "pm", "be", "us", "an", "ur", "im", "dm", "tv", "uk", "np", "gd", "yr",
+        "tbh", "idk", "lol", "omg", "btw", "nvm", "pls", "thx", "brb", "msg", "txt", "cos", "cuz"
+      ]);
+
+      function isPlausibleWord(token) {
+        const clean = token.replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, "");
+        if (!clean) return false;
+        const low = clean.toLowerCase();
+        if (COMMON_SHORT_WORDS.has(low)) return true;
+        // Must be purely alphabetic (or apostrophe contraction) and length >= 2
+        if (!/^[a-zA-Z]+(['’][a-zA-Z]+)?$/.test(clean)) return false;
+        if (clean.length < 2) return false;
+        // Reject QR-code pseudo-words like "oo", "oe", "eo", "eee", "ooo", "oO", "LJ", "Ld", "Jd"
+        if (/^[oOeE0]+$/.test(clean)) return false;
+        if (clean.length <= 3 && /^[lLjJdDcCtTpP]+$/.test(clean)) return false;
+        // Must contain a vowel (a, e, i, o, u, y)
+        if (!/[aeiouy]/i.test(clean)) return false;
+        return true;
+      }
+
+      // Detects QR-code OCR output ("00 00 000 o0 0o 0 @", "LJ @ 0 0 00 eo 00") & graphic artifact lines
+      function isGibberishLine(text) {
+        const s = (text || "").trim();
+        if (!s) return true;
+        if (LONE_TIME_RE.test(s)) return true;
+
+        const nonSpace = s.replace(/\s+/g, "");
+        if (nonSpace.length <= 2 && /^[^a-zA-Z]+$/.test(nonSpace)) return true;
+
+        // Check QR-code character dominance: 0, o, O, e, @, L, J, brackets, digits
+        const qrChars = (nonSpace.match(/[0oOeE@\[\](){}|\\\/169lLjJ*·•^]/g) || []).length;
+        const tokens = s.split(/\s+/).filter(Boolean);
+        let realWords = 0;
+        for (let i = 0; i < tokens.length; i++) {
+          if (isPlausibleWord(tokens[i])) realWords++;
+        }
+
+        // Classic QR pattern: almost all characters are 0/o/e/@/L/J/brackets and < 2 real words
+        if (nonSpace.length >= 6 && (qrChars / nonSpace.length) >= 0.70 && realWords < 2) {
+          return true;
+        }
+
+        // Dense symbol/digit garbage (e.g. "(c) : Pty (^)", "1] @ 0000 oe")
+        const nonAlpha = (nonSpace.match(/[^a-zA-Z]/g) || []).length;
+        if (nonSpace.length >= 5 && (nonAlpha / nonSpace.length) >= 0.55 && realWords < 2) {
+          return true;
+        }
+
+        // Multi-token line where almost nothing is an actual English word
+        if (tokens.length >= 3 && (realWords / tokens.length) < 0.35) {
+          return true;
+        }
+
+        return false;
+      }
+
+      // Checks if a line sitting right above a QR block looks like flyer/promo graphic copy
+      function isGraphicPromoLine(text) {
+        const s = (text || "").trim();
+        if (!s) return true;
+        const letters = s.replace(/[^a-zA-Z]/g, "");
+        const upper = s.replace(/[^A-Z]/g, "");
+        // ALL CAPS headline (e.g., "DON'T SCROLL FOR 40 MINUTES.")
+        if (letters.length >= 8 && (upper.length / letters.length) >= 0.80) return true;
+        // Bullet/separator promo tagline (e.g., "Films • Music • Mood — Zero login.")
+        if (/[•·|—–]/.test(s) && s.length < 70) return true;
+        if (/\b(zero\s+login|scan\s+(here|me|qr)|www\.|https?:\/\/|\.com\b|\.co\.uk\b|\.io\b)\b/i.test(s)) return true;
+        return false;
+      }
 
       function cleanLineText(text) {
-        if (!text) return "";
-        // Strip trailing WhatsApp/SMS bubble timestamp like "19:27 ✓✓" or "09:50"
-        let s = text
-          .replace(/\s+\d{1,2}:\d{2}(?:\s?[ap]m)?\s*[✓✔vW<>w\/\\]*$/i, "")
+        if (!text) return { text: "", hadReadMore: false };
+        let hadReadMore = false;
+        let s = text;
+        if (/\bread\s+more\b/i.test(s)) {
+          hadReadMore = true;
+          s = s.replace(/\s*\bread\s+more\b.*$/i, "");
+        }
+        s = s
+          .replace(/\s+\d{1,2}[:.]\d{2}(?:\s?[ap]m)?\s*[✓✔vW<>w\/\\]*$/i, "")
           .replace(/[|•·]{2,}/g, " ")
           .replace(/\s+/g, " ")
           .trim();
-        return s;
+        return { text: s, hadReadMore: hadReadMore };
       }
 
       async function readAllScreenshots() {
-        const mediaMode = getMediaMode(); // "skip" or "include"
+        const mediaMode = getMediaMode();
         const skipMedia = mediaMode === "skip";
 
         const unreadCount = screenshots.filter(function (s) {
@@ -2231,17 +2329,16 @@
             if (rawLines.length > 0) {
               rawLines.forEach(function (ln) {
                 const rawTxt = (ln.text || "").trim();
-                const cleaned = cleanLineText(rawTxt);
-                if (!cleaned) return;
-                if (cleaned.length <= 2 && /^[^a-zA-Z0-9]+$/.test(cleaned)) return;
-                if (LONE_TIME_RE.test(cleaned)) return;
-
+                const cleanedObj = cleanLineText(rawTxt);
                 const bbox = ln.bbox || { x0: 0, y0: 0, x1: prep.width, y1: 20 };
                 const bg = sampleLineBgColor(prep.origCtx, bbox, prep.width, prep.height);
 
                 structuredLines.push({
-                  text: cleaned,
+                  text: cleanedObj.text,
                   rawText: rawTxt,
+                  hadReadMore: cleanedObj.hadReadMore,
+                  isGibberish: isGibberishLine(cleanedObj.text),
+                  isSystemUI: SYSTEM_UI_LINE_RE.test(rawTxt) || SYSTEM_UI_LINE_RE.test(cleanedObj.text),
                   x0: bbox.x0,
                   y0: bbox.y0,
                   x1: bbox.x1,
@@ -2254,13 +2351,14 @@
                 });
               });
             } else if (result && result.data && result.data.text) {
-              // Fallback if lines/blocks unavailable
               result.data.text.split(/\r?\n/).forEach(function (line, idx) {
-                const cleaned = cleanLineText(line);
-                if (!cleaned || LONE_TIME_RE.test(cleaned)) return;
+                const cleanedObj = cleanLineText(line);
                 structuredLines.push({
-                  text: cleaned,
+                  text: cleanedObj.text,
                   rawText: line,
+                  hadReadMore: cleanedObj.hadReadMore,
+                  isGibberish: isGibberishLine(cleanedObj.text),
+                  isSystemUI: SYSTEM_UI_LINE_RE.test(line) || SYSTEM_UI_LINE_RE.test(cleanedObj.text),
                   x0: 0,
                   y0: idx * 30,
                   x1: prep.width * 0.7,
@@ -2291,65 +2389,115 @@
         }
       }
 
-      // Classifies each OCR line into left / right / center based on app + bubble color + horizontal position
       function classifyLineSide(ln, chatApp) {
         const w = Math.max(1, ln.imgW);
         const leftRatio = ln.x0 / w;
         const rightRatio = ln.x1 / w;
         const centerRatio = ((ln.x0 + ln.x1) / 2) / w;
 
-        // Centered date pills ("Yesterday", "Monday", "28 November 2026")
         if (DATE_PILL_RE.test(ln.text) && leftRatio > 0.22 && rightRatio < 0.78) {
           return "center";
         }
 
-        // Color signal first (strongest indicator in WhatsApp & SMS)
         if (chatApp === "whatsapp") {
           if (ln.isGreen) return "right";
         } else {
           if (ln.isBlue || ln.isGreen) return "right";
         }
 
-        // Horizontal margin geometry
-        // Left bubbles start close to the left margin (< 15% of screen width)
         if (leftRatio < 0.15) return "left";
 
-        // Right bubbles sit further right (start > 19% and end near right edge or center > 56%)
         if (leftRatio > 0.20 && (rightRatio > 0.74 || centerRatio > 0.56)) {
           return "right";
         }
 
-        // Tie-breaker: compare distance to left edge vs right edge
         const distLeft = leftRatio;
         const distRight = 1 - rightRatio;
         return distRight < distLeft ? "right" : "left";
       }
 
-      // Turns cached OCR lines from screenshots into cleanly grouped individual chat bubbles
       function buildScreenshotBubbles(chatApp, targetSide, mediaMode) {
         const skipMedia = mediaMode === "skip";
         const allBubbles = [];
 
         screenshots.forEach(function (shot, shotIdx) {
-          const lines = shot.ocrCache[mediaMode] || [];
-          const sorted = lines.slice().sort(function (a, b) { return a.y0 - b.y0; });
+          const lines = (shot.ocrCache[mediaMode] || []).slice().sort(function (a, b) {
+            return a.y0 - b.y0;
+          });
+
+          // Mark graphic/QR zones: if >= 3 gibberish lines cluster together (like a QR code),
+          // also suppress flyer/promo lines directly attached above/inside that same image card.
+          const dropFlags = new Uint8Array(lines.length);
+          let qrRunStart = -1;
+
+          function markQrCluster(startIdx, endIdx) {
+            if (endIdx - startIdx < 3) return;
+            for (let k = startIdx; k < endIdx; k++) dropFlags[k] = 1;
+            if (!skipMedia) return;
+
+            // Walk upward slightly to catch flyer headline/subline sitting directly on top of the QR code
+            const qrTopY = lines[startIdx].y0;
+            const imgH = lines[startIdx].imgH || 1000;
+            for (let k = startIdx - 1; k >= 0; k--) {
+              const prev = lines[k];
+              if (prev.isSystemUI) break;
+              if (qrTopY - prev.y1 > imgH * 0.16) break;
+              if (prev.isGibberish || isGraphicPromoLine(prev.text)) {
+                dropFlags[k] = 1;
+              } else {
+                break;
+              }
+            }
+          }
+
+          for (let i = 0; i < lines.length; i++) {
+            if (lines[i].isGibberish) {
+              if (qrRunStart === -1) qrRunStart = i;
+            } else {
+              if (qrRunStart !== -1) {
+                markQrCluster(qrRunStart, i);
+                qrRunStart = -1;
+              }
+            }
+          }
+          if (qrRunStart !== -1) markQrCluster(qrRunStart, lines.length);
 
           let currentBubble = null;
 
-          sorted.forEach(function (ln) {
-            // Drop low-confidence stray OCR noise from photos/edges
+          lines.forEach(function (ln, idx) {
+            // If a line only had "Read more", attach that flag to the current bubble and end the bubble
+            if (ln.hadReadMore && !ln.text) {
+              if (currentBubble) {
+                currentBubble.hadReadMore = true;
+                allBubbles.push(currentBubble);
+                currentBubble = null;
+              }
+              return;
+            }
+
+            // Always drop system/call UI lines, lone timestamps, and gibberish/QR noise
+            if (ln.isSystemUI || ln.isGibberish || dropFlags[idx]) {
+              if (currentBubble) {
+                allBubbles.push(currentBubble);
+                currentBubble = null;
+              }
+              return;
+            }
+
+            if (!ln.text) return;
             if (skipMedia && ln.confidence < 32 && ln.text.length < 12) return;
-            if (skipMedia && SYSTEM_MEDIA_RE.test(ln.text)) return;
-            if (skipMedia && /\b(AUD|IMG|VID|PTT)-\d{6,}/i.test(ln.text)) return;
 
             const side = classifyLineSide(ln, chatApp);
             if (side === "center") {
-              currentBubble = null;
+              if (currentBubble) {
+                allBubbles.push(currentBubble);
+                currentBubble = null;
+              }
               return;
             }
 
             const lineH = Math.max(14, ln.y1 - ln.y0);
-            const maxGap = Math.max(lineH * 2.4, ln.imgH * 0.028);
+            const maxGap = Math.max(lineH * 2.3, ln.imgH * 0.026);
 
             if (
               currentBubble &&
@@ -2358,12 +2506,14 @@
             ) {
               currentBubble.text += " " + ln.text;
               currentBubble.lastY1 = Math.max(currentBubble.lastY1, ln.y1);
+              if (ln.hadReadMore) currentBubble.hadReadMore = true;
             } else {
               if (currentBubble) allBubbles.push(currentBubble);
               currentBubble = {
                 shotNum: shotIdx + 1,
                 side: side,
                 isTarget: side === targetSide,
+                hadReadMore: Boolean(ln.hadReadMore),
                 sender: (side === targetSide ? "Person Checked" : "Other Person") + " · Screenshot " + (shotIdx + 1),
                 time: side === "left"
                   ? (chatApp === "whatsapp" ? "Left · White bubble" : "Left · Grey bubble")
@@ -2381,7 +2531,48 @@
       }
 
       /* ======================================================================
-         6. TEXT MESSAGE PARSER (FOR PASTED TEXT IN BOX 2)
+         6. FICTIONAL STORY / PASTED NARRATIVE DETECTOR
+         ====================================================================== */
+      const SECOND_PERSON_RE = /\b(you|your|yours|yourself|you['’]re|you['’]ve|you['’]ll|you['’]d|u|ur)\b/gi;
+      const THIRD_PERSON_RE = /\b(he|him|his|himself|she|her|hers|herself|they|them|their|theirs)\b/gi;
+      const STORY_CUE_RE = /\b(once upon|lived with|lived in|was a\s+\w+\s+(little|old|young|sweet|small|big|man|woman|boy|girl|mouse|cat|dog)|each night|every night|every morning|would wander|would wonder|abode|bedding|made from|kept all|found its way|chapter\s+\d|part\s+\d|how times have changed|in a terrace|in a village|long ago)\b/gi;
+
+      function detectStoryOrPastedText(text, hadReadMore) {
+        const clean = (text || "").trim();
+        const words = clean.split(/\s+/).filter(Boolean);
+        const wordCount = words.length;
+
+        if (wordCount < 35) return null;
+
+        const firstPersonCount = (clean.match(FIRST_PERSON_RE) || []).length;
+        const secondPersonCount = (clean.match(SECOND_PERSON_RE) || []).length;
+        const thirdPersonCount = (clean.match(THIRD_PERSON_RE) || []).length;
+        const storyCues = (clean.match(STORY_CUE_RE) || []).length;
+        const endsTruncated = Boolean(hadReadMore) || /\.\.\.$/.test(clean) || /…$/.test(clean);
+
+        // Long 3rd-person narrative with zero "I"/"me"/"my" and zero "you"/"your"
+        if (firstPersonCount === 0 && secondPersonCount === 0) {
+          if (thirdPersonCount >= 3 && (storyCues >= 1 || wordCount >= 55 || endsTruncated)) {
+            return "Looks like a story or pasted text";
+          }
+          if (storyCues >= 2) {
+            return "Looks like a story or pasted text";
+          }
+          if (wordCount >= 75 && endsTruncated) {
+            return "Looks like pasted or forwarded text";
+          }
+        }
+
+        // Very strong narrative story cues even with 1 stray conversational pronoun
+        if (storyCues >= 3 && thirdPersonCount >= 4 && firstPersonCount === 0) {
+          return "Looks like a story or pasted text";
+        }
+
+        return null;
+      }
+
+      /* ======================================================================
+         7. TEXT MESSAGE PARSER (FOR PASTED TEXT IN BOX 2)
          ====================================================================== */
       function parseMessages(rawText, defaultSender) {
         const trimmed = (rawText || "").trim();
@@ -2445,7 +2636,7 @@
       }
 
       /* ======================================================================
-         7. PHRASE MATCHING & STRUCTURAL CHECKS (WITH PSYCHOLOGY + TECHNICAL)
+         8. PHRASE MATCHING & STRUCTURAL CHECKS
          ====================================================================== */
       function findPhraseMatches(text) {
         const candidates = [];
@@ -2569,7 +2760,7 @@
             label: "Sounds Planned Out",
             reason: "This message looks carefully planned or edited: " + rehearsalNotes.join(", and ") + ".",
             psych: "When people make up or polish an excuse, they often stop texting naturally and start drafting their words carefully. That extra mental effort shows up as a sudden shift in length, neatness, or stiffness.",
-            tech: "Detected a clear baseline deviation in this bubble: " + rehearsalNotes.join("; ") + "."
+            tech: "Detected a clear baseline deviation in this message: " + rehearsalNotes.join("; ") + "."
           });
         }
 
@@ -2634,7 +2825,7 @@
       }
 
       /* ======================================================================
-         8. RENDERING & INTERACTIVE EXPANDABLE BREAKDOWN
+         9. RENDERING, LIVE IGNORE/INCLUDE & EXPANDABLE BREAKDOWN
          ====================================================================== */
       const scanBtn = document.getElementById("scanBtn");
       const clearBtn = document.getElementById("clearBtn");
@@ -2658,6 +2849,7 @@
       let activeElement = null;
       let activeFlagId = null;
       let flagRegistry = [];
+      let currentScanState = null;
 
       function showInspector(flagObj, domEl) {
         if (activeElement === domEl && inspectorPanel.classList.contains("visible")) {
@@ -2787,134 +2979,19 @@
         });
       }
 
-      async function runScan() {
+      function renderAnalysisFromState() {
+        if (!currentScanState) return;
         hideInspector();
-        showError("");
 
-        const boxText = mainInput.value.trim();
-        const hasShots = screenshots.length > 0;
+        const state = currentScanState;
+        const activeMsgs = state.targetMessages.filter(function (m) { return !m.ignored; });
 
-        if (!boxText && !hasShots) {
-          showError("Please add a screenshot or paste a message first.");
-          resultsSection.classList.remove("visible");
-          return;
-        }
-
-        const chatApp = getChatApp();
-        const targetSide = getTargetSide();
-        const mediaMode = getMediaMode();
-
-        let allShotBubbles = [];
-        let targetShotBubbles = [];
-
-        if (hasShots) {
-          scanBtn.disabled = true;
-          const ok = await readAllScreenshots();
-          scanBtn.disabled = false;
-
-          if (!ok && !boxText) {
-            resultsSection.classList.remove("visible");
-            return;
-          }
-
-          if (ok) {
-            allShotBubbles = buildScreenshotBubbles(chatApp, targetSide, mediaMode);
-            targetShotBubbles = allShotBubbles.filter(function (b) { return b.isTarget; });
-          }
-
-          if (ok && allShotBubbles.length === 0 && !boxText) {
-            showError("Could not find any readable text in the screenshots. Try a clearer image or type the message in the box.");
-            resultsSection.classList.remove("visible");
-            return;
-          }
-
-          if (ok && targetShotBubbles.length === 0 && !boxText) {
-            showError("No messages were found on the " + (targetSide === "left" ? "left" : "right") + " bubble side. Try switching the bubble side above and scanning again.");
-            resultsSection.classList.remove("visible");
-            return;
-          }
-        }
-
-        // Decide which messages to scan and what baseline/question context to use
-        let targetMessages = [];
+        // Compute clean baseline excluding any ignored/story messages
         let baseline = null;
-        let focusExact = false;
-
-        const mode = hasShots ? getSelectedMode() : "exact";
-
-        if (hasShots && mode === "exact" && boxText) {
-          focusExact = true;
-          const parsedExact = parseMessages(boxText, "Exact Message");
-          // Use the selected person's screenshot bubbles as their personal style baseline
-          if (targetShotBubbles.length >= 2) {
-            baseline = computeBaselineFromMessages(targetShotBubbles);
-          }
-          // Look for the most recent question from the OTHER side in screenshots
-          let lastOtherQuestion = null;
-          for (let i = allShotBubbles.length - 1; i >= 0; i--) {
-            if (!allShotBubbles[i].isTarget) {
-              const t = allShotBubbles[i].text.trim();
-              if (t.endsWith("?") || DIRECT_PAST_Q_RE.test(t)) {
-                lastOtherQuestion = allShotBubbles[i];
-                break;
-              }
-            }
-          }
-          targetMessages = parsedExact.map(function (m, idx) {
-            return {
-              sender: m.sender,
-              time: m.time,
-              text: m.text,
-              prevContext: idx === 0 ? lastOtherQuestion : parsedExact[idx - 1]
-            };
-          });
-        } else if (hasShots && mode === "all") {
-          // Only check the chosen side's bubbles, while attaching the preceding other-side bubble for question checks
-          allShotBubbles.forEach(function (b, idx) {
-            if (b.isTarget) {
-              targetMessages.push({
-                sender: b.sender,
-                time: b.time,
-                text: b.text,
-                prevContext: idx > 0 ? allShotBubbles[idx - 1] : null
-              });
-            }
-          });
-
-          if (boxText) {
-            const extra = parseMessages(boxText, "Exact Message");
-            extra.forEach(function (m) {
-              targetMessages.push({
-                sender: m.sender,
-                time: m.time,
-                text: m.text,
-                prevContext: allShotBubbles.length > 0 ? allShotBubbles[allShotBubbles.length - 1] : null
-              });
-            });
-          }
-
-          if (targetMessages.length >= 3) {
-            baseline = computeBaselineFromMessages(targetMessages);
-          }
-        } else {
-          // Text-only mode
-          const parsedOnly = parseMessages(boxText, "");
-          targetMessages = parsedOnly.map(function (m, idx) {
-            return {
-              sender: m.sender,
-              time: m.time,
-              text: m.text,
-              prevContext: idx > 0 ? parsedOnly[idx - 1] : null
-            };
-          });
-          if (targetMessages.length >= 3) {
-            baseline = computeBaselineFromMessages(targetMessages);
-          }
-        }
-
-        if (targetMessages.length === 0) {
-          resultsSection.classList.remove("visible");
-          return;
+        if (state.focusExact && state.externalBaselinePool && state.externalBaselinePool.length >= 2) {
+          baseline = computeBaselineFromMessages(state.externalBaselinePool);
+        } else if (activeMsgs.length >= 3) {
+          baseline = computeBaselineFromMessages(activeMsgs);
         }
 
         flagRegistry = [];
@@ -2923,8 +3000,33 @@
         let totalPhrases = 0;
         let totalStructs = 0;
         let weightedScore = 0;
+        const allowIgnoreToggle = state.targetMessages.length > 1 || state.hasShots;
 
-        targetMessages.forEach(function (msg, idx) {
+        state.targetMessages.forEach(function (msg, idx) {
+          // Collapsed bar for auto-skipped stories or manually ignored messages
+          if (msg.ignored) {
+            const bar = document.createElement("div");
+            bar.className = "msg-card ignored-card";
+
+            const preview = msg.text.replace(/\s+/g, " ").slice(0, 72) + (msg.text.length > 72 ? "..." : "");
+            const label = msg.autoReason ? "Skipped (" + msg.autoReason + ")" : "Ignored message";
+
+            const info = document.createElement("div");
+            info.className = "ignored-text";
+            info.innerHTML = '<span class="ignored-label">' + escapeHTML(label) + ':</span> "' + escapeHTML(preview) + '"';
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "msg-toggle-btn";
+            btn.dataset.toggleMsg = String(idx);
+            btn.textContent = msg.autoReason ? "Include" : "Undo";
+
+            bar.appendChild(info);
+            bar.appendChild(btn);
+            messagesContainer.appendChild(bar);
+            return;
+          }
+
           const matches = findPhraseMatches(msg.text);
           const shifts = detectStructuralShifts(msg, msg.prevContext, matches, baseline);
 
@@ -2937,17 +3039,33 @@
           weightedScore += shifts.length * 2;
 
           const card = document.createElement("div");
-          card.className = "msg-card" + (focusExact ? " focus-card" : "");
+          card.className = "msg-card" + (state.focusExact ? " focus-card" : "");
 
-          if (msg.sender || msg.time) {
+          if (msg.sender || msg.time || allowIgnoreToggle) {
             const header = document.createElement("div");
             header.className = "msg-header";
-            const rightLabel = focusExact && hasShots
-              ? "Using " + screenshots.length + " screenshot" + (screenshots.length === 1 ? "" : "s") + " as context"
+
+            const rightLabel = state.focusExact && state.hasShots
+              ? "Using " + state.shotCount + " screenshot" + (state.shotCount === 1 ? "" : "s") + " as context"
               : (msg.time || "");
-            header.innerHTML =
+
+            const leftDiv = document.createElement("div");
+            leftDiv.className = "msg-header-left";
+            leftDiv.innerHTML =
               '<span class="msg-sender">' + escapeHTML(msg.sender || "Message " + (idx + 1)) + "</span>" +
               (rightLabel ? '<span class="msg-time">' + escapeHTML(rightLabel) + "</span>" : "");
+            header.appendChild(leftDiv);
+
+            if (allowIgnoreToggle) {
+              const ignoreBtn = document.createElement("button");
+              ignoreBtn.type = "button";
+              ignoreBtn.className = "msg-toggle-btn";
+              ignoreBtn.dataset.toggleMsg = String(idx);
+              ignoreBtn.textContent = "Ignore";
+              ignoreBtn.title = "Hide this message from the check";
+              header.appendChild(ignoreBtn);
+            }
+
             card.appendChild(header);
           }
 
@@ -2991,17 +3109,14 @@
         const verdict = getVerdict(totalFlags, weightedScore);
         signalDot.style.backgroundColor = verdict.color;
         signalLabel.textContent = verdict.label;
-        summaryVerdictLine.textContent = verdict.line;
+        summaryVerdictLine.textContent = activeMsgs.length === 0
+          ? "All messages are currently ignored or skipped. Tap Include or Undo on a message below to check it."
+          : verdict.line;
         summaryCounts.textContent =
           totalFlags + " warning sign" + (totalFlags === 1 ? "" : "s") + " found";
 
-        if (hasShots) {
-          const appName = chatApp === "whatsapp" ? "WhatsApp" : "SMS";
-          const sideName = targetSide === "left"
-            ? (chatApp === "whatsapp" ? "Left white bubbles" : "Left grey bubbles")
-            : (chatApp === "whatsapp" ? "Right green bubbles" : "Right blue/green bubbles");
-          const mediaName = mediaMode === "skip" ? "Media skipped" : "Media included";
-          summaryFilterTag.textContent = "Checked: " + appName + " · " + sideName + " · " + mediaName;
+        if (state.filterTagText) {
+          summaryFilterTag.textContent = state.filterTagText;
           summaryFilterTag.classList.add("visible");
         } else {
           summaryFilterTag.textContent = "";
@@ -3009,7 +3124,7 @@
         }
 
         if (flagRegistry.length === 0) {
-          breakdownContainer.innerHTML = '<p class="breakdown-empty">Nothing suspicious stood out in this message.</p>';
+          breakdownContainer.innerHTML = '<p class="breakdown-empty">Nothing suspicious stood out in the checked messages.</p>';
         } else {
           const ul = document.createElement("ul");
           ul.className = "breakdown-list";
@@ -3058,8 +3173,161 @@
         applyFilters();
       }
 
+      async function runScan() {
+        hideInspector();
+        showError("");
+
+        const boxText = mainInput.value.trim();
+        const hasShots = screenshots.length > 0;
+
+        if (!boxText && !hasShots) {
+          showError("Please add a screenshot or paste a message first.");
+          resultsSection.classList.remove("visible");
+          return;
+        }
+
+        const chatApp = getChatApp();
+        const targetSide = getTargetSide();
+        const mediaMode = getMediaMode();
+
+        let allShotBubbles = [];
+        let targetShotBubbles = [];
+
+        if (hasShots) {
+          scanBtn.disabled = true;
+          const ok = await readAllScreenshots();
+          scanBtn.disabled = false;
+
+          if (!ok && !boxText) {
+            resultsSection.classList.remove("visible");
+            return;
+          }
+
+          if (ok) {
+            allShotBubbles = buildScreenshotBubbles(chatApp, targetSide, mediaMode);
+            targetShotBubbles = allShotBubbles.filter(function (b) { return b.isTarget; });
+          }
+
+          if (ok && allShotBubbles.length === 0 && !boxText) {
+            showError("Could not find any readable chat messages in the screenshots. Try a clearer image or paste the message in the box.");
+            resultsSection.classList.remove("visible");
+            return;
+          }
+
+          if (ok && targetShotBubbles.length === 0 && !boxText) {
+            showError("No messages were found on the " + (targetSide === "left" ? "left" : "right") + " bubble side. Try switching the bubble side above and scanning again.");
+            resultsSection.classList.remove("visible");
+            return;
+          }
+        }
+
+        let targetMessages = [];
+        let externalBaselinePool = null;
+        let focusExact = false;
+
+        const mode = hasShots ? getSelectedMode() : "exact";
+
+        if (hasShots && mode === "exact" && boxText) {
+          focusExact = true;
+          const parsedExact = parseMessages(boxText, "Exact Message");
+          // Exclude story/pasted bubbles from the background baseline too
+          externalBaselinePool = targetShotBubbles.filter(function (b) {
+            return !detectStoryOrPastedText(b.text, b.hadReadMore);
+          });
+
+          let lastOtherQuestion = null;
+          for (let i = allShotBubbles.length - 1; i >= 0; i--) {
+            if (!allShotBubbles[i].isTarget) {
+              const t = allShotBubbles[i].text.trim();
+              if (t.endsWith("?") || DIRECT_PAST_Q_RE.test(t)) {
+                lastOtherQuestion = allShotBubbles[i];
+                break;
+              }
+            }
+          }
+
+          targetMessages = parsedExact.map(function (m, idx) {
+            return {
+              sender: m.sender,
+              time: m.time,
+              text: m.text,
+              prevContext: idx === 0 ? lastOtherQuestion : parsedExact[idx - 1],
+              ignored: false,
+              autoReason: null
+            };
+          });
+        } else if (hasShots && mode === "all") {
+          allShotBubbles.forEach(function (b, idx) {
+            if (b.isTarget) {
+              const storyReason = detectStoryOrPastedText(b.text, b.hadReadMore);
+              targetMessages.push({
+                sender: b.sender,
+                time: b.time,
+                text: b.text,
+                prevContext: idx > 0 ? allShotBubbles[idx - 1] : null,
+                ignored: Boolean(storyReason),
+                autoReason: storyReason
+              });
+            }
+          });
+
+          if (boxText) {
+            const extra = parseMessages(boxText, "Exact Message");
+            extra.forEach(function (m) {
+              targetMessages.push({
+                sender: m.sender,
+                time: m.time,
+                text: m.text,
+                prevContext: allShotBubbles.length > 0 ? allShotBubbles[allShotBubbles.length - 1] : null,
+                ignored: false,
+                autoReason: null
+              });
+            });
+          }
+        } else {
+          const parsedOnly = parseMessages(boxText, "");
+          targetMessages = parsedOnly.map(function (m, idx) {
+            const storyReason = parsedOnly.length > 1 ? detectStoryOrPastedText(m.text, false) : null;
+            return {
+              sender: m.sender,
+              time: m.time,
+              text: m.text,
+              prevContext: idx > 0 ? parsedOnly[idx - 1] : null,
+              ignored: Boolean(storyReason),
+              autoReason: storyReason
+            };
+          });
+        }
+
+        if (targetMessages.length === 0) {
+          resultsSection.classList.remove("visible");
+          return;
+        }
+
+        let filterTagText = "";
+        if (hasShots) {
+          const appName = chatApp === "whatsapp" ? "WhatsApp" : "SMS";
+          const sideName = targetSide === "left"
+            ? (chatApp === "whatsapp" ? "Left white bubbles" : "Left grey bubbles")
+            : (chatApp === "whatsapp" ? "Right green bubbles" : "Right blue/green bubbles");
+          const mediaName = mediaMode === "skip" ? "Media skipped" : "Media included";
+          filterTagText = "Checked: " + appName + " · " + sideName + " · " + mediaName;
+        }
+
+        currentScanState = {
+          targetMessages: targetMessages,
+          externalBaselinePool: externalBaselinePool,
+          focusExact: focusExact,
+          hasShots: hasShots,
+          shotCount: screenshots.length,
+          filterTagText: filterTagText
+        };
+
+        renderAnalysisFromState();
+      }
+
       /* ======================================================================
-         9. EVENT LISTENERS
+         10. EVENT LISTENERS
          ====================================================================== */
       scanBtn.addEventListener("click", runScan);
 
@@ -3067,6 +3335,7 @@
         mainInput.value = "";
         screenshots.forEach(function (s) { URL.revokeObjectURL(s.url); });
         screenshots = [];
+        currentScanState = null;
         renderScreenshots();
         showUploadNote("");
         showError("");
@@ -3078,8 +3347,21 @@
 
       legendBar.addEventListener("change", applyFilters);
 
-      // Tap inline colored word or pill in message -> show quick bottom inspector
+      // Delegate Ignore / Include / Undo buttons AND inline phrase marks inside messagesContainer
       messagesContainer.addEventListener("click", function (e) {
+        const toggleBtn = e.target.closest("[data-toggle-msg]");
+        if (toggleBtn && currentScanState) {
+          e.stopPropagation();
+          const idx = Number(toggleBtn.dataset.toggleMsg);
+          if (!Number.isNaN(idx) && currentScanState.targetMessages[idx]) {
+            const msg = currentScanState.targetMessages[idx];
+            msg.ignored = !msg.ignored;
+            if (!msg.ignored) msg.autoReason = null;
+            renderAnalysisFromState();
+          }
+          return;
+        }
+
         const target = e.target.closest("mark.flag, .struct-pill");
         if (!target || target.classList.contains("filtered-out")) return;
         e.stopPropagation();
@@ -3089,7 +3371,6 @@
         }
       });
 
-      // Tap card in "Why It Looks Dodgy" -> expand/collapse Psychology + Technical box in place
       breakdownContainer.addEventListener("click", function (e) {
         const item = e.target.closest(".breakdown-item");
         if (!item) return;
@@ -3120,7 +3401,6 @@
         }
       });
 
-      // "Full details ↓" button on bottom inspector jumps straight to & opens the matching expandable card
       inspectorMore.addEventListener("click", function () {
         if (activeFlagId === null) return;
         const card = breakdownContainer.querySelector('.breakdown-item[data-flag-id="' + activeFlagId + '"]');
