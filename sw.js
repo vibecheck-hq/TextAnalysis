@@ -1,4 +1,4 @@
-const CACHE_NAME = "dodgycheck-v4.0";
+const CACHE_NAME = "dodgycheck-v5.0";
 const OCR_CACHE = "dodgycheck-ocr-v1";
 const CORE_ASSETS = ["./", "./index.html", "./manifest.json"];
 
