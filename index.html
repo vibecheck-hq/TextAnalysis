@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; child-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#12151a">
@@ -11,7 +13,7 @@
   <title>DodgyCheck</title>
   <style>
     /* ==========================================================================
-       DodgyCheck v5.0 (Model S) — Phone-Compact Offline Dark-Slate Theme
+       DodgyCheck v5.1 (Model S + AegisCore-Lite) — Phone-Compact Dark-Slate Theme
        ========================================================================== */
     :root {
       --bg: #12151a;
@@ -191,7 +193,7 @@
     .thumb-move:first-child { border-right: 1px solid var(--border); }
     .thumb-move:disabled { opacity: 0.3; cursor: not-allowed; }
 
-    /* Quick Bubble-Side Strip (only visible when screenshots exist) */
+    /* Quick Bubble-Side Strip */
     .quick-side-bar {
       display: none;
       margin-top: 9px;
@@ -361,7 +363,7 @@
     .summary-filter-tag { display: none; margin: 0 0 8px 0; font-size: 0.8rem; color: #93c5fd; font-weight: 600; }
     .summary-filter-tag.visible { display: block; }
 
-    /* Model S Soft-Bayesian Collapsible Panel */
+    /* Model S Collapsible Panel */
     .bayes-details {
       margin: 8px 0; background-color: var(--bg); border: 1px solid #2e3b52;
       border-radius: 8px; padding: 8px 10px;
@@ -393,6 +395,15 @@
 
     .axis-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }
     @media (min-width: 520px) { .axis-grid { grid-template-columns: 1fr 1fr; } }
+
+    .sec-status-line {
+      font-size: 0.76rem;
+      color: #86efac;
+      background-color: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      border-radius: 6px;
+      padding: 6px 8px;
+    }
 
     .banter-notice {
       display: none; margin: 7px 0 5px 0; padding: 7px 10px;
@@ -562,7 +573,7 @@
     <header>
       <div>
         <h1>DodgyCheck</h1>
-        <p class="subtitle">Check if someone is lying — 100% offline on your phone.</p>
+        <p class="subtitle">Check if someone is lying — 100% offline &amp; private on your phone.</p>
       </div>
       <button type="button" class="install-btn" id="installAppBtn">+ Install App</button>
     </header>
@@ -579,7 +590,7 @@
             <span class="upload-count" id="shotCount">0 / 5</span>
           </div>
 
-          <input type="file" id="shotInput" accept="image/*" multiple hidden>
+          <input type="file" id="shotInput" accept="image/png,image/jpeg,image/webp" multiple hidden>
           <input type="file" id="txtInput" accept=".txt,text/plain" hidden>
           <p class="upload-note" id="uploadNote"></p>
 
@@ -597,7 +608,7 @@
 
           <div class="thumbs-grid" id="thumbsGrid"></div>
 
-          <!-- Quick 1-row Bubble Side Selector (appears only when screenshots added) -->
+          <!-- Quick 1-row Bubble Side Selector -->
           <div class="quick-side-bar" id="quickSideBar">
             <span class="setting-title">Person you're checking:</span>
             <div class="pill-group" id="sideGroup">
@@ -616,7 +627,7 @@
         </div>
       </div>
 
-      <!-- Compact Collapsible Options Drawer (Keeps Phone Screen Clean) -->
+      <!-- Compact Collapsible Options Drawer -->
       <details class="options-drawer" id="optionsDrawer">
         <summary>
           <span>⚙ Options</span>
@@ -707,6 +718,7 @@
           <textarea
             id="mainInput"
             aria-label="Exact message to check"
+            maxlength="25000"
             placeholder="Paste or type the dodgy message here..."
           ></textarea>
 
@@ -727,7 +739,7 @@
         </div>
       </div>
 
-      <!-- Scan Mode (appears when screenshots or .txt loaded) -->
+      <!-- Scan Mode -->
       <div class="mode-bar" id="modeBar">
         <label class="mode-option selected" id="modeExactLabel">
           <input type="radio" name="scanMode" value="exact" checked>
@@ -769,11 +781,11 @@
           <p class="summary-verdict-line" id="summaryVerdictLine"></p>
           <p class="summary-filter-tag" id="summaryFilterTag"></p>
 
-          <!-- Collapsible Model S Math & Soft-Bayesian Breakdown -->
+          <!-- Collapsible Model S Math & Security Status -->
           <details class="bayes-details" id="bayesDetails">
             <summary>
               <span id="bayesSummaryTitle">How Model S worked this out</span>
-              <span class="bayes-pill-tag" id="bayesPassBadge">Model S · 2-Pass EB</span>
+              <span class="bayes-pill-tag" id="bayesPassBadge">Model S · Zero-CDN</span>
             </summary>
             <div class="bayes-body">
               <div class="prob-grid" id="probGrid"></div>
@@ -782,6 +794,7 @@
                 <div class="axis-grid" id="axisGrid"></div>
               </div>
               <div id="ebStatsNote" style="color:var(--text-muted); font-size:0.78rem;"></div>
+              <div class="sec-status-line" id="secStatusLine"></div>
             </div>
           </details>
 
@@ -863,7 +876,54 @@
       "use strict";
 
       /* ======================================================================
-         0. PWA SERVICE WORKER & ONE-TAP INSTALL
+         0. AEGISCORE-LITE RUNTIME GUARD (ZERO-EXFILTRATION + INGESTION GATE)
+         ====================================================================== */
+      const AEGIS_LIMITS = Object.freeze({
+        maxImageBytes: 15 * 1024 * 1024, // 15 MB per screenshot
+        maxTxtBytes: 5 * 1024 * 1024,    // 5 MB per WhatsApp .txt export
+        maxTextChars: 25000              // Prevents ReDoS / browser freeze
+      });
+
+      const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+      const BIDI_CTRL_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200E\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g;
+
+      const aegisAudit = {
+        blockedFiles: 0,
+        cspViolations: 0,
+        storageRepairs: 0
+      };
+
+      document.addEventListener("securitypolicyviolation", function () {
+        aegisAudit.cspViolations++;
+      });
+
+      function stripUnsafeChars(str, maxLen) {
+        const cleaned = String(str || "").replace(BIDI_CTRL_RE, "");
+        return maxLen && cleaned.length > maxLen ? cleaned.slice(0, maxLen) : cleaned;
+      }
+
+      // Magic-byte verification: allows only real raster PNG, JPEG, or WebP (blocks disguised SVG/HTML)
+      async function isValidRasterImage(file) {
+        if (!file || file.size <= 0 || file.size > AEGIS_LIMITS.maxImageBytes) return false;
+        try {
+          const buf = await file.slice(0, 12).arrayBuffer();
+          const b = new Uint8Array(buf);
+          if (b.length < 4) return false;
+          if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return true; // PNG
+          if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return true;                  // JPEG
+          if (
+            b.length >= 12 &&
+            b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 &&
+            b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50
+          ) return true;                                                                      // WebP
+          return false;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      /* ======================================================================
+         0B. PWA SERVICE WORKER & ONE-TAP INSTALL
          ====================================================================== */
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         window.addEventListener("load", function () {
@@ -1071,7 +1131,6 @@
         }
       ];
 
-      // Bayesian Demographic / Regional / Frame Evidence
       const AGE_EVIDENCE = {
         under25: [
           { re: /\b(no cap|deadass|fr|frfr|ong|on god|wallahi|icl|istg|ngl|lowkey|highkey|rn|af|bruv|fam|peak|allow it|bare|wagwan|bet|delulu|sus|rizz|broski)\b/gi, ll: 1.55 },
@@ -1106,7 +1165,6 @@
         ]
       };
 
-      // 9-Category Function-Word Sets (for lightweight LSM style-drift measurement)
       const LSM_CATS = [
         /\b(i|me|my|mine|myself|we|us|our|you|your|he|him|his|she|her|they|them|their|it|its)\b/gi,
         /\b(a|an|the)\b/gi,
@@ -1143,7 +1201,7 @@
       });
 
       /* ======================================================================
-         2. MATH UTILITIES (LOG-SUM-EXP, SIGMOID, MATTR-25, LSM, WELFORD EB)
+         2. MATH UTILITIES
          ====================================================================== */
       const clamp = function (x, lo, hi) { return Math.max(lo, Math.min(hi, x)); };
       const sigmoid = function (z) { return 1 / (1 + Math.exp(-z)); };
@@ -1193,20 +1251,16 @@
         return (clean.toLowerCase().match(/[a-z0-9'’]+/g) || []);
       }
 
-      // Length-invariant Moving-Average Type-Token Ratio (MATTR-25)
       function computeMATTR(tokens, win) {
         const n = tokens.length;
         if (n === 0) return 0;
         const w = Math.min(win || 25, n);
         if (n <= w) return new Set(tokens).size / n;
         let sum = 0, steps = n - w + 1;
-        for (let i = 0; i < steps; i++) {
-          sum += new Set(tokens.slice(i, i + w)).size / w;
-        }
+        for (let i = 0; i < steps; i++) sum += new Set(tokens.slice(i, i + w)).size / w;
         return sum / steps;
       }
 
-      // 9-Category Function-Word Rate Vector
       function computeLsmVector(text, wordCount) {
         const denom = Math.max(1, wordCount);
         return LSM_CATS.map(function (re) {
@@ -1224,23 +1278,62 @@
       }
 
       /* ======================================================================
-         3. HELPERS, SAFE HTML & LOCAL SAVED BASELINES
+         3. HARDENED COPY-ON-WRITE LOCALSTORAGE (PROTOTYPE-POLLUTION GUARD)
          ====================================================================== */
       const PROFILES_KEY = "dodgycheck_eb_baselines_v2";
+
+      function sanitizeSavedProfiles(raw) {
+        const clean = Object.create(null);
+        if (!raw || typeof raw !== "object" || Array.isArray(raw)) return clean;
+        Object.keys(raw).forEach(function (k) {
+          if (FORBIDDEN_KEYS.has(k) || !k || k.length > 32) { aegisAudit.storageRepairs++; return; }
+          const b = raw[k];
+          if (!b || typeof b !== "object" || Array.isArray(b)) { aegisAudit.storageRepairs++; return; }
+          if (!Number.isFinite(b.ebWordMean) || !Number.isFinite(b.ebWordSd) || !Number.isFinite(b.n)) {
+            aegisAudit.storageRepairs++; return;
+          }
+          const lsm = Array.isArray(b.lsmMean) && b.lsmMean.length === 9
+            ? b.lsmMean.map(function (v) { return Number.isFinite(v) ? clamp(v, 0, 1) : 0; })
+            : [0, 0, 0, 0, 0, 0, 0, 0, 0];
+          clean[k] = {
+            n: clamp(Math.round(b.n), 1, 5000),
+            ebWordMean: clamp(b.ebWordMean, 1, 500),
+            ebWordSd: clamp(b.ebWordSd, 1, 200),
+            ebFpMean: Number.isFinite(b.ebFpMean) ? clamp(b.ebFpMean, 0, 1) : 0.09,
+            ebFpSd: Number.isFinite(b.ebFpSd) ? clamp(b.ebFpSd, 0.01, 1) : 0.06,
+            ebTidyMean: Number.isFinite(b.ebTidyMean) ? clamp(b.ebTidyMean, 0, 1) : 0.35,
+            ebMattrMean: Number.isFinite(b.ebMattrMean) ? clamp(b.ebMattrMean, 0, 1) : 0.86,
+            ebMattrSd: Number.isFinite(b.ebMattrSd) ? clamp(b.ebMattrSd, 0.01, 1) : 0.10,
+            usesContractions: Boolean(b.usesContractions),
+            usuallyEndsPeriod: Boolean(b.usuallyEndsPeriod),
+            lsmMean: lsm
+          };
+        });
+        return clean;
+      }
 
       function loadSavedProfiles() {
         try {
           const raw = localStorage.getItem(PROFILES_KEY);
-          const parsed = raw ? JSON.parse(raw) : {};
-          return parsed && typeof parsed === "object" ? parsed : {};
-        } catch (_) { return {}; }
+          if (!raw) return Object.create(null);
+          return sanitizeSavedProfiles(JSON.parse(raw));
+        } catch (_) {
+          aegisAudit.storageRepairs++;
+          return Object.create(null);
+        }
       }
+
       function saveProfilesMap(map) {
-        try { localStorage.setItem(PROFILES_KEY, JSON.stringify(map)); } catch (_) {}
+        try {
+          const verified = sanitizeSavedProfiles(map);
+          localStorage.setItem(PROFILES_KEY, JSON.stringify(verified));
+        } catch (_) {}
       }
+
       function escapeHTML(str) {
         return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
       }
+
       function getSentenceContext(fullText, start, end) {
         const left = Math.max(0, start - 32), right = Math.min(fullText.length, end + 32);
         let s = fullText.slice(left, right).replace(/\s+/g, " ").trim();
@@ -1281,7 +1374,7 @@
       resizeHandle.addEventListener("pointercancel", stopResize);
 
       /* ======================================================================
-         5. INPUT MANAGERS: SCREENSHOTS (MAX 5) + WHATSAPP EXPORT (.TXT)
+         5. INPUT MANAGERS (WITH AEGISCORE-LITE MAGIC-BYTE & SIZE GATES)
          ====================================================================== */
       const MAX_SHOTS = 5;
       let screenshots = [], nextShotId = 1, tesseractLoadPromise = null, importedTxtChat = null;
@@ -1411,7 +1504,8 @@
         if (pool.length < 2) { showError("Need at least 2 normal messages (4+ words each) to save a personal style."); return; }
         const name = window.prompt("Name for this person's saved texting style (stored only on this phone):");
         if (!name || !name.trim()) return;
-        const cleanName = name.trim().slice(0, 30);
+        const cleanName = stripUnsafeChars(name.trim(), 30);
+        if (!cleanName || FORBIDDEN_KEYS.has(cleanName)) { showError("Please choose a normal name."); return; }
         const map = loadSavedProfiles();
         map[cleanName] = computeEBBaseline(pool);
         saveProfilesMap(map);
@@ -1449,7 +1543,7 @@
       }
 
       function parseWhatsAppExportTxt(rawText) {
-        const lines = rawText.replace(/[\u200e\u200f\ufeff\u202a-\u202e]/g, "").split(/\r?\n/);
+        const lines = stripUnsafeChars(rawText).split(/\r?\n/);
         const waRe = /^\[?(\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}),?\s+(\d{1,2}:\d{2}(?::\d{2})?(?:\s?[APap][Mm])?)\]?(?:\s*-\s*|\s+)([^:]{1,45}):\s*(.*)$/;
         const mediaOmitRe = /^(<media omitted>|image omitted|video omitted|audio omitted|sticker omitted|gif omitted|document omitted|this message was deleted|you deleted this message|missed (voice|video) call|messages and calls are end-to-end encrypted)/i;
         const messages = [];
@@ -1458,9 +1552,9 @@
           const line = lines[i], m = line.match(waRe);
           if (m) {
             if (current) messages.push(current);
-            current = { time: m[1] + ", " + m[2], tsMs: parseTimestampMs(m[1], m[2]), sender: m[3].trim(), text: (m[4] || "").trim() };
-          } else if (current) {
-            current.text += "\n" + line;
+            current = { time: m[1] + ", " + m[2], tsMs: parseTimestampMs(m[1], m[2]), sender: m[3].trim(), text: (m[4] || "").trim().slice(0, 4000) };
+          } else if (current && current.text.length < 4000) {
+            current.text += "\n" + line.slice(0, 1000);
           }
         }
         if (current) messages.push(current);
@@ -1476,6 +1570,11 @@
       txtInput.addEventListener("change", function () {
         const f = txtInput.files && txtInput.files[0];
         if (!f) return;
+        if (f.size > AEGIS_LIMITS.maxTxtBytes) {
+          aegisAudit.blockedFiles++;
+          showError("Chat export file is over 5 MB. Export without media from WhatsApp.");
+          return;
+        }
         const reader = new FileReader();
         reader.onload = function () {
           const parsed = parseWhatsAppExportTxt(String(reader.result || ""));
@@ -1483,8 +1582,8 @@
             showError("Could not find WhatsApp chat messages inside that .txt file.");
             return;
           }
-          importedTxtChat = { fileName: f.name, messages: parsed.messages, speakers: parsed.speakers };
-          txtFileName.textContent = f.name + " (" + parsed.messages.length + " msgs" + (parsed.totalCount > 160 ? ", latest 160" : "") + ")";
+          importedTxtChat = { fileName: stripUnsafeChars(f.name, 60), messages: parsed.messages, speakers: parsed.speakers };
+          txtFileName.textContent = importedTxtChat.fileName + " (" + parsed.messages.length + " msgs" + (parsed.totalCount > 160 ? ", latest 160" : "") + ")";
           txtSpeakerSelect.innerHTML = "";
           parsed.speakers.forEach(function (sp) {
             const opt = document.createElement("option");
@@ -1541,18 +1640,23 @@
         else syncModeUI();
       }
 
-      function addFiles(fileList) {
+      async function addFiles(fileList) {
         showError(""); showUploadNote("");
         const files = Array.from(fileList || []);
-        let skippedNonImage = false, hitLimit = false;
+        let blockedInvalid = false, hitLimit = false;
         for (let i = 0; i < files.length; i++) {
           const f = files[i];
-          if (!f.type || !f.type.startsWith("image/")) { skippedNonImage = true; continue; }
           if (screenshots.length >= MAX_SHOTS) { hitLimit = true; break; }
+          const valid = await isValidRasterImage(f);
+          if (!valid) {
+            blockedInvalid = true;
+            aegisAudit.blockedFiles++;
+            continue;
+          }
           screenshots.push({ id: nextShotId++, file: f, url: URL.createObjectURL(f), ocrCache: { skip: null, include: null } });
         }
         if (hitLimit) showUploadNote("Maximum 5 screenshots allowed.");
-        else if (skippedNonImage) showUploadNote("Only image screenshots here (use WhatsApp .txt for chat exports).");
+        else if (blockedInvalid) showUploadNote("Skipped unsupported or oversized file (PNG, JPEG, or WebP under 15 MB only).");
         renderScreenshots();
       }
 
@@ -1566,20 +1670,23 @@
       });
 
       /* ======================================================================
-         6. SCREENSHOT PREPROCESSING, OCR, NOISE STRIPPING & OVERLAP MERGE
+         6. SELF-HOSTED ZERO-CDN OCR, NOISE STRIPPING & OVERLAP MERGE
          ====================================================================== */
       function loadTesseract() {
         if (window.Tesseract) return Promise.resolve(window.Tesseract);
         if (tesseractLoadPromise) return tesseractLoadPromise;
         tesseractLoadPromise = new Promise(function (resolve, reject) {
           const script = document.createElement("script");
-          script.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+          script.src = new URL("./vendor/tesseract/tesseract.min.js", window.location.href).href;
           script.async = true;
           script.onload = function () {
             if (window.Tesseract) resolve(window.Tesseract);
             else { tesseractLoadPromise = null; reject(new Error("OCR failed to start.")); }
           };
-          script.onerror = function () { tesseractLoadPromise = null; reject(new Error("Offline and OCR engine not cached yet.")); };
+          script.onerror = function () {
+            tesseractLoadPromise = null;
+            reject(new Error("Self-hosted OCR files not found yet. Wait for the static.yml deploy to turn green."));
+          };
           document.head.appendChild(script);
         });
         return tesseractLoadPromise;
@@ -1615,7 +1722,7 @@
         ocrCtx.drawImage(origCanvas, 0, 0);
 
         if (skipMedia) maskMediaBlocks(ocrCtx, outW, outH);
-        return { origCanvas: origCanvas, origCtx: origCtx, ocrCanvas: ocrCanvas, width: outW, height: outH };
+        return { origCanvas: origCanvas, origCtx: origCtx, ocrCanvas: ocrCanvas, ocrCtx: ocrCtx, width: outW, height: outH };
       }
 
       function maskMediaBlocks(ctx, w, h) {
@@ -1716,7 +1823,6 @@
         return lines;
       }
 
-      // Expanded OCR call-back & system noise filter (catches "oo Tap ll I back up to cal ac")
       const SYSTEM_UI_LINE_RE = /(\b(missed\s+)?(video|voice)\s+call\b|\banswered\s+on\s+other\s+device\b|\btap\s+to\s+call\s+back\b|\btap\b.*\bback\b.*\bcal|\bcal\s+ac\b|\btap\s+to\s+(load\s+preview|download)\b|\bthis\s+message\s+was\s+deleted\b|\byou\s+deleted\s+this\s+message\b|\bend-to-end\s+encrypted\b|\b(aud|img|vid|ptt|doc)-\d{5,}\b|^\W*(read\s+more|forwarded|no\s+answer|sticker|gif|photo|edited)\b)/i;
       const DATE_PILL_RE = /^(today|yesterday|monday|tuesday|wednesday|thursday|friday|saturday|sunday|\d{1,2}\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*(\s+\d{2,4})?|\d{1,2}\/\d{1,2}\/\d{2,4})$/i;
       const LONE_TIME_RE = /^[\W]*\d{1,2}[:.]\d{2}(\s?[ap]m)?[\W✓✔vW]*$/i;
@@ -1773,7 +1879,7 @@
 
       function cleanLineText(text) {
         if (!text) return { text: "", hadReadMore: false };
-        let hadReadMore = false, s = text;
+        let hadReadMore = false, s = stripUnsafeChars(text, 2000);
         if (/\bread\s+more\b/i.test(s)) { hadReadMore = true; s = s.replace(/\s*\bread\s+more\b.*$/i, ""); }
         s = s
           .replace(/\s+\d{1,2}[:.]\d{1,2}(?:\s?[ap]m)?(?:\s+[a-z]{1,2}){0,2}\s*[✓✔vW<>w\/\\]*$/i, "")
@@ -1791,21 +1897,27 @@
 
         progressBox.classList.add("visible");
         progressFill.style.width = "5%";
-        progressText.textContent = "Getting screenshot reader ready...";
+        progressText.textContent = "Loading local screenshot reader...";
 
         let TesseractLib;
         try { TesseractLib = await loadTesseract(); }
-        catch (_) {
+        catch (err) {
           progressBox.classList.remove("visible");
-          showError("Screenshot reader needs internet the first time so your phone caches it. Typing, pasting, and WhatsApp .txt imports work 100% offline.");
+          showError(err && err.message ? err.message : "Local screenshot reader unavailable. Use WhatsApp .txt or paste text.");
           return false;
         }
 
         const total = screenshots.length;
+        const vendorBase = new URL("./vendor/tesseract/", window.location.href).href;
         let worker = null;
+
         try {
           let activeShotIdx = 0;
           worker = await TesseractLib.createWorker("eng", 1, {
+            workerPath: vendorBase + "worker.min.js",
+            corePath: vendorBase + "core",
+            langPath: vendorBase + "lang",
+            workerBlobURL: false,
             logger: function (m) {
               if (m.status === "recognizing text" && typeof m.progress === "number") {
                 progressFill.style.width = Math.max(8, Math.round(((activeShotIdx + m.progress) / total) * 100)) + "%";
@@ -1819,26 +1931,32 @@
             activeShotIdx = i;
             progressText.textContent = "Reading screenshot " + (i + 1) + " of " + total + "...";
             const prep = await prepareShotCanvas(shot.url, skipMedia);
-            const result = await worker.recognize(prep.ocrCanvas, {}, { blocks: true });
-            const rawLines = extractOcrLines(result && result.data ? result.data : {});
-            const structuredLines = [];
-            rawLines.forEach(function (ln) {
-              const rawTxt = (ln.text || "").trim();
-              const cleanedObj = cleanLineText(rawTxt);
-              const bbox = ln.bbox || { x0: 0, y0: 0, x1: prep.width, y1: 20 };
-              const bg = sampleLineBgColor(prep.origCtx, bbox, prep.width, prep.height);
-              structuredLines.push({
-                text: cleanedObj.text, rawText: rawTxt, hadReadMore: cleanedObj.hadReadMore,
-                isGibberish: isGibberishLine(cleanedObj.text),
-                isSystemUI: SYSTEM_UI_LINE_RE.test(rawTxt) || SYSTEM_UI_LINE_RE.test(cleanedObj.text),
-                x0: bbox.x0, y0: bbox.y0, x1: bbox.x1, y1: bbox.y1,
-                imgW: prep.width, imgH: prep.height, isGreen: bg.isGreen, isBlue: bg.isBlue,
-                confidence: typeof ln.confidence === "number" ? ln.confidence : 80
+            try {
+              const result = await worker.recognize(prep.ocrCanvas, {}, { blocks: true });
+              const rawLines = extractOcrLines(result && result.data ? result.data : {});
+              const structuredLines = [];
+              rawLines.forEach(function (ln) {
+                const rawTxt = stripUnsafeChars((ln.text || "").trim(), 2000);
+                const cleanedObj = cleanLineText(rawTxt);
+                const bbox = ln.bbox || { x0: 0, y0: 0, x1: prep.width, y1: 20 };
+                const bg = sampleLineBgColor(prep.origCtx, bbox, prep.width, prep.height);
+                structuredLines.push({
+                  text: cleanedObj.text, rawText: rawTxt, hadReadMore: cleanedObj.hadReadMore,
+                  isGibberish: isGibberishLine(cleanedObj.text),
+                  isSystemUI: SYSTEM_UI_LINE_RE.test(rawTxt) || SYSTEM_UI_LINE_RE.test(cleanedObj.text),
+                  x0: bbox.x0, y0: bbox.y0, x1: bbox.x1, y1: bbox.y1,
+                  imgW: prep.width, imgH: prep.height, isGreen: bg.isGreen, isBlue: bg.isBlue,
+                  confidence: typeof ln.confidence === "number" ? ln.confidence : 80
+                });
               });
-            });
-            // Release offscreen canvas pixel memory immediately
-            prep.origCanvas.width = 0; prep.ocrCanvas.width = 0;
-            shot.ocrCache[mediaMode] = structuredLines;
+              shot.ocrCache[mediaMode] = structuredLines;
+            } finally {
+              // Active RAM wipe of private screenshot pixel buffers
+              prep.origCtx.clearRect(0, 0, prep.width, prep.height);
+              prep.ocrCtx.clearRect(0, 0, prep.width, prep.height);
+              prep.origCanvas.width = 0; prep.origCanvas.height = 0;
+              prep.ocrCanvas.width = 0; prep.ocrCanvas.height = 0;
+            }
           }
           await worker.terminate();
           progressFill.style.width = "100%";
@@ -1847,7 +1965,7 @@
         } catch (_) {
           if (worker) { try { await worker.terminate(); } catch (_) {} }
           progressBox.classList.remove("visible");
-          showError("Could not read one of the screenshots. Try a clearer image or use WhatsApp .txt export.");
+          showError("Could not read one of the screenshots. Make sure the latest static.yml deploy is green, or use WhatsApp .txt export.");
           return false;
         }
       }
@@ -1863,14 +1981,11 @@
         return (1 - rightRatio) < leftRatio ? "right" : "left";
       }
 
-      // Deduplicate overlapping bubbles across consecutive scrolling screenshots (Jaccard + substring check)
       function deduplicateOverlappingBubbles(bubbles) {
         const kept = [];
         let mergedCount = 0;
 
-        function normTokens(str) {
-          return tokenizeWords(str).filter(function (w) { return w.length >= 2; });
-        }
+        function normTokens(str) { return tokenizeWords(str).filter(function (w) { return w.length >= 2; }); }
 
         function isOverlapDuplicate(a, b) {
           if (a.side !== b.side || a.shotNum === b.shotNum) return false;
@@ -1895,12 +2010,10 @@
         for (let i = 0; i < bubbles.length; i++) {
           const curr = bubbles[i];
           let matchedIdx = -1;
-          // Look back up to 5 bubbles from the immediately previous screenshot
           for (let j = Math.max(0, kept.length - 5); j < kept.length; j++) {
             if (isOverlapDuplicate(kept[j], curr)) { matchedIdx = j; break; }
           }
           if (matchedIdx !== -1) {
-            // Keep whichever version is longer/more complete
             if (curr.text.length > kept[matchedIdx].text.length) {
               kept[matchedIdx].text = curr.text;
               kept[matchedIdx].hadReadMore = kept[matchedIdx].hadReadMore || curr.hadReadMore;
@@ -1987,7 +2100,6 @@
       const DIRECT_YES_NO_RE = /^\s*(yes|yeah|yep|yup|aye|no|nah|nope|course|definitely|never)\b/i;
       const PRESENT_GEN_RE = /\b(always|never|usually|normally|everyone|nobody|people)\b/i;
 
-      // Catches both full stories (>=35w) AND cropped 20–34w story/narrative fragments
       function detectStoryOrPastedText(text, hadReadMore, adjacentToStory) {
         const clean = (text || "").trim();
         const wordCount = clean.split(/\s+/).filter(Boolean).length;
@@ -2010,7 +2122,7 @@
       }
 
       function parseMessages(rawText, defaultSender) {
-        const trimmed = (rawText || "").trim();
+        const trimmed = stripUnsafeChars(rawText, AEGIS_LIMITS.maxTextChars).trim();
         if (!trimmed) return [];
         const lines = trimmed.split(/\r?\n/);
         const waBracketRe = /^\[(\d{1,2}\/\d{1,2}\/\d{2,4},?\s+\d{1,2}:\d{2}(?::\d{2})?(?:\s?[APap][Mm])?)\]\s+([^:]{1,40}):\s*(.*)$/;
@@ -2080,33 +2192,22 @@
         };
       }
 
-      // Welford Online Variance + Empirical Bayes Shrinkage (k=3) + Winsorized +-3 sigma Clipping
       function computeEBBaseline(messages) {
         const K = 3;
-        const PRIOR_W_MEAN = 16.0, PRIOR_W_VAR = 81.0;       // sigma_0 = 9 words
-        const PRIOR_FP_MEAN = 0.09, PRIOR_FP_VAR = 0.0036;   // sigma_0 = 0.06
-        const PRIOR_TIDY_MEAN = 0.35, PRIOR_TIDY_VAR = 0.08;
+        const PRIOR_W_MEAN = 16.0, PRIOR_W_VAR = 81.0;
+        const PRIOR_FP_MEAN = 0.09, PRIOR_FP_VAR = 0.0036;
+        const PRIOR_TIDY_MEAN = 0.35;
         const PRIOR_MATTR_MEAN = 0.86, PRIOR_MATTR_VAR = 0.01;
 
-        const eligible = (messages || []).filter(function (m) {
-          const wc = measureTextStats(m.text).wordCount;
-          return wc >= 4;
-        });
+        const eligible = (messages || []).filter(function (m) { return measureTextStats(m.text).wordCount >= 4; });
         if (eligible.length === 0) return null;
 
-        let n = 0;
-        let wMean = 0, wM2 = 0;
-        let fpMean = 0, fpM2 = 0;
-        let tMean = 0, tM2 = 0;
-        let mMean = 0, mM2 = 0;
-        let usesContractions = false;
-        let periodCount = 0;
+        let n = 0, wMean = 0, wM2 = 0, fpMean = 0, fpM2 = 0, tMean = 0, mMean = 0, mM2 = 0;
+        let usesContractions = false, periodCount = 0;
         const lsmSum = [0, 0, 0, 0, 0, 0, 0, 0, 0];
 
         eligible.forEach(function (msg) {
           const st = measureTextStats(msg.text);
-
-          // Winsorize incoming length & fp against current EB estimate (+-3 sigma) so outliers don't poison baseline
           const curWMean = (n * wMean + K * PRIOR_W_MEAN) / (n + K);
           const curWSd = Math.sqrt(((n > 1 ? wM2 : 0) + K * PRIOR_W_VAR) / Math.max(1, n + K - 1));
           const xW = clamp(st.wordCount, curWMean - 3 * curWSd, curWMean + 3 * curWSd);
@@ -2118,7 +2219,7 @@
           n++;
           const dW = xW - wMean; wMean += dW / n; wM2 += dW * (xW - wMean);
           const dFp = xFp - fpMean; fpMean += dFp / n; fpM2 += dFp * (xFp - fpMean);
-          const dT = st.tidiness - tMean; tMean += dT / n; tM2 += dT * (st.tidiness - tMean);
+          tMean += (st.tidiness - tMean) / n;
           const dM = st.mattr25 - mMean; mMean += dM / n; mM2 += dM * (st.mattr25 - mMean);
 
           if (st.contractionCount > 0) usesContractions = true;
@@ -2126,23 +2227,15 @@
           for (let c = 0; c < 9; c++) lsmSum[c] += st.lsmVec[c];
         });
 
-        const ebWordMean = (n * wMean + K * PRIOR_W_MEAN) / (n + K);
-        const ebWordSd = Math.sqrt((wM2 + K * PRIOR_W_VAR) / Math.max(1, n + K - 1));
-        const ebFpMean = (n * fpMean + K * PRIOR_FP_MEAN) / (n + K);
-        const ebFpSd = Math.sqrt((fpM2 + K * PRIOR_FP_VAR) / Math.max(1, n + K - 1));
-        const ebTidyMean = (n * tMean + K * PRIOR_TIDY_MEAN) / (n + K);
-        const ebMattrMean = (n * mMean + K * PRIOR_MATTR_MEAN) / (n + K);
-        const ebMattrSd = Math.sqrt((mM2 + K * PRIOR_MATTR_VAR) / Math.max(1, n + K - 1));
-
         return {
           n: n,
-          ebWordMean: ebWordMean,
-          ebWordSd: ebWordSd,
-          ebFpMean: ebFpMean,
-          ebFpSd: ebFpSd,
-          ebTidyMean: ebTidyMean,
-          ebMattrMean: ebMattrMean,
-          ebMattrSd: ebMattrSd,
+          ebWordMean: (n * wMean + K * PRIOR_W_MEAN) / (n + K),
+          ebWordSd: Math.sqrt((wM2 + K * PRIOR_W_VAR) / Math.max(1, n + K - 1)),
+          ebFpMean: (n * fpMean + K * PRIOR_FP_MEAN) / (n + K),
+          ebFpSd: Math.sqrt((fpM2 + K * PRIOR_FP_VAR) / Math.max(1, n + K - 1)),
+          ebTidyMean: (n * tMean + K * PRIOR_TIDY_MEAN) / (n + K),
+          ebMattrMean: (n * mMean + K * PRIOR_MATTR_MEAN) / (n + K),
+          ebMattrSd: Math.sqrt((mM2 + K * PRIOR_MATTR_VAR) / Math.max(1, n + K - 1)),
           usesContractions: usesContractions,
           usuallyEndsPeriod: (periodCount / n) >= 0.45,
           lsmMean: lsmSum.map(function (v) { return v / n; })
@@ -2195,7 +2288,6 @@
         const contrastMatch = CONTRAST_RE.exec(text);
         const contrastPos = contrastMatch ? contrastMatch.index : -1;
 
-        // Bayes-optimal smooth marginal weights (no cliff jumps!)
         const pUnder25 = ageProbs.under25 || 0;
         const p25to44 = ageProbs["25to44"] || 0;
         const p45plus = ageProbs["45plus"] || 0;
@@ -2250,7 +2342,6 @@
         return selected;
       }
 
-      // Pass 1: Gather whole-thread soft Bayesian posteriors for Age, Region & Frame (order-invariant backward ripple)
       function computeWholeThreadPosteriors(evidencePool, ageSetting, regionSetting) {
         const lockAge = ageSetting !== "auto";
         const lockRegion = regionSetting !== "auto";
@@ -2274,7 +2365,7 @@
         );
 
         const frameLog = initLogPriors({ neutral_chat: 0.44, friendly_banter: 0.24, high_tension_honest: 0.16, guarded_evasive: 0.16 });
-        let neutralCapAcc = 0; // Caps neutral accumulation so clean messages never drown out banter/dialect signals
+        let neutralCapAcc = 0;
 
         evidencePool.forEach(function (msg) {
           const text = msg.text || "";
@@ -2305,7 +2396,6 @@
             });
           }
 
-          // Banter & frame cues
           if (st.banterCount >= 1) {
             frameLog.friendly_banter += Math.min(3.0, 1.40 * st.banterCount);
             frameLog.guarded_evasive -= 0.35;
@@ -2329,7 +2419,6 @@
         };
       }
 
-      // Score a single turn across the 6 orthogonal axes [0..1] + L1-bounded Logistic Model
       function scoreMessageModelS(msg, prevMsg, baseline, ageProbs, regProbs, frameProbs) {
         const stats = measureTextStats(msg.text);
         const matches = findPhraseMatchesSoft(msg.text, ageProbs, regProbs);
@@ -2337,12 +2426,9 @@
         const p45 = ageProbs["45plus"] || 0;
         const pBanter = frameProbs.friendly_banter || 0;
         const denom = Math.max(stats.wordCount, 10) / 10;
-
-        // Exponential saturation helper: S = 1 - exp(-sum / (max(W,10)/10))
         const sat = function (wSum) { return wSum > 0 ? 1 - Math.exp(-wSum / denom) : 0; };
 
-        let wTruth = 0, wDeflect = 0, wDist = 0, wHedge = 0;
-        let hasCoach = false;
+        let wTruth = 0, wDeflect = 0, wDist = 0, wHedge = 0, hasCoach = false;
         matches.forEach(function (m) {
           if (m.cat === "truth") wTruth += m.weight;
           else if (m.cat === "deflect") { wDeflect += m.weight; if (m.sub === "deflect_coach") hasCoach = true; }
@@ -2350,13 +2436,9 @@
           else if (m.cat === "hedge") wHedge += m.weight;
         });
 
-        // Axis 1: Credibility Oaths & Boosters
         const x1 = sat(wTruth);
-
-        // Axis 2: Deflection, Excuses & Story-Coaching (story-coaching gets a direct floor boost)
         const x2 = clamp(Math.max(sat(wDeflect), hasCoach ? 0.78 : 0), 0, 1);
 
-        // Axis 3: Psychological Distancing (passives + distal labels + EB 1st-person drop)
         let distStruct = 0;
         const isRantAboutOther = stats.secondPersonCount >= 2 && stats.secondPersonCount > stats.firstPersonCount * 1.5;
         if (!isRantAboutOther && stats.wordCount >= 22 && stats.firstPersonCount === 0) {
@@ -2381,7 +2463,6 @@
         }
         const x3 = clamp(Math.max(sat(wDist), distStruct, 0.5 * sat(wDist) + 0.6 * distStruct), 0, 1);
 
-        // Axis 4: Interactive Evasion (Dodged Question + TWP + Abrupt Period + Reply Delay + Hedge-in-Context)
         let x4 = 0;
         if (TWP_CORE_RE.test(msg.text) && TWP_TRAIL_RE.test(msg.text) && stats.wordCount <= 22) {
           x4 += 0.58;
@@ -2435,10 +2516,8 @@
             }
           }
         }
-        // Isolated hedges add only a small nudge (Hauch et al., 2015), scaling up if paired with evasion/excuses
         x4 = clamp(x4 + sat(wHedge) * (x4 > 0 || x1 > 0 || x2 > 0 ? 0.45 : 0.22), 0, 1);
 
-        // Axis 5: Within-Person Style Divergence (EB Length z >= 2.5 sigma + Over-Explaining + Formality/LSM shift)
         let x5 = 0;
         const styleNotes = [];
         if (baseline) {
@@ -2482,15 +2561,11 @@
         }
         x5 = clamp(x5, 0, 1);
 
-        // Axis 6: Verifiability Anchor Offset (Protective Negative Weight — Nahari & Vrij)
         const factCount = extractVerifiableFacts([msg]).length;
         const x6 = clamp(factCount / 3, 0, 1);
 
-        // L1-Bounded 6-Axis Logistic Model (sum of positive weights = 4.00)
-        const b0 = -2.20; // Honest base rate p0 = 0.100
-        const p0 = sigmoid(b0);
-        const posAxes = [x1, x2, x3, x4, x5];
-        const activeAxesCount = posAxes.filter(function (v) { return v >= 0.28; }).length;
+        const b0 = -2.20, p0 = sigmoid(b0);
+        const activeAxesCount = [x1, x2, x3, x4, x5].filter(function (v) { return v >= 0.28; }).length;
         const clusterBonus = activeAxesCount >= 2 ? 0.60 : 0;
         const localBanterPen = stats.banterCount > 0 ? Math.min(0.85, 0.42 * stats.banterCount) : 0;
 
@@ -2509,84 +2584,54 @@
         const rawProb = sigmoid(eta);
         const confDamper = clamp(stats.wordCount / (stats.wordCount + 8), 0.15, 0.95);
         let dampedProb = p0 + confDamper * (rawProb - p0);
-
-        // Pure isolated hedges (zero oaths/deflections/distancing/shifts) cannot exceed 0.28
         if (wTruth === 0 && wDeflect === 0 && wDist === 0 && shifts.length === 0) {
           dampedProb = Math.min(dampedProb, 0.25);
         }
         dampedProb = clamp(dampedProb, 0.03, 0.78);
 
         return {
-          msg: msg,
-          stats: stats,
-          matches: matches,
-          shifts: shifts,
+          msg: msg, stats: stats, matches: matches, shifts: shifts,
           axes: { x1: x1, x2: x2, x3: x3, x4: x4, x5: x5, x6: x6 },
-          prob: dampedProb,
-          factCount: factCount,
-          activeAxesCount: activeAxesCount
+          prob: dampedProb, factCount: factCount, activeAxesCount: activeAxesCount
         };
       }
 
-      // Full 2-Pass Model S Pipeline (with 1 Lipschitz-contractive EM frame refinement)
       function runModelSAnalysis(activeMsgs, externalBaselinePool, ageSetting, regionSetting, savedBaseline) {
         const evidencePool = (externalBaselinePool && externalBaselinePool.length ? externalBaselinePool : []).concat(activeMsgs);
 
-        // Empirical Bayes Baseline (Saved > External Chat Context > Active Thread)
         let baseline = savedBaseline || null;
-        if (!baseline && externalBaselinePool && externalBaselinePool.length >= 2) {
-          baseline = computeEBBaseline(externalBaselinePool);
-        } else if (!baseline && activeMsgs.length >= 2) {
-          baseline = computeEBBaseline(activeMsgs);
-        }
+        if (!baseline && externalBaselinePool && externalBaselinePool.length >= 2) baseline = computeEBBaseline(externalBaselinePool);
+        else if (!baseline && activeMsgs.length >= 2) baseline = computeEBBaseline(activeMsgs);
 
-        // Pass 1: Whole-thread Soft Bayesian Posteriors
         const p1 = computeWholeThreadPosteriors(evidencePool, ageSetting, regionSetting);
-
-        // Pass 2a: Score messages under Pass-1 posteriors & run 1 contractive EM update on Frame
         const pass2a = activeMsgs.map(function (m) {
           return scoreMessageModelS(m, m.prevContext, baseline, p1.ageProbs, p1.regProbs, p1.frameProbs);
         });
 
         const refinedFrameLog = Object.assign({}, p1.frameLog);
         pass2a.forEach(function (res) {
-          if (res.activeAxesCount >= 2 || res.prob >= 0.45) {
-            refinedFrameLog.guarded_evasive += clamp(res.prob * 1.4, 0, 1.1);
-          } else if (res.prob <= 0.16 && res.factCount >= 1) {
-            refinedFrameLog.high_tension_honest += 0.45;
-          }
+          if (res.activeAxesCount >= 2 || res.prob >= 0.45) refinedFrameLog.guarded_evasive += clamp(res.prob * 1.4, 0, 1.1);
+          else if (res.prob <= 0.16 && res.factCount >= 1) refinedFrameLog.high_tension_honest += 0.45;
         });
         const finalFrameProbs = normalizeLogProbs(refinedFrameLog);
 
-        // Pass 2b: Final Bayes-optimal scores under converged posteriors
         const outputs = activeMsgs.map(function (m) {
           return scoreMessageModelS(m, m.prevContext, baseline, p1.ageProbs, p1.regProbs, finalFrameProbs);
         });
 
-        // Non-Inflating Thread Aggregation (Thresholded Noisy-OR, p_floor = 0.35, alpha = 0.25, cap = 0.78)
         let pMax = 0.10, peakIdx = 0;
-        for (let i = 0; i < outputs.length; i++) {
-          if (outputs[i].prob > pMax) { pMax = outputs[i].prob; peakIdx = i; }
-        }
+        for (let i = 0; i < outputs.length; i++) if (outputs[i].prob > pMax) { pMax = outputs[i].prob; peakIdx = i; }
         let prod = 1.0;
         for (let i = 0; i < outputs.length; i++) {
           if (i === peakIdx) continue;
-          const excess = Math.max(0, outputs[i].prob - 0.35);
-          prod *= (1 - 0.25 * excess);
+          prod *= (1 - 0.25 * Math.max(0, outputs[i].prob - 0.35));
         }
         const threadProb = outputs.length === 0 ? 0.10 : clamp(pMax + (1 - pMax) * (1 - prod), 0.03, 0.78);
 
         return {
-          ageProbs: p1.ageProbs,
-          regProbs: p1.regProbs,
-          frameProbs: finalFrameProbs,
-          topAge: argMax(p1.ageProbs).key,
-          topReg: argMax(p1.regProbs).key,
-          topFrame: argMax(finalFrameProbs).key,
-          baseline: baseline,
-          outputs: outputs,
-          peakOutput: outputs[peakIdx] || null,
-          threadProb: threadProb
+          ageProbs: p1.ageProbs, regProbs: p1.regProbs, frameProbs: finalFrameProbs,
+          topAge: argMax(p1.ageProbs).key, topReg: argMax(p1.regProbs).key, topFrame: argMax(finalFrameProbs).key,
+          baseline: baseline, outputs: outputs, peakOutput: outputs[peakIdx] || null, threadProb: threadProb
         };
       }
 
@@ -2606,6 +2651,7 @@
       const probGrid = document.getElementById("probGrid");
       const axisGrid = document.getElementById("axisGrid");
       const ebStatsNote = document.getElementById("ebStatsNote");
+      const secStatusLine = document.getElementById("secStatusLine");
       const banterNotice = document.getElementById("banterNotice");
       const innocentBox = document.getElementById("innocentBox");
       const innocentText = document.getElementById("innocentText");
@@ -2685,31 +2731,17 @@
       }
 
       function getVerdictFromProb(prob, totalFlags) {
-        if (totalFlags === 0 || prob < 0.26) {
-          return { label: "Looks Honest", color: "var(--sig-low)", line: "No strong warning signs of a lie stood out." };
-        }
-        if (prob < 0.44) {
-          return { label: "A Bit Dodgy", color: "var(--sig-mild)", line: "A few mild signs—worth checking a plain fact before jumping to conclusions." };
-        }
-        if (prob < 0.62) {
-          return { label: "Looks Dodgy", color: "var(--sig-dodgy)", line: "Multiple clustered warning signs suggest they may be dodging or softening the truth." };
-        }
+        if (totalFlags === 0 || prob < 0.26) return { label: "Looks Honest", color: "var(--sig-low)", line: "No strong warning signs of a lie stood out." };
+        if (prob < 0.44) return { label: "A Bit Dodgy", color: "var(--sig-mild)", line: "A few mild signs—worth checking a plain fact before jumping to conclusions." };
+        if (prob < 0.62) return { label: "Looks Dodgy", color: "var(--sig-dodgy)", line: "Multiple clustered warning signs suggest they may be dodging or softening the truth." };
         return { label: "High Warning Signal", color: "var(--sig-high)", line: "Strong clusters of oaths, excuses, coaching, or question-dodging point heavily toward deception." };
       }
 
       function buildInnocentAlternative(catCounts, pBanter, topAge, factChipsCount) {
-        if (pBanter >= 0.42) {
-          return "Strong UK banter/joking cues were found across this thread—exaggerated words or slagging each other off can look defensive out of context.";
-        }
-        if (catCounts.hedge > 0 && catCounts.truth === 0 && catCounts.deflect === 0 && catCounts.struct === 0) {
-          return "Uncertain words alone do not prove a lie (research shows honest people hedge when tired or genuinely unsure about exact details).";
-        }
-        if (topAge === "under25" && catCounts.truth > 0) {
-          return "Under-25s frequently drop words like 'literally', 'honestly', or 'no cap' just for everyday emphasis.";
-        }
-        if (factChipsCount >= 3) {
-          return "They included several checkable facts (times, places, or names) below—verify one directly rather than guessing.";
-        }
+        if (pBanter >= 0.42) return "Strong UK banter/joking cues were found across this thread—exaggerated words or slagging each other off can look defensive out of context.";
+        if (catCounts.hedge > 0 && catCounts.truth === 0 && catCounts.deflect === 0 && catCounts.struct === 0) return "Uncertain words alone do not prove a lie (research shows honest people hedge when tired or genuinely unsure about exact details).";
+        if (topAge === "under25" && catCounts.truth > 0) return "Under-25s frequently drop words like 'literally', 'honestly', or 'no cap' just for everyday emphasis.";
+        if (factChipsCount >= 3) return "They included several checkable facts (times, places, or names) below—verify one directly rather than guessing.";
         return "People who feel put on the spot, stressed, or accused while innocent can still sound defensive or over-explain to clear themselves.";
       }
 
@@ -2890,16 +2922,13 @@
 
         const parts = [];
         if (state.filterTagText) parts.push(state.filterTagText);
-        if (state.mergedOverlapCount > 0) {
-          parts.push("Merged " + state.mergedOverlapCount + " overlapping bubble" + (state.mergedOverlapCount === 1 ? "" : "s"));
-        }
+        if (state.mergedOverlapCount > 0) parts.push("Merged " + state.mergedOverlapCount + " overlap" + (state.mergedOverlapCount === 1 ? "" : "s"));
         parts.push(AGE_LABELS[model.topAge] + " (" + agePct + "%) · " + REGION_LABELS[model.topReg] + " (" + regPct + "%) · " + FRAME_LABELS[model.topFrame] + " (" + framePct + "%)");
-        if (savedKey) parts.push("Saved style: " + savedKey);
+        if (savedKey) parts.push("Saved: " + savedKey);
 
         summaryFilterTag.textContent = parts.join(" — ");
         summaryFilterTag.classList.add("visible");
 
-        // Populate Model S Panel
         bayesSummaryTitle.textContent = "How Model S worked this out (" + FRAME_LABELS[model.topFrame] + ")";
         probGrid.innerHTML =
           renderProbCard("Age / Style", model.ageProbs, AGE_LABELS, model.topAge) +
@@ -2913,6 +2942,10 @@
         ebStatsNote.textContent = model.baseline
           ? "Empirical-Bayes baseline (k=3, ±3σ Winsorized, n=" + model.baseline.n + "): avg length " + model.baseline.ebWordMean.toFixed(1) + " ± " + model.baseline.ebWordSd.toFixed(1) + " words · 1st-person rate " + Math.round(model.baseline.ebFpMean * 100) + "%."
           : "Single-message mode: using UK chat population priors (μ₀=16w, p₀=10%, short-text damper active).";
+
+        secStatusLine.textContent =
+          "AegisCore-Lite active: Strict CSP (zero outbound connections) · Self-hosted OCR · Blocked files: " +
+          aegisAudit.blockedFiles + " · CSP blocks: " + aegisAudit.cspViolations;
 
         const pBanter = model.frameProbs.friendly_banter || 0;
         if (pBanter >= 0.42 && activeMsgs.length > 0) {
@@ -2986,7 +3019,7 @@
 
       async function runScan() {
         hideInspector(); showError("");
-        const boxText = mainInput.value.trim();
+        const boxText = stripUnsafeChars(mainInput.value, AEGIS_LIMITS.maxTextChars).trim();
         const hasShots = screenshots.length > 0, hasTxt = Boolean(importedTxtChat);
 
         if (!boxText && !hasShots && !hasTxt) {
@@ -3051,7 +3084,6 @@
             return { sender: m.sender, time: m.time, tsMs: m.tsMs, text: m.text, prevContext: idx === 0 ? lastOtherQuestion : parsedExact[idx - 1], ignored: false, autoReason: null };
           });
         } else if (hasSourceFile && mode === "all") {
-          // Strict isolation: Full-Chat mode checks ONLY the chat's target speaker bubbles (never leaks Box 2 in)
           let prevWasStory = false;
           allContextTurns.forEach(function (b, idx) {
             if (b.isTarget) {
