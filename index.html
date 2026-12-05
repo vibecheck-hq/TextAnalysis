@@ -11,7 +11,7 @@
   <title>DodgyCheck</title>
   <style>
     /* ==========================================================================
-       DodgyCheck v4.0 — Closed-Loop Bayesian Dark-Slate Theme
+       DodgyCheck v5.0 (Model S) — Phone-Compact Offline Dark-Slate Theme
        ========================================================================== */
     :root {
       --bg: #12151a;
@@ -62,31 +62,32 @@
       -webkit-text-size-adjust: 100%;
     }
 
-    body { padding: 16px 14px 136px; }
+    body { padding: 12px 12px 132px; }
 
-    .container { width: 100%; max-width: 760px; margin: 0 auto; }
+    .container { width: 100%; max-width: 720px; margin: 0 auto; }
 
-    /* Header */
+    /* Compact Header */
     header {
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
+      padding-bottom: 9px;
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     h1 {
-      margin: 0 0 4px 0;
-      font-size: 1.55rem;
+      margin: 0;
+      font-size: 1.38rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: #f8fafc;
+      line-height: 1.2;
     }
 
-    .subtitle { margin: 0; font-size: 0.94rem; color: var(--text-muted); }
+    .subtitle { margin: 2px 0 0; font-size: 0.86rem; color: var(--text-muted); }
 
     .install-btn {
       display: none;
@@ -95,45 +96,45 @@
       background-color: #1c2b45;
       border: 1px solid var(--accent);
       color: #bfdbfe;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      padding: 8px 13px;
-      min-height: 40px;
+      padding: 7px 12px;
+      min-height: 36px;
       border-radius: 999px;
       cursor: pointer;
     }
     .install-btn.visible { display: inline-flex; }
 
     /* Step Blocks */
-    .step-block { margin-bottom: 14px; }
-    .step-label { display: block; font-size: 0.94rem; font-weight: 700; color: #f1f5f9; margin-bottom: 5px; }
-    .step-help { margin: 0 0 8px 0; font-size: 0.84rem; color: var(--text-muted); }
+    .step-block { margin-bottom: 10px; }
+    .step-label { display: block; font-size: 0.88rem; font-weight: 700; color: #f1f5f9; margin-bottom: 5px; }
 
-    /* Upload / Import Box */
+    /* Compact Upload Strip */
     .upload-box {
       background-color: var(--surface);
       border: 1.5px dashed var(--border);
       border-radius: 10px;
-      padding: 12px;
+      padding: 10px;
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
     .upload-box.drag-over { border-color: var(--accent); background-color: #1e2636; }
 
-    .upload-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-    .upload-btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .upload-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px; }
+    .upload-btn-group { display: flex; flex-wrap: wrap; gap: 7px; flex: 1 1 auto; }
 
     .upload-btn {
+      flex: 1 1 132px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       background-color: var(--surface-2);
       border: 1px solid #3b4658;
       color: #f8fafc;
       font-weight: 600;
-      font-size: 0.9rem;
-      padding: 10px 14px;
-      min-height: 44px;
+      font-size: 0.86rem;
+      padding: 9px 12px;
+      min-height: 42px;
       border-radius: 8px;
       cursor: pointer;
       touch-action: manipulation;
@@ -142,141 +143,133 @@
     .upload-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .upload-btn.txt-btn { border-color: #2f5a4a; color: #bbf7d0; }
 
-    .upload-count { font-size: 0.86rem; color: var(--text-muted); font-weight: 600; }
-    .upload-note { margin: 8px 0 0; font-size: 0.84rem; color: #fbbf24; display: none; }
+    .upload-count { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
+    .upload-note { margin: 7px 0 0; font-size: 0.82rem; color: #fbbf24; display: none; }
     .upload-note.visible { display: block; }
 
     /* WhatsApp .txt Bar */
     .txt-loaded-bar {
       display: none;
-      margin-top: 10px;
-      padding: 10px 12px;
+      margin-top: 9px;
+      padding: 9px 10px;
       background-color: #14221d;
       border: 1px solid #2b6e52;
       border-radius: 8px;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
     .txt-loaded-bar.visible { display: flex; }
     .txt-loaded-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 0.86rem;
-      color: #bbf7d0;
-      font-weight: 600;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap; font-size: 0.82rem; color: #bbf7d0; font-weight: 600;
     }
-    .txt-speaker-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.84rem; color: #d6dde8; }
-
-    .mini-select {
-      background-color: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 7px 10px;
-      min-height: 38px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      flex: 1 1 160px;
-    }
-
-    .mini-btn {
-      background-color: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 6px;
-      padding: 6px 11px;
-      min-height: 36px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .txt-speaker-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 0.82rem; color: #d6dde8; }
 
     /* Thumbnails */
-    .thumbs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 10px; margin-top: 12px; }
+    .thumbs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin-top: 10px; }
     .thumbs-grid:empty { display: none; }
-    .thumb-card { background-color: var(--bg); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+    .thumb-card { background-color: var(--bg); border: 1px solid var(--border); border-radius: 7px; overflow: hidden; display: flex; flex-direction: column; }
     .thumb-img-wrap { position: relative; width: 100%; aspect-ratio: 3 / 4; background-color: #0b0d11; overflow: hidden; }
     .thumb-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .thumb-badge {
-      position: absolute; top: 6px; left: 6px;
-      background-color: rgba(18, 21, 26, 0.88);
-      border: 1px solid var(--accent);
-      color: #ffffff;
-      font-size: 0.78rem; font-weight: 700;
-      min-width: 24px; height: 24px; padding: 0 6px;
-      border-radius: 999px;
-      display: inline-flex; align-items: center; justify-content: center;
+      position: absolute; top: 4px; left: 4px;
+      background-color: rgba(18, 21, 26, 0.88); border: 1px solid var(--accent); color: #ffffff;
+      font-size: 0.72rem; font-weight: 700; min-width: 21px; height: 21px; padding: 0 5px;
+      border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
     }
     .thumb-remove {
-      position: absolute; top: 5px; right: 5px;
-      width: 28px; height: 28px; min-height: 28px; padding: 0;
-      border-radius: 999px;
-      background-color: rgba(18, 21, 26, 0.9);
-      border: 1px solid #ef4444; color: #fecaca;
-      font-size: 0.95rem; font-weight: 700;
-      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      position: absolute; top: 4px; right: 4px;
+      width: 24px; height: 24px; min-height: 24px; padding: 0; border-radius: 999px;
+      background-color: rgba(18, 21, 26, 0.9); border: 1px solid #ef4444; color: #fecaca;
+      font-size: 0.84rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .thumb-controls { display: flex; border-top: 1px solid var(--border); }
     .thumb-move {
-      flex: 1; min-height: 34px; padding: 4px;
-      border: none; border-radius: 0;
-      background-color: var(--surface-2); color: var(--text);
-      font-size: 0.9rem; font-weight: 700; cursor: pointer;
+      flex: 1; min-height: 30px; padding: 2px; border: none; border-radius: 0;
+      background-color: var(--surface-2); color: var(--text); font-size: 0.84rem; font-weight: 700; cursor: pointer;
     }
     .thumb-move:first-child { border-right: 1px solid var(--border); }
     .thumb-move:disabled { opacity: 0.3; cursor: not-allowed; }
 
-    /* Screenshot Settings */
-    .shot-settings { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); flex-direction: column; gap: 10px; }
-    .shot-settings.visible { display: flex; }
-
-    .setting-row { display: flex; flex-direction: column; gap: 6px; }
-    .setting-title { font-size: 0.84rem; font-weight: 700; color: #cbd5e1; }
-    .pill-group { display: flex; flex-wrap: wrap; gap: 7px; }
-
-    .choice-pill {
-      position: relative;
-      flex: 1 1 82px;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      background-color: var(--bg);
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 9px;
-      min-height: 40px;
-      cursor: pointer;
-      font-size: 0.84rem; font-weight: 600;
-      color: var(--text-muted);
-      user-select: none; text-align: center;
+    /* Quick Bubble-Side Strip (only visible when screenshots exist) */
+    .quick-side-bar {
+      display: none;
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      flex-direction: column;
+      gap: 6px;
     }
-    .choice-pill input { position: absolute; opacity: 0; pointer-events: none; }
-    .choice-pill.selected { border-color: var(--accent); background-color: #1c2638; color: #ffffff; }
+    .quick-side-bar.visible { display: flex; }
 
-    .bubble-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; display: inline-block; border: 1px solid rgba(255, 255, 255, 0.35); }
-    .dot-white { background-color: #f1f5f9; }
-    .dot-green { background-color: #4ade80; }
-    .dot-blue { background-color: #60a5fa; }
-
-    /* Context Tuning Strip (Auto Bayesian Default + Overrides + Saved Person Style) */
-    .context-card {
+    /* Collapsible Phone-Compact Options Drawer */
+    details.options-drawer {
+      margin-bottom: 10px;
       background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 11px 12px;
-      margin-bottom: 14px;
+      padding: 9px 11px;
+    }
+    details.options-drawer summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      user-select: none;
+    }
+    details.options-drawer summary::-webkit-details-marker { display: none; }
+    .options-tags { font-size: 0.76rem; font-weight: 600; color: #93c5fd; text-align: right; }
+
+    .options-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-    .context-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 580px) { .context-grid { grid-template-columns: 1.35fr 1fr; } }
+    .options-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 560px) { .options-grid { grid-template-columns: 1.3fr 1fr; } }
 
-    .profile-row {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-      padding-top: 8px; border-top: 1px dashed var(--border);
+    .shot-extra-opts { display: none; flex-direction: column; gap: 10px; }
+    .shot-extra-opts.visible { display: flex; }
+
+    .setting-row { display: flex; flex-direction: column; gap: 5px; }
+    .setting-title { font-size: 0.8rem; font-weight: 700; color: #cbd5e1; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .choice-pill {
+      position: relative;
+      flex: 1 1 74px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background-color: var(--bg); border: 1.5px solid var(--border); border-radius: 7px;
+      padding: 7px 8px; min-height: 38px; cursor: pointer;
+      font-size: 0.82rem; font-weight: 600; color: var(--text-muted); user-select: none; text-align: center;
     }
+    .choice-pill input { position: absolute; opacity: 0; pointer-events: none; }
+    .choice-pill.selected { border-color: var(--accent); background-color: #1c2638; color: #ffffff; }
+
+    .bubble-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; display: inline-block; border: 1px solid rgba(255, 255, 255, 0.35); }
+    .dot-white { background-color: #f1f5f9; }
+    .dot-green { background-color: #4ade80; }
+    .dot-blue { background-color: #60a5fa; }
+
+    .mini-select {
+      background-color: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 6px 9px; min-height: 38px;
+      font-family: inherit; font-size: 0.84rem; flex: 1 1 150px;
+    }
+    .mini-btn {
+      background-color: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      border-radius: 6px; padding: 6px 11px; min-height: 36px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+
+    .profile-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding-top: 8px; border-top: 1px dashed var(--border); }
 
     /* Textarea + Extra-Large Corner Drag Handle */
     .textarea-wrap { position: relative; width: 100%; }
@@ -285,13 +278,13 @@
       width: 100%;
       background-color: var(--surface); color: var(--text);
       border: 1px solid var(--border); border-radius: 10px;
-      padding: 12px 14px 56px 14px;
-      font-family: inherit; font-size: 1rem; line-height: 1.5;
+      padding: 11px 13px 54px 13px;
+      font-family: inherit; font-size: 0.98rem; line-height: 1.48;
       resize: none; display: block;
     }
     textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
     textarea::placeholder { color: #6b7687; }
-    #mainInput { height: 165px; min-height: 120px; max-height: 820px; }
+    #mainInput { height: 132px; min-height: 106px; max-height: 780px; }
 
     .resize-handle {
       position: absolute; right: 2px; bottom: 2px;
@@ -303,196 +296,148 @@
       cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none; z-index: 5;
     }
     .resize-handle:hover, .resize-handle.dragging { background-color: var(--accent); border-color: #93c5fd; }
-    .resize-handle svg { width: 30px; height: 30px; pointer-events: none; }
+    .resize-handle svg { width: 28px; height: 28px; pointer-events: none; }
 
     /* Mode Choice */
-    .mode-bar { display: none; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .mode-bar { display: none; gap: 7px; margin-bottom: 10px; flex-wrap: wrap; }
     .mode-bar.visible { display: flex; }
 
     .mode-option {
-      flex: 1 1 180px; display: flex; align-items: center; gap: 8px;
+      flex: 1 1 160px; display: flex; align-items: center; gap: 7px;
       background-color: var(--surface); border: 1.5px solid var(--border);
-      border-radius: 8px; padding: 10px 12px; min-height: 46px;
-      cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--text-muted); user-select: none;
+      border-radius: 8px; padding: 8px 10px; min-height: 42px;
+      cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); user-select: none;
     }
-    .mode-option input { margin: 0; width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; }
+    .mode-option input { margin: 0; width: 17px; height: 17px; accent-color: var(--accent); flex-shrink: 0; }
     .mode-option.selected { border-color: var(--accent); background-color: #1c2638; color: #ffffff; }
 
     /* Action Bar */
-    .action-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .action-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
     button {
-      font-family: inherit; font-size: 0.98rem; font-weight: 600;
-      border-radius: 8px; padding: 12px 18px; min-height: 48px;
+      font-family: inherit; font-size: 0.96rem; font-weight: 600;
+      border-radius: 8px; padding: 11px 16px; min-height: 46px;
       cursor: pointer; border: 1px solid var(--border);
       background-color: var(--surface-2); color: var(--text); touch-action: manipulation;
     }
     button:active { opacity: 0.85; }
-    button.primary { background-color: var(--accent); border-color: var(--accent); color: #ffffff; flex: 1 1 180px; }
+    button.primary { background-color: var(--accent); border-color: var(--accent); color: #ffffff; flex: 1 1 170px; }
     button.primary:hover { background-color: var(--accent-hover); }
     button.primary:disabled { opacity: 0.55; cursor: wait; }
     button.secondary { flex: 0 1 auto; }
     button.secondary:hover { background-color: #2b3341; }
 
     /* Progress & Errors */
-    .progress-box { display: none; margin-top: 14px; background-color: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+    .progress-box { display: none; margin-top: 12px; background-color: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 11px 13px; }
     .progress-box.visible { display: block; }
-    .progress-text { margin: 0 0 8px 0; font-size: 0.92rem; font-weight: 600; color: #f1f5f9; }
-    .progress-track { width: 100%; height: 10px; background-color: var(--bg); border-radius: 999px; overflow: hidden; }
+    .progress-text { margin: 0 0 7px 0; font-size: 0.88rem; font-weight: 600; color: #f1f5f9; }
+    .progress-track { width: 100%; height: 9px; background-color: var(--bg); border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; width: 0%; background-color: var(--accent); transition: width 0.15s ease; }
 
     .status-error {
-      display: none; margin-top: 12px;
+      display: none; margin-top: 10px;
       background-color: rgba(239, 68, 68, 0.16); border: 1px solid #f87171;
-      color: #fecaca; border-radius: 8px; padding: 10px 12px; font-size: 0.9rem;
+      color: #fecaca; border-radius: 8px; padding: 9px 11px; font-size: 0.88rem;
     }
     .status-error.visible { display: block; }
 
     /* Results */
-    #resultsSection { margin-top: 22px; display: none; }
+    #resultsSection { margin-top: 18px; display: none; }
     #resultsSection.visible { display: block; }
 
     .summary-bar {
       background-color: var(--surface); border: 1px solid var(--border);
-      border-radius: 10px; padding: 14px 16px; margin-bottom: 12px;
+      border-radius: 10px; padding: 13px 14px; margin-bottom: 12px;
     }
     .summary-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-    .signal-badge { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; color: #ffffff; }
-    .signal-dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
-    .summary-counts { font-size: 0.9rem; color: #cbd5e1; font-weight: 600; }
-    .summary-verdict-line { margin: 0 0 6px 0; font-size: 0.96rem; color: #e6ebf2; }
-
-    .summary-filter-tag { display: none; margin: 0 0 8px 0; font-size: 0.82rem; color: #93c5fd; font-weight: 600; }
+    .signal-badge { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 1.18rem; color: #ffffff; }
+    .signal-dot { width: 13px; height: 13px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .signal-pct-pill {
+      font-size: 0.76rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background-color: var(--bg); border: 1px solid var(--border); color: #cbd5e1;
+    }
+    .summary-counts { font-size: 0.86rem; color: #cbd5e1; font-weight: 600; }
+    .summary-verdict-line { margin: 0 0 6px 0; font-size: 0.94rem; color: #e6ebf2; }
+    .summary-filter-tag { display: none; margin: 0 0 8px 0; font-size: 0.8rem; color: #93c5fd; font-weight: 600; }
     .summary-filter-tag.visible { display: block; }
 
-    /* Closed-Loop Bayesian Summary & Collapsible Trace */
+    /* Model S Soft-Bayesian Collapsible Panel */
     .bayes-details {
-      margin: 8px 0;
-      background-color: var(--bg);
-      border: 1px solid #2e3b52;
-      border-radius: 8px;
-      padding: 8px 11px;
+      margin: 8px 0; background-color: var(--bg); border: 1px solid #2e3b52;
+      border-radius: 8px; padding: 8px 10px;
     }
     .bayes-details summary {
-      cursor: pointer;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #93c5fd;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      user-select: none;
+      cursor: pointer; font-size: 0.82rem; font-weight: 700; color: #93c5fd; list-style: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; user-select: none;
     }
     .bayes-details summary::-webkit-details-marker { display: none; }
     .bayes-pill-tag {
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background-color: rgba(59, 130, 246, 0.18);
-      border: 1px solid rgba(96, 165, 250, 0.45);
-      color: #dbeafe;
-      white-space: nowrap;
+      font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background-color: rgba(59, 130, 246, 0.18); border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #dbeafe; white-space: nowrap;
     }
-
-    .bayes-body {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 0.84rem;
-    }
-
-    .prob-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
+    .bayes-body { margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--border); display: flex; flex-direction: column; gap: 9px; font-size: 0.82rem; }
+    .prob-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
     @media (min-width: 560px) { .prob-grid { grid-template-columns: 1fr 1fr 1fr; } }
 
-    .prob-card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 8px 10px;
-    }
-    .prob-card-title {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      margin: 0 0 6px 0;
-    }
+    .prob-card { background-color: var(--surface); border: 1px solid var(--border); border-radius: 7px; padding: 8px 9px; }
+    .prob-card-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin: 0 0 6px 0; }
     .prob-row { margin-bottom: 5px; }
     .prob-row:last-child { margin-bottom: 0; }
-    .prob-row-top { display: flex; justify-content: space-between; font-size: 0.78rem; color: #dbeafe; margin-bottom: 2px; }
+    .prob-row-top { display: flex; justify-content: space-between; font-size: 0.76rem; color: #dbeafe; margin-bottom: 2px; }
     .prob-row-top.winner { font-weight: 700; color: #ffffff; }
     .prob-bar-bg { width: 100%; height: 5px; background-color: var(--bg); border-radius: 999px; overflow: hidden; }
     .prob-bar-fill { height: 100%; background-color: #475569; border-radius: 999px; }
     .prob-bar-fill.winner { background-color: var(--accent); }
+    .prob-bar-fill.protect { background-color: #22c55e; }
 
-    .trace-list {
-      margin: 0;
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      color: #cbd5e1;
-      font-size: 0.82rem;
-      line-height: 1.45;
-    }
-    .trace-ripple { color: #fde68a; font-weight: 600; }
-    .trace-lock { color: #86efac; font-weight: 600; }
+    .axis-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }
+    @media (min-width: 520px) { .axis-grid { grid-template-columns: 1fr 1fr; } }
 
     .banter-notice {
-      display: none; margin: 8px 0 6px 0; padding: 8px 10px;
+      display: none; margin: 7px 0 5px 0; padding: 7px 10px;
       background-color: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.4);
-      border-radius: 7px; font-size: 0.84rem; color: #bbf7d0;
+      border-radius: 7px; font-size: 0.82rem; color: #bbf7d0;
     }
     .banter-notice.visible { display: block; }
 
     .innocent-box {
-      display: none; margin: 10px 0 6px 0; padding: 9px 11px;
+      display: none; margin: 8px 0 5px 0; padding: 8px 10px;
       background-color: var(--bg); border: 1px solid var(--border); border-left: 3px solid #60a5fa;
-      border-radius: 6px; font-size: 0.85rem; color: #cbd5e1; line-height: 1.45;
+      border-radius: 6px; font-size: 0.84rem; color: #cbd5e1; line-height: 1.45;
     }
     .innocent-box.visible { display: block; }
     .innocent-label { color: #93c5fd; font-weight: 700; }
 
-    .summary-note { margin: 6px 0 0; font-size: 0.82rem; color: var(--text-muted); }
+    .summary-note { margin: 6px 0 0; font-size: 0.8rem; color: var(--text-muted); }
 
     /* Checkable Facts Strip */
     .facts-box {
       display: none; background-color: var(--surface); border: 1px solid var(--border);
-      border-radius: 10px; padding: 11px 14px; margin-bottom: 12px;
+      border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
     }
     .facts-box.visible { display: block; }
-    .facts-title { margin: 0 0 7px 0; font-size: 0.88rem; font-weight: 700; color: #f1f5f9; }
+    .facts-title { margin: 0 0 6px 0; font-size: 0.86rem; font-weight: 700; color: #f1f5f9; }
     .facts-list { display: flex; flex-wrap: wrap; gap: 6px; }
     .fact-chip {
-      display: inline-flex; align-items: center; gap: 5px;
-      font-size: 0.8rem; padding: 4px 9px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.78rem; padding: 4px 8px; border-radius: 999px;
       background-color: var(--bg); border: 1px solid #354154; color: #dbeafe;
     }
     .fact-chip.warn-chip { border-color: #b45309; color: #fde68a; }
 
     /* Filters */
-    .legend-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .legend-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
     .filter-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 10px; min-height: 38px; border-radius: 6px;
-      font-size: 0.84rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 9px; min-height: 36px; border-radius: 6px;
+      font-size: 0.8rem; font-weight: 600;
       border: 1px solid var(--border); background-color: var(--surface);
       color: var(--text); cursor: pointer; user-select: none;
     }
     .filter-pill input { margin: 0; accent-color: var(--accent); cursor: pointer; }
     .filter-pill.off { opacity: 0.45; }
-    .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .swatch { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
     .swatch-truth { background-color: var(--cat-truth-border); }
     .swatch-dist { background-color: var(--cat-dist-border); }
     .swatch-hedge { background-color: var(--cat-hedge-border); }
@@ -500,27 +445,33 @@
     .swatch-struct { background-color: var(--cat-struct-border); }
 
     /* Messages */
-    .messages-container { display: flex; flex-direction: column; gap: 10px; }
-    .msg-card { background-color: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+    .messages-container { display: flex; flex-direction: column; gap: 9px; }
+    .msg-card { background-color: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 11px 13px; }
     .msg-card.focus-card { border-color: var(--accent); border-width: 1.5px; }
     .msg-card.ignored-card {
-      background-color: #151920; border: 1px dashed #334054; padding: 10px 12px;
+      background-color: #151920; border: 1px dashed #334054; padding: 9px 11px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .ignored-text { flex: 1 1 200px; font-size: 0.84rem; color: var(--text-muted); line-height: 1.4; }
+    .ignored-text { flex: 1 1 180px; font-size: 0.82rem; color: var(--text-muted); line-height: 1.4; }
     .ignored-label { color: #cbd5e1; font-weight: 700; }
 
-    .msg-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 0.84rem; color: var(--text-muted); }
-    .msg-header-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+    .msg-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; font-size: 0.82rem; color: var(--text-muted); }
+    .msg-header-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; }
     .msg-sender { font-weight: 700; color: #cbd5e1; }
-    .msg-time { font-size: 0.78rem; color: #7c8798; }
+    .msg-time { font-size: 0.76rem; color: #7c8798; }
+    .msg-prob-badge {
+      font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background-color: var(--bg); border: 1px solid var(--border); color: #9aa5b4;
+    }
+    .msg-prob-badge.warm { border-color: #ca8a04; color: #fef08a; }
+    .msg-prob-badge.hot { border-color: #ea580c; color: #fed7aa; }
 
     .msg-toggle-btn {
       background-color: var(--bg); border: 1px solid var(--border); color: var(--text-muted);
-      border-radius: 6px; padding: 4px 10px; min-height: 30px; font-size: 0.78rem; font-weight: 600; flex-shrink: 0;
+      border-radius: 6px; padding: 3px 9px; min-height: 28px; font-size: 0.76rem; font-weight: 600; flex-shrink: 0;
     }
     .msg-toggle-btn:hover { color: #ffffff; border-color: #4b5a73; }
-    .msg-body { font-size: 1rem; line-height: 1.65; white-space: pre-wrap; word-wrap: break-word; }
+    .msg-body { font-size: 0.98rem; line-height: 1.62; white-space: pre-wrap; word-wrap: break-word; }
 
     mark.flag { color: inherit; border-radius: 4px; padding: 1px 4px; margin: 0 1px; cursor: pointer; border-bottom: 2px solid transparent; display: inline; }
     mark.flag.cat-truth { background-color: var(--cat-truth-bg); border-bottom-color: var(--cat-truth-border); color: var(--cat-truth-text); }
@@ -538,21 +489,21 @@
     .struct-pill {
       display: inline-flex; align-items: center;
       background-color: var(--cat-struct-bg); border: 1px solid var(--cat-struct-border); color: var(--cat-struct-text);
-      font-size: 0.8rem; font-weight: 600; padding: 5px 10px; min-height: 32px; border-radius: 999px; cursor: pointer;
+      font-size: 0.78rem; font-weight: 600; padding: 4px 9px; min-height: 30px; border-radius: 999px; cursor: pointer;
     }
     .struct-pill.active-flag { outline: 2px solid #ffffff; outline-offset: 1px; }
 
     /* Expandable Breakdown */
-    .breakdown-section { margin-top: 18px; background-color: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
-    .breakdown-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
-    .breakdown-title { margin: 0; font-size: 1rem; font-weight: 700; color: #f1f5f9; }
-    .breakdown-hint { font-size: 0.8rem; color: var(--text-muted); }
-    .breakdown-empty { margin: 0; font-size: 0.94rem; color: var(--text-muted); }
+    .breakdown-section { margin-top: 16px; background-color: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 13px; }
+    .breakdown-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 9px; }
+    .breakdown-title { margin: 0; font-size: 0.98rem; font-weight: 700; color: #f1f5f9; }
+    .breakdown-hint { font-size: 0.78rem; color: var(--text-muted); }
+    .breakdown-empty { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
     .breakdown-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 
     .breakdown-item {
       background-color: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--border);
-      border-radius: 8px; padding: 11px 12px; font-size: 0.92rem; cursor: pointer;
+      border-radius: 8px; padding: 10px 11px; font-size: 0.9rem; cursor: pointer;
     }
     .breakdown-item:hover { background-color: #161b23; }
     .breakdown-item.expanded { background-color: #161c26; border-color: #3b475c; }
@@ -562,23 +513,23 @@
     .breakdown-item.cat-deflect { border-left-color: var(--cat-deflect-border); }
     .breakdown-item.cat-struct { border-left-color: var(--cat-struct-border); }
 
-    .breakdown-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .breakdown-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
     .breakdown-item-main { flex: 1; }
-    .breakdown-item-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+    .breakdown-item-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; margin-bottom: 3px; }
     .breakdown-phrase { font-weight: 700; color: #f8fafc; }
-    .breakdown-cat { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
-    .breakdown-reason { margin: 0; color: #d6dde8; font-size: 0.9rem; line-height: 1.45; }
+    .breakdown-cat { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+    .breakdown-reason { margin: 0; color: #d6dde8; font-size: 0.88rem; line-height: 1.44; }
 
     .breakdown-chevron {
-      font-size: 0.78rem; font-weight: 700; color: #93c5fd;
+      font-size: 0.76rem; font-weight: 700; color: #93c5fd;
       background-color: rgba(59, 130, 246, 0.14); border: 1px solid rgba(96, 165, 250, 0.35);
-      border-radius: 6px; padding: 4px 8px; white-space: nowrap; flex-shrink: 0; margin-top: 2px;
+      border-radius: 6px; padding: 3px 8px; white-space: nowrap; flex-shrink: 0; margin-top: 2px;
     }
-    .breakdown-details { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .breakdown-details { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--border); }
     .breakdown-item.expanded .breakdown-details { display: block; }
-    .detail-box { background-color: var(--surface); border: 1px solid var(--border); border-radius: 7px; padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; }
-    .detail-row { margin: 0; font-size: 0.88rem; color: #e2e8f0; line-height: 1.5; }
-    .detail-label { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; }
+    .detail-box { background-color: var(--surface); border: 1px solid var(--border); border-radius: 7px; padding: 9px 11px; display: flex; flex-direction: column; gap: 9px; }
+    .detail-row { margin: 0; font-size: 0.86rem; color: #e2e8f0; line-height: 1.48; }
+    .detail-label { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
     .detail-label.psych { color: #c084fc; }
     .detail-label.tech { color: #60a5fa; }
 
@@ -586,23 +537,23 @@
     #inspectorPanel {
       position: fixed; left: 0; right: 0; bottom: 0;
       background-color: #1f2631; border-top: 2px solid var(--accent);
-      padding: 12px 16px; display: none; z-index: 100;
+      padding: 11px 14px; display: none; z-index: 100;
       box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.55);
     }
     #inspectorPanel.visible { display: block; }
-    .inspector-inner { max-width: 760px; margin: 0 auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .inspector-inner { max-width: 720px; margin: 0 auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .inspector-content { flex: 1; }
-    .inspector-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
-    .inspector-phrase { font-weight: 700; font-size: 1rem; color: #ffffff; }
-    .inspector-cat { font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+    .inspector-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 4px; }
+    .inspector-phrase { font-weight: 700; font-size: 0.96rem; color: #ffffff; }
+    .inspector-cat { font-size: 0.74rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
     .inspector-cat.cat-truth { background: var(--cat-truth-bg); color: var(--cat-truth-text); }
     .inspector-cat.cat-dist { background: var(--cat-dist-bg); color: var(--cat-dist-text); }
     .inspector-cat.cat-hedge { background: var(--cat-hedge-bg); color: var(--cat-hedge-text); }
     .inspector-cat.cat-deflect { background: var(--cat-deflect-bg); color: var(--cat-deflect-text); }
     .inspector-cat.cat-struct { background: var(--cat-struct-bg); color: var(--cat-struct-text); }
-    .inspector-reason { margin: 0; font-size: 0.9rem; color: #e2e8f0; line-height: 1.45; }
+    .inspector-reason { margin: 0; font-size: 0.88rem; color: #e2e8f0; line-height: 1.44; }
     .inspector-actions { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
-    .inspector-btn { background-color: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 7px 12px; min-height: 36px; font-size: 0.84rem; }
+    .inspector-btn { background-color: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 6px 11px; min-height: 34px; font-size: 0.82rem; }
     .inspector-btn.more { border-color: var(--accent); color: #bfdbfe; }
   </style>
 </head>
@@ -611,24 +562,21 @@
     <header>
       <div>
         <h1>DodgyCheck</h1>
-        <p class="subtitle">Check if someone is lying to you.</p>
+        <p class="subtitle">Check if someone is lying — 100% offline on your phone.</p>
       </div>
       <button type="button" class="install-btn" id="installAppBtn">+ Install App</button>
     </header>
 
     <main>
-      <!-- Step 1: Screenshots OR WhatsApp Export (.txt) -->
+      <!-- Step 1: Compact Upload / Import -->
       <div class="step-block">
-        <label class="step-label">1. Add chat screenshots (up to 5) or a WhatsApp export (.txt)</label>
-        <p class="step-help">Optional. WhatsApp Export Chat (.txt) gives 100% clean text and checks reply delays.</p>
-
         <div class="upload-box" id="uploadBox">
           <div class="upload-top">
             <div class="upload-btn-group">
-              <button type="button" class="upload-btn" id="addShotsBtn">+ Add Screenshots</button>
-              <button type="button" class="upload-btn txt-btn" id="importTxtBtn">+ Import Chat (.txt)</button>
+              <button type="button" class="upload-btn" id="addShotsBtn">+ Screenshots (max 5)</button>
+              <button type="button" class="upload-btn txt-btn" id="importTxtBtn">+ WhatsApp .txt</button>
             </div>
-            <span class="upload-count" id="shotCount">0 / 5 shots</span>
+            <span class="upload-count" id="shotCount">0 / 5</span>
           </div>
 
           <input type="file" id="shotInput" accept="image/*" multiple hidden>
@@ -639,7 +587,7 @@
           <div class="txt-loaded-bar" id="txtLoadedBar">
             <div class="txt-loaded-top">
               <span id="txtFileName">WhatsApp chat loaded</span>
-              <button type="button" class="mini-btn" id="removeTxtBtn">Remove file</button>
+              <button type="button" class="mini-btn" id="removeTxtBtn">Remove</button>
             </div>
             <div class="txt-speaker-row">
               <label for="txtSpeakerSelect"><strong>Person to check:</strong></label>
@@ -649,112 +597,117 @@
 
           <div class="thumbs-grid" id="thumbsGrid"></div>
 
-          <!-- Screenshot Settings -->
-          <div class="shot-settings" id="shotSettings">
-            <div class="setting-row">
-              <span class="setting-title">Where are the screenshots from?</span>
-              <div class="pill-group" id="appGroup">
-                <label class="choice-pill selected">
-                  <input type="radio" name="chatApp" value="whatsapp" checked>
-                  <span>WhatsApp</span>
-                </label>
-                <label class="choice-pill">
-                  <input type="radio" name="chatApp" value="sms">
-                  <span>SMS</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="setting-row">
-              <span class="setting-title">Which bubbles belong to the person you're checking?</span>
-              <div class="pill-group" id="sideGroup">
-                <label class="choice-pill selected">
-                  <input type="radio" name="targetSide" value="left" checked>
-                  <span class="bubble-dot dot-white"></span>
-                  <span id="sideLeftText">Left (white bubbles)</span>
-                </label>
-                <label class="choice-pill">
-                  <input type="radio" name="targetSide" value="right">
-                  <span class="bubble-dot dot-green" id="sideRightDot"></span>
-                  <span id="sideRightText">Right (green bubbles)</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="setting-row">
-              <span class="setting-title">Images &amp; media inside screenshots</span>
-              <div class="pill-group" id="mediaGroup">
-                <label class="choice-pill selected">
-                  <input type="radio" name="mediaMode" value="skip" checked>
-                  <span>Skip images &amp; media</span>
-                </label>
-                <label class="choice-pill">
-                  <input type="radio" name="mediaMode" value="include">
-                  <span>Include images &amp; media</span>
-                </label>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Adaptive Bayesian Tuning (Auto by default + Optional Manual Lock + Saved Style) -->
-      <div class="context-card">
-        <div class="context-grid">
-          <div class="setting-row">
-            <span class="setting-title">Age / texting style (Auto adapts &amp; ripples back)</span>
-            <div class="pill-group" id="ageGroup">
+          <!-- Quick 1-row Bubble Side Selector (appears only when screenshots added) -->
+          <div class="quick-side-bar" id="quickSideBar">
+            <span class="setting-title">Person you're checking:</span>
+            <div class="pill-group" id="sideGroup">
               <label class="choice-pill selected">
-                <input type="radio" name="ageBand" value="auto" checked>
-                <span>Auto</span>
+                <input type="radio" name="targetSide" value="left" checked>
+                <span class="bubble-dot dot-white"></span>
+                <span id="sideLeftText">Left (white)</span>
               </label>
               <label class="choice-pill">
-                <input type="radio" name="ageBand" value="under25">
-                <span>Under 25</span>
-              </label>
-              <label class="choice-pill">
-                <input type="radio" name="ageBand" value="25to44">
-                <span>25–44</span>
-              </label>
-              <label class="choice-pill">
-                <input type="radio" name="ageBand" value="45plus">
-                <span>45+</span>
+                <input type="radio" name="targetSide" value="right">
+                <span class="bubble-dot dot-green" id="sideRightDot"></span>
+                <span id="sideRightText">Right (green)</span>
               </label>
             </div>
           </div>
-
-          <div class="setting-row">
-            <label class="setting-title" for="regionSelect">UK region / dialect</label>
-            <select id="regionSelect" class="mini-select">
-              <option value="auto" selected>Auto (detect from wording)</option>
-              <option value="bristol">Bristol &amp; Southwest</option>
-              <option value="london">London &amp; Southeast</option>
-              <option value="wales">Wales</option>
-              <option value="midlands_north">Midlands &amp; North</option>
-              <option value="uk">UK General</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="profile-row">
-          <select id="profileSelect" class="mini-select" aria-label="Saved texting style">
-            <option value="">Baseline: Auto from this chat</option>
-          </select>
-          <button type="button" class="mini-btn" id="saveProfileBtn">Save Style</button>
-          <button type="button" class="mini-btn" id="deleteProfileBtn" style="display:none;">Delete</button>
         </div>
       </div>
+
+      <!-- Compact Collapsible Options Drawer (Keeps Phone Screen Clean) -->
+      <details class="options-drawer" id="optionsDrawer">
+        <summary>
+          <span>⚙ Options</span>
+          <span class="options-tags" id="optionsTags">Auto Age · Auto Region</span>
+        </summary>
+        <div class="options-body">
+          <div class="shot-extra-opts" id="shotExtraOpts">
+            <div class="options-grid">
+              <div class="setting-row">
+                <span class="setting-title">Chat app</span>
+                <div class="pill-group" id="appGroup">
+                  <label class="choice-pill selected">
+                    <input type="radio" name="chatApp" value="whatsapp" checked>
+                    <span>WhatsApp</span>
+                  </label>
+                  <label class="choice-pill">
+                    <input type="radio" name="chatApp" value="sms">
+                    <span>SMS</span>
+                  </label>
+                </div>
+              </div>
+              <div class="setting-row">
+                <span class="setting-title">Media inside screenshots</span>
+                <div class="pill-group" id="mediaGroup">
+                  <label class="choice-pill selected">
+                    <input type="radio" name="mediaMode" value="skip" checked>
+                    <span>Skip media</span>
+                  </label>
+                  <label class="choice-pill">
+                    <input type="radio" name="mediaMode" value="include">
+                    <span>Include</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="options-grid">
+            <div class="setting-row">
+              <span class="setting-title">Age / texting style</span>
+              <div class="pill-group" id="ageGroup">
+                <label class="choice-pill selected">
+                  <input type="radio" name="ageBand" value="auto" checked>
+                  <span>Auto</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="radio" name="ageBand" value="under25">
+                  <span>&lt;25</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="radio" name="ageBand" value="25to44">
+                  <span>25–44</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="radio" name="ageBand" value="45plus">
+                  <span>45+</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <label class="setting-title" for="regionSelect">UK region / dialect</label>
+              <select id="regionSelect" class="mini-select">
+                <option value="auto" selected>Auto (detect)</option>
+                <option value="bristol">Bristol &amp; Southwest</option>
+                <option value="london">London &amp; Southeast</option>
+                <option value="wales">Wales</option>
+                <option value="midlands_north">Midlands &amp; North</option>
+                <option value="uk">UK General</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="profile-row">
+            <select id="profileSelect" class="mini-select" aria-label="Saved texting style">
+              <option value="">Baseline: Auto (Empirical Bayes)</option>
+            </select>
+            <button type="button" class="mini-btn" id="saveProfileBtn">Save Style</button>
+            <button type="button" class="mini-btn" id="deleteProfileBtn" style="display:none;">Delete</button>
+          </div>
+        </div>
+      </details>
 
       <!-- Step 2: Exact Message Box with Big Thumb Handle -->
       <div class="step-block">
-        <label class="step-label" for="mainInput">2. Exact message you think is a lie</label>
-        <p class="step-help">Paste or type the dodgy message here. Pull the big corner tab down to resize. Leave empty to check the whole chat.</p>
-
+        <label class="step-label" for="mainInput">Exact message to check (or leave blank to check full chat)</label>
         <div class="textarea-wrap">
           <textarea
             id="mainInput"
-            aria-label="Exact message you think is a lie"
-            placeholder="Paste or type the message you want to check..."
+            aria-label="Exact message to check"
+            placeholder="Paste or type the dodgy message here..."
           ></textarea>
 
           <div
@@ -763,7 +716,7 @@
             role="separator"
             aria-orientation="horizontal"
             aria-label="Drag down to make text box bigger"
-            title="Drag down to make box bigger"
+            title="Pull down to resize"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="#e6ebf2" stroke-width="2.5" stroke-linecap="round">
               <line x1="6" y1="20" x2="20" y2="6"></line>
@@ -774,15 +727,15 @@
         </div>
       </div>
 
-      <!-- Choice when screenshots or .txt chat are added -->
+      <!-- Scan Mode (appears when screenshots or .txt loaded) -->
       <div class="mode-bar" id="modeBar">
         <label class="mode-option selected" id="modeExactLabel">
           <input type="radio" name="scanMode" value="exact" checked>
-          <span>Check the exact message above</span>
+          <span>Check exact message above</span>
         </label>
         <label class="mode-option" id="modeAllLabel">
           <input type="radio" name="scanMode" value="all">
-          <span>Check the full chat / screenshots</span>
+          <span>Check full chat only</span>
         </label>
       </div>
 
@@ -809,24 +762,26 @@
             <div class="signal-badge">
               <span class="signal-dot" id="signalDot"></span>
               <span id="signalLabel">Looks Honest</span>
+              <span class="signal-pct-pill" id="signalPctPill">10%</span>
             </div>
-            <div class="summary-counts" id="summaryCounts">0 warning signs found</div>
+            <div class="summary-counts" id="summaryCounts">0 warning signs</div>
           </div>
           <p class="summary-verdict-line" id="summaryVerdictLine"></p>
           <p class="summary-filter-tag" id="summaryFilterTag"></p>
 
-          <!-- Collapsible Closed-Loop Bayesian Trace -->
+          <!-- Collapsible Model S Math & Soft-Bayesian Breakdown -->
           <details class="bayes-details" id="bayesDetails">
             <summary>
-              <span id="bayesSummaryTitle">How it worked this out (Bayesian Closed-Loop)</span>
-              <span class="bayes-pill-tag" id="bayesPassBadge">Converged · 1 pass</span>
+              <span id="bayesSummaryTitle">How Model S worked this out</span>
+              <span class="bayes-pill-tag" id="bayesPassBadge">Model S · 2-Pass EB</span>
             </summary>
             <div class="bayes-body">
               <div class="prob-grid" id="probGrid"></div>
-              <div>
-                <div class="prob-card-title" style="margin-bottom:5px;">Closed-Loop Ripple Trace</div>
-                <ol class="trace-list" id="traceList"></ol>
+              <div class="prob-card">
+                <h4 class="prob-card-title">Peak-Message 6-Axis Breakdown (L1-Bounded Logistic)</h4>
+                <div class="axis-grid" id="axisGrid"></div>
               </div>
+              <div id="ebStatsNote" style="color:var(--text-muted); font-size:0.78rem;"></div>
             </div>
           </details>
 
@@ -835,7 +790,7 @@
             <span class="innocent-label">Could be innocent: </span>
             <span id="innocentText"></span>
           </div>
-          <p class="summary-note">Warning signs are probabilities, not 100% proof. Tap any card below for psychology and exact technical reasons.</p>
+          <p class="summary-note">Warning signs are probabilities (text-only cap 78%), not proof. Tap any card below for psychology and details.</p>
         </div>
 
         <!-- Checkable Facts & Timeline Strip -->
@@ -854,17 +809,17 @@
           <label class="filter-pill">
             <input type="checkbox" data-cat="dist" checked>
             <span class="swatch swatch-dist"></span>
-            Cold / Stiff Words
+            Cold / Stiff
           </label>
           <label class="filter-pill">
             <input type="checkbox" data-cat="hedge" checked>
             <span class="swatch swatch-hedge"></span>
-            Unclear Words
+            Unclear
           </label>
           <label class="filter-pill">
             <input type="checkbox" data-cat="deflect" checked>
             <span class="swatch swatch-deflect"></span>
-            Excuses / Blame
+            Excuses / Coaching
           </label>
           <label class="filter-pill">
             <input type="checkbox" data-cat="struct" checked>
@@ -878,7 +833,7 @@
         <div class="breakdown-section">
           <div class="breakdown-header">
             <h2 class="breakdown-title">Why It Looks Dodgy</h2>
-            <span class="breakdown-hint">Tap any card to see psychology &amp; why it was flagged</span>
+            <span class="breakdown-hint">Tap any card for psychology &amp; technical reason</span>
           </div>
           <div id="breakdownContainer"></div>
         </div>
@@ -908,7 +863,7 @@
       "use strict";
 
       /* ======================================================================
-         0. PWA SERVICE WORKER & INSTALL PROMPT
+         0. PWA SERVICE WORKER & ONE-TAP INSTALL
          ====================================================================== */
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         window.addEventListener("load", function () {
@@ -925,12 +880,10 @@
         deferredInstallPrompt = e;
         if (!isStandalone) installAppBtn.classList.add("visible");
       });
-
       window.addEventListener("appinstalled", function () {
         deferredInstallPrompt = null;
         installAppBtn.classList.remove("visible");
       });
-
       installAppBtn.addEventListener("click", async function () {
         if (!deferredInstallPrompt) return;
         deferredInstallPrompt.prompt();
@@ -940,7 +893,7 @@
       });
 
       /* ======================================================================
-         1. CATEGORIES, BRISTOL/UK SLANG PACK & BAYESIAN EVIDENCE TABLES
+         1. LABELS, CATEGORIES, SLANG PACK & STORY-COACHING RULES
          ====================================================================== */
       const AGE_LABELS = { under25: "Under 25", "25to44": "25–44", "45plus": "45+ / Formal" };
       const REGION_LABELS = {
@@ -953,78 +906,77 @@
       const FRAME_LABELS = {
         neutral_chat: "Normal Chat",
         friendly_banter: "Friendly Banter",
-        high_tension_honest: "Direct / Honest Tension",
+        high_tension_honest: "Direct / Honest",
         guarded_evasive: "Guarded / Evasive"
       };
 
       const CATEGORIES = {
         truth: {
           label: "Swearing It's True",
-          baseWeight: 3.0,
           reason: "People telling the truth rarely feel the need to advertise it. Liars often add oaths to push you to believe them."
         },
         deflect: {
-          label: "Excuses / Blame",
-          baseWeight: 2.6,
-          reason: "They are making an uncheckable excuse, brushing the question off, or turning the blame onto you."
+          label: "Excuses / Coaching",
+          reason: "They are making an uncheckable excuse, brushing the question off, turning blame onto you, or coaching a story."
         },
         dist: {
           label: "Cold / Stiff Words",
-          baseWeight: 2.0,
           reason: "This sounds unusually cold, passive, or stiff—often used when someone is mentally distancing themselves from what happened."
         },
         hedge: {
           label: "Unclear Words",
-          baseWeight: 0.75,
-          reason: "Vague wording leaves wiggle room to walk the story back later—weak on its own, stronger when paired with excuses."
+          reason: "Vague wording leaves wiggle room to walk the story back later—weak alone, stronger when paired with excuses."
         },
         struct: {
           label: "Weird Changes",
-          baseWeight: 2.2,
-          reason: "The way they wrote or timed this message shifted in a suspicious way."
+          reason: "The way they wrote or timed this message shifted noticeably from their normal style."
         }
       };
 
       const SUBTYPE_INFO = {
         truth_oath: {
-          psych: "Truth-tellers generally assume plain facts will speak for themselves. Dramatic oaths ('swear down', 'on my mum's life', 'hand on heart') often appear when someone feels pressure to force belief.",
+          psych: "Truth-tellers generally assume plain facts speak for themselves. Dramatic oaths ('swear down', 'on my mum's life', 'hand on heart') often appear when someone feels pressure to force belief.",
           techRole: "an unsolicited credibility oath"
         },
         truth_booster: {
           psych: "Adding truth-selling fillers before or after a claim can signal extra effort to sound convincing—though in under-25 texting, slang boosters like 'literally' or 'no cap' are often just everyday emphasis.",
           techRole: "a truth-boosting filler phrase"
         },
-        dist_formal: {
-          psych: "In casual texting, people naturally use contractions ('didn't', 'wasn't'). Suddenly switching to stiff full words ('I did not') reflects guarded control—unless the sender normally types formally (e.g. 45+ baseline).",
-          techRole: "a stiff, uncontracted denial"
-        },
-        dist_passive: {
-          psych: "Deceptive accounts often erase the person who caused the event ('mistakes were made', 'got deleted', 'nowt happened') to lower guilt and hide accountability.",
-          techRole: "passive, blame-hiding phrasing"
-        },
-        dist_label: {
-          psych: "Calling someone 'that guy', 'that bird', 'that fella', or 'some random' instead of using their name creates emotional distance and downplays how well they know them.",
-          techRole: "a distancing label instead of a name"
-        },
-        hedge_modal: {
-          psych: "Meta-analyses show hedging alone does not prove a lie, because honest people forget things too. However, paired with a direct question or excuses, 'might have' / 'reckon' protects plausible deniability.",
-          techRole: "an uncertainty hedge (low weight alone; stronger in clusters)"
-        },
-        hedge_vague: {
-          psych: "Blurry qualifiers ('roughly', 'summat like', 'ish', 'technically') keep details too fuzzy to verify. They carry little weight alone, but raise concern when checkable facts are missing.",
-          techRole: "a vague softener that blurs verifiable details"
+        deflect_coach: {
+          psych: "Explicitly telling someone what to say, asking them to back up an invented timeline, or framing a story around 'whatever they want to hear' is a direct marker of collaborative fabrication or alibi scripting.",
+          techRole: "story-coaching / scripted-alibi phrasing"
         },
         deflect_blame: {
           psych: "Attacking the questioner ('you're paranoid', 'stop tripping', 'wind your neck in', 'chatting shit') flips the conversation so you go on the defensive and stop asking for facts.",
           techRole: "a blame-shift or counter-attack deflection"
         },
         deflect_excuse: {
-          psych: "Uncheckable tech or memory gaps ('phone died', 'no signal', 'had no credit', 'blanked out') explain away awkward silence without offering any verifiable proof.",
+          psych: "Uncheckable tech or memory gaps ('phone died', 'no signal', 'had no credit', 'blanked out') explain away awkward silence without offering verifiable proof.",
           techRole: "an uncheckable tech or memory excuse"
         },
         deflect_dismiss: {
           psych: "Brush-offs ('whatever', 'give over', 'jog on', 'allow it', 'pack it in', 'relax') try to close the topic fast before follow-up questions expose inconsistencies.",
           techRole: "a topic-shutdown / dismissive brush-off"
+        },
+        dist_formal: {
+          psych: "In casual texting, people naturally use contractions ('didn't', 'wasn't'). Suddenly switching to stiff full words ('I did not') reflects guarded control—unless the sender normally types formally.",
+          techRole: "a stiff, uncontracted denial"
+        },
+        dist_passive: {
+          psych: "Halliday SFL passive analysis shows deceptive accounts often erase the person who caused the event ('mistakes were made', 'got deleted', 'nowt happened') to lower guilt and hide accountability.",
+          techRole: "an agentless passive / blame-hiding clause"
+        },
+        dist_label: {
+          psych: "Calling someone 'that guy', 'that bird', 'that fella', or 'some random' instead of using their name creates emotional distance and downplays how well they know them.",
+          techRole: "a distal reference instead of a direct name"
+        },
+        hedge_modal: {
+          psych: "Meta-analyses (Hauch et al., 2015) show uncertainty alone does not prove a lie. However, paired with a direct question or excuses, 'might have' / 'reckon' protects plausible deniability.",
+          techRole: "an uncertainty hedge (low weight alone; stronger in clusters)"
+        },
+        hedge_vague: {
+          psych: "Blurry qualifiers ('roughly', 'summat like', 'ish', 'technically') keep details too fuzzy to verify. They carry little weight alone, but raise concern when checkable facts are missing.",
+          techRole: "a vague softener that blurs verifiable details"
         }
       };
 
@@ -1034,7 +986,7 @@
 
       const PHRASE_GROUPS = [
         {
-          cat: "truth", sub: "truth_oath",
+          cat: "truth", sub: "truth_oath", weight: 1.0,
           phrases: [
             "i'm being completely honest", "on my mum's life", "on me mam's life", "on my nan's life",
             "no word of a lie", "why would i lie", "not even joking", "honest to god",
@@ -1043,49 +995,23 @@
           ]
         },
         {
-          cat: "truth", sub: "truth_booster",
+          cat: "truth", sub: "truth_booster", weight: 0.72,
           phrases: [
             "to tell you the truth", "to be honest", "believe me", "straight up", "genuinely",
             "trust me", "truth is", "for real", "honestly", "literally", "deadass", "no cap", "no lie", "100%", "tbh"
           ]
         },
         {
-          cat: "dist", sub: "dist_formal",
-          phrases: ["i would not", "that is not", "i have not", "i did not", "i was not", "it is not", "i do not", "i cannot"]
-        },
-        {
-          cat: "dist", sub: "dist_passive",
+          cat: "deflect", sub: "deflect_coach", weight: 1.25,
           phrases: [
-            "ended up happening", "mistakes were made", "nothing happened", "nothing went on",
-            "happened to be", "the whole thing", "nowt happened", "it was broken",
-            "the situation", "got cancelled", "went missing", "got deleted", "got lost", "was left"
+            "whatever you think they would want", "whatever they want to hear", "tell them what they want to hear",
+            "say i worked with you", "say i was with you", "say we were together", "stick to the story",
+            "keep our stories straight", "if anyone asks", "if they ask", "cover for me", "back me up",
+            "don't mention me", "don't tell them", "act like we", "pretend that", "just say i", "just tell them"
           ]
         },
         {
-          cat: "dist", sub: "dist_label",
-          phrases: [
-            "some random", "that person", "that woman", "that geezer", "that fella", "that bloke",
-            "that girl", "that bird", "that guy", "that lad", "that lot", "them lot", "someone"
-          ]
-        },
-        {
-          cat: "hedge", sub: "hedge_modal",
-          phrases: [
-            "wasn't really paying attention", "if i remember correctly", "not that i know of",
-            "as far as i know", "to my knowledge", "pretty sure", "might have", "could have",
-            "i suppose", "probably", "i reckon", "i think", "i guess", "prolly", "probz", "dunno"
-          ]
-        },
-        {
-          cat: "hedge", sub: "hedge_vague",
-          phrases: [
-            "something like", "sort of thing", "more or less", "pretty much", "nowhere near",
-            "not really", "technically", "supposedly", "apparently", "basically", "somewhen",
-            "half cut", "summink", "kind of", "sort of", "roughly", "summat", "mostly", "around", "kinda", "sorta"
-          ]
-        },
-        {
-          cat: "deflect", sub: "deflect_blame",
+          cat: "deflect", sub: "deflect_blame", weight: 1.0,
           phrases: [
             "you're doing too much", "believe what you want", "you're being paranoid", "wind your neck in",
             "you're overreacting", "why does it matter", "doing my head in", "why are you asking",
@@ -1094,7 +1020,7 @@
           ]
         },
         {
-          cat: "deflect", sub: "deflect_excuse",
+          cat: "deflect", sub: "deflect_excuse", weight: 0.90,
           phrases: [
             "didn't see your message", "didn't get your text", "signal was dead", "phone was dead",
             "had no credit", "can't remember", "don't remember", "never got it", "don't recall",
@@ -1102,53 +1028,101 @@
           ]
         },
         {
-          cat: "deflect", sub: "deflect_dismiss",
+          cat: "deflect", sub: "deflect_dismiss", weight: 0.78,
           phrases: [
             "it's not a big deal", "couldn't be arsed", "leave it out", "pack it in",
             "give over", "calm down", "chill out", "allow it", "whatever", "anyway", "jog on", "do one", "relax", "cba"
           ]
+        },
+        {
+          cat: "dist", sub: "dist_formal", weight: 0.85,
+          phrases: ["i would not", "that is not", "i have not", "i did not", "i was not", "it is not", "i do not", "i cannot"]
+        },
+        {
+          cat: "dist", sub: "dist_passive", weight: 0.85,
+          phrases: [
+            "ended up happening", "mistakes were made", "nothing happened", "nothing went on",
+            "happened to be", "the whole thing", "nowt happened", "it was broken",
+            "the situation", "got cancelled", "went missing", "got deleted", "got lost", "was left"
+          ]
+        },
+        {
+          cat: "dist", sub: "dist_label", weight: 0.70,
+          phrases: [
+            "some random", "that person", "that woman", "that geezer", "that fella", "that bloke",
+            "that girl", "that bird", "that guy", "that lad", "that lot", "them lot", "someone"
+          ]
+        },
+        {
+          cat: "hedge", sub: "hedge_modal", weight: 0.35,
+          phrases: [
+            "wasn't really paying attention", "if i remember correctly", "not that i know of",
+            "as far as i know", "to my knowledge", "pretty sure", "might have", "could have",
+            "i suppose", "probably", "i reckon", "i think", "i guess", "prolly", "probz", "dunno"
+          ]
+        },
+        {
+          cat: "hedge", sub: "hedge_vague", weight: 0.32,
+          phrases: [
+            "something like", "sort of thing", "more or less", "pretty much", "nowhere near",
+            "not really", "technically", "supposedly", "apparently", "basically", "somewhen",
+            "half cut", "summink", "kind of", "sort of", "roughly", "summat", "mostly", "around", "kinda", "sorta"
+          ]
         }
       ];
 
-      // Bayesian Demographic / Regional / Conversational Evidence Regexes
+      // Bayesian Demographic / Regional / Frame Evidence
       const AGE_EVIDENCE = {
         under25: [
-          { re: /\b(no cap|deadass|fr|frfr|ong|on god|wallahi|icl|istg|ngl|lowkey|highkey|rn|af|bruv|fam|peak|allow it|bare|wagwan|bet|vibe|delulu|sus|rizz|broski)\b/gi, ll: 1.55, tag: "Under-25 slang" },
-          { re: /\b(literally|tbh|prolly|probz|cba|idk|lmao|lmfao|omg)\b/gi, ll: 0.65, tag: "Youth casual filler" },
-          { re: /(?:^|\s)i(?:\s|$)/g, ll: 0.35, tag: "Lowercase 'i'" }
+          { re: /\b(no cap|deadass|fr|frfr|ong|on god|wallahi|icl|istg|ngl|lowkey|highkey|rn|af|bruv|fam|peak|allow it|bare|wagwan|bet|delulu|sus|rizz|broski)\b/gi, ll: 1.55 },
+          { re: /\b(literally|tbh|prolly|probz|cba|idk|lmao|lmfao|omg)\b/gi, ll: 0.65 },
+          { re: /(?:^|\s)i(?:\s|$)/g, ll: 0.30 }
         ],
         "25to44": [
-          { re: /\b(haha+|lol|fair dos|sound|cheers|no worries|mate|bloke|knackered|shattered|gutted|sorted|decent|proper|banter)\b/gi, ll: 0.70, tag: "25–44 UK casual" },
-          { re: /\b(x|xx|xxx)\s*$/i, ll: 0.55, tag: "Trailing kiss 'x'" },
-          { re: /[😂🤣😅🙄👍🍻🍺]/g, ll: 0.45, tag: "Everyday emoji" }
+          { re: /\b(haha+|lol|fair dos|sound|cheers|no worries|mate|bloke|knackered|shattered|gutted|sorted|decent|proper|banter|tart|cool story bro)\b/gi, ll: 0.72 },
+          { re: /\b(x|xx|xxx)[\s.!?]*$/i, ll: 0.55 },
+          { re: /[😂🤣😅🙄👍🍻🍺]/g, ll: 0.45 }
         ],
         "45plus": [
-          { re: /\b(i did not|i have not|i was not|i would not|i do not|i cannot|that is not|it is not|regards|kind regards|please let me know|thank you|many thanks|speak soon|all the best)\b/gi, ll: 1.15, tag: "Formal/uncontracted phrasing" },
-          { re: /\.\.\./g, ll: 0.55, tag: "Ellipsis pause '...'" }
+          { re: /\b(i did not|i have not|i was not|i would not|i do not|i cannot|that is not|it is not|regards|kind regards|please let me know|thank you|many thanks|speak soon|all the best)\b/gi, ll: 1.15 },
+          { re: /\.\.\./g, ll: 0.50 }
         ]
       };
 
       const REGION_EVIDENCE = {
         bristol: [
-          { re: /\b(gert|lush|my lover|cheers drive|where'?s it to|baber|daps|ark at|mind you|proper)\b/gi, ll: 1.65, tag: "Bristol / SW dialect" },
-          { re: /\bme\s+(phone|car|mate|mates|mam|mum|dad|brother|sister|head|house|flat|van|job|work|tea|bed|bag|keys)\b/gi, ll: 0.95, tag: "Regional possessive 'me'" }
+          { re: /\b(gert|lush|my lover|cheers drive|where'?s it to|baber|daps|ark at|mind you|proper|bristol|clifton|stokes croft|eastville|stapleton)\b/gi, ll: 1.60 },
+          { re: /\bme\s+(phone|car|mate|mates|mam|mum|dad|brother|sister|head|house|flat|van|job|work|tea|bed|bag|keys)\b/gi, ll: 0.95 }
         ],
         london: [
-          { re: /\b(innit|bruv|fam|mandem|bare|peak|allow it|wasteman|chatting breeze|chatting wass|wagwan|leng|peng|wallahi|swear down|mans|rah|calm)\b/gi, ll: 1.50, tag: "London / MLE slang" }
+          { re: /\b(innit|bruv|fam|mandem|bare|peak|allow it|wasteman|chatting breeze|chatting wass|wagwan|leng|peng|wallahi|swear down|mans|rah)\b/gi, ll: 1.50 }
         ],
         wales: [
-          { re: /\b(tidy|boyo|butt|now in a minute|cwtch|mun|tamping|over by there|mam|lush)\b/gi, ll: 1.65, tag: "Welsh dialect" }
+          { re: /\b(tidy|boyo|butt|now in a minute|cwtch|mun|tamping|over by there|mam|lush)\b/gi, ll: 1.65 }
         ],
         midlands_north: [
-          { re: /\b(bab|duck|our kid|nowt|summat|summink|mardy|mint|ey up|bostin|ta|fella|lass|lad|proper)\b/gi, ll: 1.45, tag: "Midlands / Northern dialect" },
-          { re: /\bme\s+(phone|car|mate|mam|mum|dad|head|house|tea|bed)\b/gi, ll: 0.70, tag: "Regional possessive 'me'" }
+          { re: /\b(bab|duck|our kid|nowt|summat|summink|mardy|mint|ey up|bostin|ta|fella|lass|lad|wee|proper)\b/gi, ll: 1.40 },
+          { re: /\bme\s+(phone|car|mate|mam|mum|dad|head|house|tea|bed)\b/gi, ll: 0.70 }
         ]
       };
 
-      const BANTER_RE = /\b(haha+|hehe+|lmao|lmfao|lol|rofl|fair dos|gert|lush|my lover|cheers drive|where'?s it to|tidy|boyo|butt|bab|duck|our kid|mush|bruv|sound|safe|mint|innit|you tart|ya tart|daft|numpty|plonker|cheeky|jk|joking|banter|winding you up|penny to spare)\b|[😂🤣😜😝😉🍻🍺]/gi;
+      // 9-Category Function-Word Sets (for lightweight LSM style-drift measurement)
+      const LSM_CATS = [
+        /\b(i|me|my|mine|myself|we|us|our|you|your|he|him|his|she|her|they|them|their|it|its)\b/gi,
+        /\b(a|an|the)\b/gi,
+        /\b(am|is|are|was|were|be|been|being|have|has|had|do|does|did|will|would|shall|should|can|could|may|might|must)\b/gi,
+        /\b(very|really|just|so|too|quite|still|already|always|never|now|then|here|there|again|only)\b/gi,
+        /\b(in|on|at|to|for|with|from|of|by|about|into|through|over|after|before|under|between|out|up|down)\b/gi,
+        /\b(and|but|or|so|because|cos|cuz|if|when|while|though|although|yet|than)\b/gi,
+        /\b(no|not|never|none|nothing|neither|nobody|nowhere|don't|didn't|won't|can't|isn't|wasn't|dont|didnt|cant|wont)\b/gi,
+        /\b(all|some|any|many|much|few|little|more|most|every|each|both|several|enough|lot|lots)\b/gi,
+        /\b(that|this|these|those|who|what|which|where|why|how)\b/gi
+      ];
+
+      const BANTER_RE = /\b(haha+|hehe+|lmao|lmfao|lol|rofl|fair dos|gert|lush|my lover|cheers drive|where'?s it to|tidy|boyo|butt|bab|duck|our kid|mush|bruv|sound|safe|mint|innit|you tart|ya tart|shut up you|daft|numpty|plonker|cheeky|jk|joking|banter|winding you up|cool story bro|penny to spare)\b|[😂🤣😜😝😉🍻🍺]/gi;
       const CONTRAST_RE = /\b(but|though|although|however|except|yet)\b/i;
       const TWP_CORE_RE = /\b(fine|whatever|up to you|no worries|never mind|nvm|leave it|busy|if you want|suit yourself|do what you want|don't worry about it)\b/i;
-      const TWP_TRAIL_RE = /(\bx{1,3}\b|\bcheers\b|\blove you\b|!!+|[😘❤️🥰😊🙂👍])\s*$/i;
+      const TWP_TRAIL_RE = /(\bx{1,3}\b|\bcheers\b|\blove you\b|!!+|[😘❤️🥰😊🙂👍])[\s.!?]*$/i;
 
       function escapeRegExp(str) { return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
 
@@ -1160,6 +1134,7 @@
           COMPILED_RULES.push({
             cat: group.cat,
             sub: group.sub,
+            baseW: group.weight,
             length: phrase.length,
             phrase: phrase,
             regex: new RegExp(pattern, "gi")
@@ -1168,25 +1143,29 @@
       });
 
       /* ======================================================================
-         2. BAYESIAN MATH UTILITIES (LOG-SUM-EXP NORMALIZATION)
+         2. MATH UTILITIES (LOG-SUM-EXP, SIGMOID, MATTR-25, LSM, WELFORD EB)
          ====================================================================== */
+      const clamp = function (x, lo, hi) { return Math.max(lo, Math.min(hi, x)); };
+      const sigmoid = function (z) { return 1 / (1 + Math.exp(-z)); };
+
       function normalizeLogProbs(logMap) {
         const keys = Object.keys(logMap);
         let maxVal = -Infinity;
-        for (let i = 0; i < keys.length; i++) {
-          if (logMap[keys[i]] > maxVal) maxVal = logMap[keys[i]];
-        }
+        for (let i = 0; i < keys.length; i++) if (logMap[keys[i]] > maxVal) maxVal = logMap[keys[i]];
         const probs = {};
         let sum = 0;
         for (let i = 0; i < keys.length; i++) {
           const v = Math.exp(logMap[keys[i]] - maxVal);
-          probs[keys[i]] = v;
-          sum += v;
+          probs[keys[i]] = v; sum += v;
         }
-        for (let i = 0; i < keys.length; i++) {
-          probs[keys[i]] = sum > 0 ? probs[keys[i]] / sum : 1 / keys.length;
-        }
+        for (let i = 0; i < keys.length; i++) probs[keys[i]] = sum > 0 ? probs[keys[i]] / sum : 1 / keys.length;
         return probs;
+      }
+
+      function initLogPriors(probs) {
+        const out = {};
+        Object.keys(probs).forEach(function (k) { out[k] = Math.log(Math.max(1e-6, probs[k])); });
+        return out;
       }
 
       function argMax(probMap) {
@@ -1197,16 +1176,57 @@
         return { key: bestK, prob: bestV };
       }
 
-      function initLogPriors(probs) {
-        const out = {};
-        Object.keys(probs).forEach(function (k) { out[k] = Math.log(Math.max(1e-6, probs[k])); });
-        return out;
+      const wordSegmenter = (typeof Intl !== "undefined" && Intl.Segmenter)
+        ? new Intl.Segmenter("en-GB", { granularity: "word" })
+        : null;
+
+      function tokenizeWords(text) {
+        const clean = (text || "").replace(/https?:\/\/\S+/gi, " ").trim();
+        if (!clean) return [];
+        if (wordSegmenter) {
+          const out = [];
+          for (const seg of wordSegmenter.segment(clean)) {
+            if (seg.isWordLike) out.push(seg.segment.toLowerCase());
+          }
+          return out;
+        }
+        return (clean.toLowerCase().match(/[a-z0-9'’]+/g) || []);
+      }
+
+      // Length-invariant Moving-Average Type-Token Ratio (MATTR-25)
+      function computeMATTR(tokens, win) {
+        const n = tokens.length;
+        if (n === 0) return 0;
+        const w = Math.min(win || 25, n);
+        if (n <= w) return new Set(tokens).size / n;
+        let sum = 0, steps = n - w + 1;
+        for (let i = 0; i < steps; i++) {
+          sum += new Set(tokens.slice(i, i + w)).size / w;
+        }
+        return sum / steps;
+      }
+
+      // 9-Category Function-Word Rate Vector
+      function computeLsmVector(text, wordCount) {
+        const denom = Math.max(1, wordCount);
+        return LSM_CATS.map(function (re) {
+          const m = text.match(re);
+          return (m ? m.length : 0) / denom;
+        });
+      }
+
+      function computeLsmSimilarity(vecA, vecB) {
+        let sum = 0;
+        for (let i = 0; i < vecA.length; i++) {
+          sum += 1 - Math.abs(vecA[i] - vecB[i]) / (vecA[i] + vecB[i] + 0.0001);
+        }
+        return sum / vecA.length;
       }
 
       /* ======================================================================
-         3. HELPERS, SAFE HTML & SAVED LOCAL BASELINES
+         3. HELPERS, SAFE HTML & LOCAL SAVED BASELINES
          ====================================================================== */
-      const PROFILES_KEY = "dodgycheck_saved_baselines_v1";
+      const PROFILES_KEY = "dodgycheck_eb_baselines_v2";
 
       function loadSavedProfiles() {
         try {
@@ -1221,24 +1241,16 @@
       function escapeHTML(str) {
         return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
       }
-      function median(nums) {
-        if (!nums.length) return 0;
-        const s = nums.slice().sort(function (a, b) { return a - b; });
-        const m = Math.floor(s.length / 2);
-        return s.length % 2 === 0 ? (s[m - 1] + s[m]) / 2 : s[m];
-      }
       function getSentenceContext(fullText, start, end) {
-        const pad = 34;
-        const left = Math.max(0, start - pad);
-        const right = Math.min(fullText.length, end + pad);
-        let snippet = fullText.slice(left, right).replace(/\s+/g, " ").trim();
-        if (left > 0) snippet = "..." + snippet;
-        if (right < fullText.length) snippet = snippet + "...";
-        return snippet;
+        const left = Math.max(0, start - 32), right = Math.min(fullText.length, end + 32);
+        let s = fullText.slice(left, right).replace(/\s+/g, " ").trim();
+        if (left > 0) s = "..." + s;
+        if (right < fullText.length) s = s + "...";
+        return s;
       }
 
       /* ======================================================================
-         4. EXTRA-LARGE THUMB RESIZE HANDLE
+         4. EXTRA-LARGE 54x54 THUMB RESIZE HANDLE
          ====================================================================== */
       const mainInput = document.getElementById("mainInput");
       const resizeHandle = document.getElementById("resizeHandle");
@@ -1255,7 +1267,7 @@
       resizeHandle.addEventListener("pointermove", function (e) {
         if (!isDraggingResize) return;
         e.preventDefault();
-        mainInput.style.height = Math.max(120, Math.min(820, dragStartHeight + (e.clientY - dragStartY))) + "px";
+        mainInput.style.height = clamp(dragStartHeight + (e.clientY - dragStartY), 106, 780) + "px";
       });
       function stopResize(e) {
         if (!isDraggingResize) return;
@@ -1282,7 +1294,9 @@
       const shotCount = document.getElementById("shotCount");
       const uploadNote = document.getElementById("uploadNote");
       const thumbsGrid = document.getElementById("thumbsGrid");
-      const shotSettings = document.getElementById("shotSettings");
+      const quickSideBar = document.getElementById("quickSideBar");
+      const shotExtraOpts = document.getElementById("shotExtraOpts");
+      const optionsTags = document.getElementById("optionsTags");
       const txtLoadedBar = document.getElementById("txtLoadedBar");
       const txtFileName = document.getElementById("txtFileName");
       const txtSpeakerSelect = document.getElementById("txtSpeakerSelect");
@@ -1324,41 +1338,46 @@
         });
       }
 
-      function syncBubbleLabels() {
-        if (getChatApp() === "whatsapp") {
-          sideLeftText.textContent = "Left (white bubbles)";
-          sideRightText.textContent = "Right (green bubbles)";
-          sideRightDot.className = "bubble-dot dot-green";
-        } else {
-          sideLeftText.textContent = "Left (grey bubbles)";
-          sideRightText.textContent = "Right (blue / green)";
-          sideRightDot.className = "bubble-dot dot-blue";
-        }
-      }
-
       function syncModeUI() {
         const hasShots = screenshots.length > 0, hasTxt = Boolean(importedTxtChat);
         modeBar.classList.toggle("visible", hasShots || hasTxt);
-        shotSettings.classList.toggle("visible", hasShots);
+        quickSideBar.classList.toggle("visible", hasShots);
+        shotExtraOpts.classList.toggle("visible", hasShots);
         txtLoadedBar.classList.toggle("visible", hasTxt);
+
         const mode = getSelectedMode();
         modeExactLabel.classList.toggle("selected", mode === "exact");
         modeAllLabel.classList.toggle("selected", mode === "all");
+
         syncPillGroup("appGroup"); syncPillGroup("sideGroup"); syncPillGroup("mediaGroup"); syncPillGroup("ageGroup");
-        syncBubbleLabels();
+
+        if (getChatApp() === "whatsapp") {
+          sideLeftText.textContent = "Left (white)";
+          sideRightText.textContent = "Right (green)";
+          sideRightDot.className = "bubble-dot dot-green";
+        } else {
+          sideLeftText.textContent = "Left (grey)";
+          sideRightText.textContent = "Right (blue/green)";
+          sideRightDot.className = "bubble-dot dot-blue";
+        }
+
+        const ageLbl = getAgeSetting() === "auto" ? "Auto Age" : AGE_LABELS[getAgeSetting()];
+        const regLbl = getRegionSetting() === "auto" ? "Auto Region" : REGION_LABELS[getRegionSetting()];
+        const savedLbl = profileSelect.value ? " · " + profileSelect.value : "";
+        optionsTags.textContent = ageLbl + " · " + regLbl + savedLbl;
       }
 
       modeRadios.forEach(function (r) { r.addEventListener("change", syncModeUI); });
       document.querySelectorAll('input[name="chatApp"], input[name="targetSide"], input[name="mediaMode"], input[name="ageBand"]').forEach(function (inp) {
         inp.addEventListener("change", function () {
           syncModeUI();
-          if (currentScanState && (inp.name === "ageBand")) renderAnalysisFromState();
+          if (currentScanState && inp.name === "ageBand") renderAnalysisFromState();
         });
       });
       regionSelect.addEventListener("change", function () {
+        syncModeUI();
         if (currentScanState) renderAnalysisFromState();
       });
-
       mainInput.addEventListener("input", function () {
         if ((screenshots.length > 0 || importedTxtChat) && mainInput.value.trim().length > 0) setSelectedMode("exact");
       });
@@ -1366,25 +1385,27 @@
       function refreshProfileDropdown(selectedKey) {
         const map = loadSavedProfiles();
         const names = Object.keys(map).sort();
-        profileSelect.innerHTML = '<option value="">Baseline: Auto from this chat</option>';
+        profileSelect.innerHTML = '<option value="">Baseline: Auto (Empirical Bayes)</option>';
         names.forEach(function (name) {
           const b = map[name];
           const opt = document.createElement("option");
           opt.value = name;
-          opt.textContent = "Saved style: " + name + " (~" + Math.round(b.medianWords) + "w)";
+          opt.textContent = "Saved: " + name + " (~" + Math.round(b.ebWordMean) + "w, n=" + b.n + ")";
           profileSelect.appendChild(opt);
         });
         if (selectedKey && map[selectedKey]) profileSelect.value = selectedKey;
         deleteProfileBtn.style.display = profileSelect.value ? "" : "none";
+        syncModeUI();
       }
 
       profileSelect.addEventListener("change", function () {
         deleteProfileBtn.style.display = profileSelect.value ? "" : "none";
+        syncModeUI();
         if (currentScanState) renderAnalysisFromState();
       });
 
       saveProfileBtn.addEventListener("click", function () {
-        if (!currentScanState) { showError("Run a check on someone's messages first, then tap Save Style."); return; }
+        if (!currentScanState) { showError("Run a check on someone's normal messages first, then tap Save Style."); return; }
         const activeMsgs = currentScanState.targetMessages.filter(function (m) { return !m.ignored && measureTextStats(m.text).wordCount >= 4; });
         const pool = activeMsgs.length >= 2 ? activeMsgs : (currentScanState.externalBaselinePool || []);
         if (pool.length < 2) { showError("Need at least 2 normal messages (4+ words each) to save a personal style."); return; }
@@ -1392,11 +1413,11 @@
         if (!name || !name.trim()) return;
         const cleanName = name.trim().slice(0, 30);
         const map = loadSavedProfiles();
-        map[cleanName] = computeBaselineFromMessages(pool);
+        map[cleanName] = computeEBBaseline(pool);
         saveProfilesMap(map);
         refreshProfileDropdown(cleanName);
         showError("");
-        showUploadNote("Saved texting style for " + cleanName + " on this device.");
+        showUploadNote("Saved style for " + cleanName + " on this device.");
       });
 
       deleteProfileBtn.addEventListener("click", function () {
@@ -1428,9 +1449,9 @@
       }
 
       function parseWhatsAppExportTxt(rawText) {
-        const lines = rawText.replace(/\u200e|\u200f|\ufeff/g, "").split(/\r?\n/);
+        const lines = rawText.replace(/[\u200e\u200f\ufeff\u202a-\u202e]/g, "").split(/\r?\n/);
         const waRe = /^\[?(\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}),?\s+(\d{1,2}:\d{2}(?::\d{2})?(?:\s?[APap][Mm])?)\]?(?:\s*-\s*|\s+)([^:]{1,45}):\s*(.*)$/;
-        const mediaOmitRe = /^(\u200e)?(<media omitted>|image omitted|video omitted|audio omitted|sticker omitted|gif omitted|document omitted|this message was deleted|you deleted this message|missed (voice|video) call|messages and calls are end-to-end encrypted)/i;
+        const mediaOmitRe = /^(<media omitted>|image omitted|video omitted|audio omitted|sticker omitted|gif omitted|document omitted|this message was deleted|you deleted this message|missed (voice|video) call|messages and calls are end-to-end encrypted)/i;
         const messages = [];
         let current = null;
         for (let i = 0; i < lines.length; i++) {
@@ -1463,7 +1484,7 @@
             return;
           }
           importedTxtChat = { fileName: f.name, messages: parsed.messages, speakers: parsed.speakers };
-          txtFileName.textContent = f.name + " (" + parsed.messages.length + " messages loaded" + (parsed.totalCount > 160 ? " — latest 160" : "") + ")";
+          txtFileName.textContent = f.name + " (" + parsed.messages.length + " msgs" + (parsed.totalCount > 160 ? ", latest 160" : "") + ")";
           txtSpeakerSelect.innerHTML = "";
           parsed.speakers.forEach(function (sp) {
             const opt = document.createElement("option");
@@ -1479,7 +1500,7 @@
       removeTxtBtn.addEventListener("click", function () { importedTxtChat = null; syncModeUI(); });
 
       function renderScreenshots() {
-        shotCount.textContent = screenshots.length + " / " + MAX_SHOTS + " shots";
+        shotCount.textContent = screenshots.length + " / " + MAX_SHOTS;
         addShotsBtn.disabled = screenshots.length >= MAX_SHOTS;
         thumbsGrid.innerHTML = "";
 
@@ -1489,7 +1510,7 @@
           const imgWrap = document.createElement("div");
           imgWrap.className = "thumb-img-wrap";
           const img = document.createElement("img");
-          img.src = shot.url; img.alt = "Screenshot " + (idx + 1);
+          img.src = shot.url; img.alt = "Shot " + (idx + 1);
           const badge = document.createElement("span");
           badge.className = "thumb-badge"; badge.textContent = String(idx + 1);
           const removeBtn = document.createElement("button");
@@ -1530,8 +1551,8 @@
           if (screenshots.length >= MAX_SHOTS) { hitLimit = true; break; }
           screenshots.push({ id: nextShotId++, file: f, url: URL.createObjectURL(f), ocrCache: { skip: null, include: null } });
         }
-        if (hitLimit) showUploadNote("Maximum 5 screenshots allowed. Extra images were not added.");
-        else if (skippedNonImage) showUploadNote("Please only add screenshot images (use Import Chat for .txt files).");
+        if (hitLimit) showUploadNote("Maximum 5 screenshots allowed.");
+        else if (skippedNonImage) showUploadNote("Only image screenshots here (use WhatsApp .txt for chat exports).");
         renderScreenshots();
       }
 
@@ -1545,7 +1566,7 @@
       });
 
       /* ======================================================================
-         6. SCREENSHOT PREPROCESSING, OCR & NOISE CLEANUP
+         6. SCREENSHOT PREPROCESSING, OCR, NOISE STRIPPING & OVERLAP MERGE
          ====================================================================== */
       function loadTesseract() {
         if (window.Tesseract) return Promise.resolve(window.Tesseract);
@@ -1594,7 +1615,7 @@
         ocrCtx.drawImage(origCanvas, 0, 0);
 
         if (skipMedia) maskMediaBlocks(ocrCtx, outW, outH);
-        return { origCtx: origCtx, ocrCanvas: ocrCanvas, width: outW, height: outH };
+        return { origCanvas: origCanvas, origCtx: origCtx, ocrCanvas: ocrCanvas, width: outW, height: outH };
       }
 
       function maskMediaBlocks(ctx, w, h) {
@@ -1695,7 +1716,8 @@
         return lines;
       }
 
-      const SYSTEM_UI_LINE_RE = /(\b(missed\s+)?(video|voice)\s+call\b|\banswered\s+on\s+other\s+device\b|\btap\s+to\s+call\s+back\b|\btap\s+.*back\s+.*cal|\btap\s+to\s+(load\s+preview|download)\b|\bthis\s+message\s+was\s+deleted\b|\byou\s+deleted\s+this\s+message\b|\bend-to-end\s+encrypted\b|\b(aud|img|vid|ptt|doc)-\d{5,}\b|^\W*(read\s+more|forwarded|no\s+answer|sticker|gif|photo|edited)\b)/i;
+      // Expanded OCR call-back & system noise filter (catches "oo Tap ll I back up to cal ac")
+      const SYSTEM_UI_LINE_RE = /(\b(missed\s+)?(video|voice)\s+call\b|\banswered\s+on\s+other\s+device\b|\btap\s+to\s+call\s+back\b|\btap\b.*\bback\b.*\bcal|\bcal\s+ac\b|\btap\s+to\s+(load\s+preview|download)\b|\bthis\s+message\s+was\s+deleted\b|\byou\s+deleted\s+this\s+message\b|\bend-to-end\s+encrypted\b|\b(aud|img|vid|ptt|doc)-\d{5,}\b|^\W*(read\s+more|forwarded|no\s+answer|sticker|gif|photo|edited)\b)/i;
       const DATE_PILL_RE = /^(today|yesterday|monday|tuesday|wednesday|thursday|friday|saturday|sunday|\d{1,2}\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*(\s+\d{2,4})?|\d{1,2}\/\d{1,2}\/\d{2,4})$/i;
       const LONE_TIME_RE = /^[\W]*\d{1,2}[:.]\d{2}(\s?[ap]m)?[\W✓✔vW]*$/i;
 
@@ -1723,7 +1745,7 @@
         if (!s || LONE_TIME_RE.test(s)) return true;
         const nonSpace = s.replace(/\s+/g, "");
         if (nonSpace.length <= 3 && !COMMON_SHORT_WORDS.has(s.toLowerCase())) return true;
-        if (/^[\d\s.,:\/\-]+$/.test(s)) return true;
+        if (/^[\d\s.,:\/\-_]+$/.test(s)) return true;
 
         const tokens = s.split(/\s+/).filter(Boolean);
         let realWords = 0;
@@ -1735,7 +1757,7 @@
         if (nonSpace.length >= 6 && (qrChars / nonSpace.length) >= 0.70 && realWords < 2) return true;
         const nonAlpha = (nonSpace.match(/[^a-zA-Z]/g) || []).length;
         if (nonSpace.length >= 5 && (nonAlpha / nonSpace.length) >= 0.55 && realWords < 2) return true;
-        if (tokens.length >= 3 && (realWords / tokens.length) < 0.40) return true;
+        if (tokens.length >= 3 && (realWords / tokens.length) < 0.42) return true;
         return false;
       }
 
@@ -1755,7 +1777,7 @@
         if (/\bread\s+more\b/i.test(s)) { hadReadMore = true; s = s.replace(/\s*\bread\s+more\b.*$/i, ""); }
         s = s
           .replace(/\s+\d{1,2}[:.]\d{1,2}(?:\s?[ap]m)?(?:\s+[a-z]{1,2}){0,2}\s*[✓✔vW<>w\/\\]*$/i, "")
-          .replace(/\s+(?:445|5\.5|4,\s*M|cc|vv|✓✓|✔✔)\s*$/i, "")
+          .replace(/\s+(?:445|5\.5|4,\s*M|_\s*M|cc|vv|✓✓|✔✔|,\s*,)\s*$/i, "")
           .replace(/[|•·]{2,}/g, " ")
           .replace(/\s+/g, " ")
           .trim();
@@ -1775,7 +1797,7 @@
         try { TesseractLib = await loadTesseract(); }
         catch (_) {
           progressBox.classList.remove("visible");
-          showError("Screenshot reader needs internet the first time so your phone can cache it. Typing, pasting, and WhatsApp .txt imports work 100% offline.");
+          showError("Screenshot reader needs internet the first time so your phone caches it. Typing, pasting, and WhatsApp .txt imports work 100% offline.");
           return false;
         }
 
@@ -1814,6 +1836,8 @@
                 confidence: typeof ln.confidence === "number" ? ln.confidence : 80
               });
             });
+            // Release offscreen canvas pixel memory immediately
+            prep.origCanvas.width = 0; prep.ocrCanvas.width = 0;
             shot.ocrCache[mediaMode] = structuredLines;
           }
           await worker.terminate();
@@ -1823,7 +1847,7 @@
         } catch (_) {
           if (worker) { try { await worker.terminate(); } catch (_) {} }
           progressBox.classList.remove("visible");
-          showError("Could not read one of the screenshots. Try a clearer image or use WhatsApp Export Chat (.txt).");
+          showError("Could not read one of the screenshots. Try a clearer image or use WhatsApp .txt export.");
           return false;
         }
       }
@@ -1839,8 +1863,58 @@
         return (1 - rightRatio) < leftRatio ? "right" : "left";
       }
 
+      // Deduplicate overlapping bubbles across consecutive scrolling screenshots (Jaccard + substring check)
+      function deduplicateOverlappingBubbles(bubbles) {
+        const kept = [];
+        let mergedCount = 0;
+
+        function normTokens(str) {
+          return tokenizeWords(str).filter(function (w) { return w.length >= 2; });
+        }
+
+        function isOverlapDuplicate(a, b) {
+          if (a.side !== b.side || a.shotNum === b.shotNum) return false;
+          if (Math.abs(a.shotNum - b.shotNum) > 1) return false;
+          const na = a.text.toLowerCase().replace(/[^a-z0-9\s]/g, "").replace(/\s+/g, " ").trim();
+          const nb = b.text.toLowerCase().replace(/[^a-z0-9\s]/g, "").replace(/\s+/g, " ").trim();
+          if (!na || !nb) return false;
+          if (na === nb) return true;
+          const shorter = na.length <= nb.length ? na : nb;
+          const longer = na.length <= nb.length ? nb : na;
+          if (shorter.length >= 14 && longer.includes(shorter)) return true;
+
+          const ta = new Set(normTokens(na)), tb = new Set(normTokens(nb));
+          if (ta.size < 2 || tb.size < 2) return false;
+          let inter = 0;
+          ta.forEach(function (w) { if (tb.has(w)) inter++; });
+          const jaccard = inter / (ta.size + tb.size - inter);
+          const overlapMin = inter / Math.min(ta.size, tb.size);
+          return jaccard >= 0.68 || (Math.min(ta.size, tb.size) >= 5 && overlapMin >= 0.80);
+        }
+
+        for (let i = 0; i < bubbles.length; i++) {
+          const curr = bubbles[i];
+          let matchedIdx = -1;
+          // Look back up to 5 bubbles from the immediately previous screenshot
+          for (let j = Math.max(0, kept.length - 5); j < kept.length; j++) {
+            if (isOverlapDuplicate(kept[j], curr)) { matchedIdx = j; break; }
+          }
+          if (matchedIdx !== -1) {
+            // Keep whichever version is longer/more complete
+            if (curr.text.length > kept[matchedIdx].text.length) {
+              kept[matchedIdx].text = curr.text;
+              kept[matchedIdx].hadReadMore = kept[matchedIdx].hadReadMore || curr.hadReadMore;
+            }
+            mergedCount++;
+          } else {
+            kept.push(curr);
+          }
+        }
+        return { bubbles: kept, mergedCount: mergedCount };
+      }
+
       function buildScreenshotBubbles(chatApp, targetSide, mediaMode) {
-        const skipMedia = mediaMode === "skip", allBubbles = [];
+        const skipMedia = mediaMode === "skip", rawBubbles = [];
         screenshots.forEach(function (shot, shotIdx) {
           const lines = (shot.ocrCache[mediaMode] || []).slice().sort(function (a, b) { return a.y0 - b.y0; });
           const dropFlags = new Uint8Array(lines.length);
@@ -1866,23 +1940,23 @@
           let currentBubble = null;
           lines.forEach(function (ln, idx) {
             if (ln.hadReadMore && !ln.text) {
-              if (currentBubble) { currentBubble.hadReadMore = true; allBubbles.push(currentBubble); currentBubble = null; }
+              if (currentBubble) { currentBubble.hadReadMore = true; rawBubbles.push(currentBubble); currentBubble = null; }
               return;
             }
             if (ln.isSystemUI || ln.isGibberish || dropFlags[idx] || !ln.text) {
-              if (currentBubble) { allBubbles.push(currentBubble); currentBubble = null; }
+              if (currentBubble) { rawBubbles.push(currentBubble); currentBubble = null; }
               return;
             }
             if (ln.confidence < 35 && ln.text.length < 14) return;
             const side = classifyLineSide(ln, chatApp);
-            if (side === "center") { if (currentBubble) { allBubbles.push(currentBubble); currentBubble = null; } return; }
+            if (side === "center") { if (currentBubble) { rawBubbles.push(currentBubble); currentBubble = null; } return; }
             const maxGap = Math.max(Math.max(14, ln.y1 - ln.y0) * 2.3, ln.imgH * 0.026);
             if (currentBubble && currentBubble.side === side && (ln.y0 - currentBubble.lastY1) <= maxGap) {
               currentBubble.text += " " + ln.text;
               currentBubble.lastY1 = Math.max(currentBubble.lastY1, ln.y1);
               if (ln.hadReadMore) currentBubble.hadReadMore = true;
             } else {
-              if (currentBubble) allBubbles.push(currentBubble);
+              if (currentBubble) rawBubbles.push(currentBubble);
               currentBubble = {
                 shotNum: shotIdx + 1, side: side, isTarget: side === targetSide, hadReadMore: Boolean(ln.hadReadMore),
                 sender: (side === targetSide ? "Person Checked" : "Other Person") + " · Shot " + (shotIdx + 1),
@@ -1891,18 +1965,20 @@
               };
             }
           });
-          if (currentBubble) allBubbles.push(currentBubble);
+          if (currentBubble) rawBubbles.push(currentBubble);
         });
-        return allBubbles.filter(function (b) { return !isGibberishLine(b.text); });
+
+        const cleaned = rawBubbles.filter(function (b) { return !isGibberishLine(b.text); });
+        return deduplicateOverlappingBubbles(cleaned);
       }
 
       /* ======================================================================
-         7. TEXT METRICS, STORY DETECTOR & CONTEXT-AWARE SYNTAX PARSER
+         7. TEXT METRICS, CROPPED-STORY DETECTOR & EMPIRICAL BAYES BASELINE
          ====================================================================== */
       const FIRST_PERSON_RE = /\b(i|me|my|mine|myself|i['’]m|i['’]ve|i['’]d|i['’]ll|im|ive)\b/gi;
       const SECOND_PERSON_RE = /\b(you|your|yours|yourself|you['’]re|you['’]ve|you['’]ll|you['’]d|youre|u|ur|ya)\b/gi;
       const THIRD_PERSON_RE = /\b(he|him|his|himself|she|her|hers|herself|they|them|their|theirs)\b/gi;
-      const STORY_CUE_RE = /\b(once upon|lived with|lived in|was a\s+\w+\s+(little|old|young|sweet|small|big|man|woman|boy|girl|mouse|cat|dog)|each night|every night|every morning|would wander|would wonder|abode|bedding|made from|kept all|found its way|chapter\s+\d|part\s+\d|how times have changed|in a terrace|in a village|long ago)\b/gi;
+      const STORY_CUE_RE = /\b(once upon|lived with|lived in|was a\s+\w+\s+(little|old|young|sweet|small|big|man|woman|boy|girl|mouse|cat|dog)|each night|every night|every morning|would wander|would wonder|abode|bedding|made from|kept all|found its way|chapter\s+\d|part\s+\d|how times have changed|in a terrace|in a village|long ago|chimney breast|beams of light|scurrying|lodgings)\b/gi;
 
       const CONTRACTION_RE = /\b(i['’]m|i['’]ve|i['’]d|i['’]ll|don['’]t|didn['’]t|wasn['’]t|weren['’]t|haven['’]t|hasn['’]t|wouldn['’]t|couldn['’]t|can['’]t|won['’]t|isn['’]t|aren['’]t|that['’]s|it['’]s|you['’]re|we['’]re|they['’]re|im|dont|didnt|wasnt|cant|wont|thats|its|youre)\b/gi;
       const FORMAL_NEG_RE = /\b(i did not|i have not|i was not|i would not|i do not|i cannot|that is not|it is not)\b/gi;
@@ -1911,21 +1987,25 @@
       const DIRECT_YES_NO_RE = /^\s*(yes|yeah|yep|yup|aye|no|nah|nope|course|definitely|never)\b/i;
       const PRESENT_GEN_RE = /\b(always|never|usually|normally|everyone|nobody|people)\b/i;
 
-      function detectStoryOrPastedText(text, hadReadMore) {
+      // Catches both full stories (>=35w) AND cropped 20–34w story/narrative fragments
+      function detectStoryOrPastedText(text, hadReadMore, adjacentToStory) {
         const clean = (text || "").trim();
         const wordCount = clean.split(/\s+/).filter(Boolean).length;
-        if (wordCount < 35) return null;
+        if (wordCount < 18) return null;
+
         const fp = (clean.match(FIRST_PERSON_RE) || []).length;
         const sp = (clean.match(SECOND_PERSON_RE) || []).length;
         const tp = (clean.match(THIRD_PERSON_RE) || []).length;
         const cues = (clean.match(STORY_CUE_RE) || []).length;
-        const truncated = Boolean(hadReadMore) || /\.\.\.$/.test(clean) || /…$/.test(clean);
+        const truncated = Boolean(hadReadMore) || /\.\.\.$/.test(clean) || /…$/.test(clean) || /^[a-z]/.test(clean);
+
         if (fp === 0 && sp === 0) {
-          if (tp >= 3 && (cues >= 1 || wordCount >= 55 || truncated)) return "Looks like a story or pasted text";
-          if (cues >= 2) return "Looks like a story or pasted text";
-          if (wordCount >= 75 && truncated) return "Looks like forwarded or pasted text";
+          if (cues >= 1 && wordCount >= 18) return "Looks like a story or pasted text";
+          if (adjacentToStory && wordCount >= 18 && (tp >= 1 || truncated)) return "Cropped story fragment";
+          if (tp >= 3 && (wordCount >= 35 || truncated)) return "Looks like a story or pasted text";
+          if (wordCount >= 65 && truncated) return "Looks like forwarded or pasted text";
         }
-        if (cues >= 3 && tp >= 4 && fp === 0) return "Looks like a story or pasted text";
+        if (cues >= 2 && tp >= 3 && fp === 0) return "Looks like a story or pasted text";
         return null;
       }
 
@@ -1964,45 +2044,108 @@
 
       function measureTextStats(text) {
         const trimmed = (text || "").trim();
-        const words = trimmed.split(/\s+/).filter(Boolean);
-        const wordCount = words.length;
-        const firstPersonMatches = trimmed.match(FIRST_PERSON_RE) || [];
-        const secondPersonMatches = trimmed.match(SECOND_PERSON_RE) || [];
+        const tokens = tokenizeWords(trimmed);
+        const wordCount = tokens.length;
+        const fpMatches = trimmed.match(FIRST_PERSON_RE) || [];
+        const spMatches = trimmed.match(SECOND_PERSON_RE) || [];
         const contractionMatches = trimmed.match(CONTRACTION_RE) || [];
         const formalNegMatches = trimmed.match(FORMAL_NEG_RE) || [];
         const justificationMatches = trimmed.match(JUSTIFICATION_RE) || [];
         const banterMatches = trimmed.match(BANTER_RE) || [];
 
+        const letters = trimmed.replace(/[^a-zA-Z]/g, "");
+        const upper = trimmed.replace(/[^A-Z]/g, "");
+        const isAllCaps = letters.length >= 10 && (upper.length / letters.length) >= 0.72;
+
         let tidiness = 0;
-        if (wordCount > 0) {
+        if (wordCount > 0 && !isAllCaps) {
           tidiness = (/^[A-Z]/.test(trimmed) ? 0.35 : 0) + (/[.!?]$/.test(trimmed) ? 0.35 : 0) + ((trimmed.match(/[,;:]/g) || []).length > 0 ? 0.30 : 0);
         }
 
         return {
+          tokens: tokens,
           wordCount: wordCount,
-          firstPersonCount: firstPersonMatches.length,
-          firstPersonRate: wordCount > 0 ? firstPersonMatches.length / wordCount : 0,
-          secondPersonCount: secondPersonMatches.length,
+          mattr25: computeMATTR(tokens, 25),
+          lsmVec: computeLsmVector(trimmed, wordCount),
+          firstPersonCount: fpMatches.length,
+          firstPersonRate: wordCount > 0 ? fpMatches.length / wordCount : 0,
+          secondPersonCount: spMatches.length,
           contractionCount: contractionMatches.length,
           formalNegCount: formalNegMatches.length,
           justificationCount: justificationMatches.length,
           banterCount: banterMatches.length,
+          isAllCaps: isAllCaps,
           tidiness: tidiness,
-          endsPeriod: /\.$/.test(trimmed) && !/\.\.\.$/.test(trimmed)
+          endsPeriod: !isAllCaps && /\.$/.test(trimmed) && !/\.\.\.$/.test(trimmed)
         };
       }
 
-      function computeBaselineFromMessages(messages) {
-        const clean = (messages || []).filter(function (m) { return measureTextStats(m.text).wordCount >= 4; });
-        if (clean.length < 2) return null;
-        const statsList = clean.map(function (m) { return measureTextStats(m.text); });
-        const n = statsList.length;
+      // Welford Online Variance + Empirical Bayes Shrinkage (k=3) + Winsorized +-3 sigma Clipping
+      function computeEBBaseline(messages) {
+        const K = 3;
+        const PRIOR_W_MEAN = 16.0, PRIOR_W_VAR = 81.0;       // sigma_0 = 9 words
+        const PRIOR_FP_MEAN = 0.09, PRIOR_FP_VAR = 0.0036;   // sigma_0 = 0.06
+        const PRIOR_TIDY_MEAN = 0.35, PRIOR_TIDY_VAR = 0.08;
+        const PRIOR_MATTR_MEAN = 0.86, PRIOR_MATTR_VAR = 0.01;
+
+        const eligible = (messages || []).filter(function (m) {
+          const wc = measureTextStats(m.text).wordCount;
+          return wc >= 4;
+        });
+        if (eligible.length === 0) return null;
+
+        let n = 0;
+        let wMean = 0, wM2 = 0;
+        let fpMean = 0, fpM2 = 0;
+        let tMean = 0, tM2 = 0;
+        let mMean = 0, mM2 = 0;
+        let usesContractions = false;
+        let periodCount = 0;
+        const lsmSum = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+
+        eligible.forEach(function (msg) {
+          const st = measureTextStats(msg.text);
+
+          // Winsorize incoming length & fp against current EB estimate (+-3 sigma) so outliers don't poison baseline
+          const curWMean = (n * wMean + K * PRIOR_W_MEAN) / (n + K);
+          const curWSd = Math.sqrt(((n > 1 ? wM2 : 0) + K * PRIOR_W_VAR) / Math.max(1, n + K - 1));
+          const xW = clamp(st.wordCount, curWMean - 3 * curWSd, curWMean + 3 * curWSd);
+
+          const curFpMean = (n * fpMean + K * PRIOR_FP_MEAN) / (n + K);
+          const curFpSd = Math.sqrt(((n > 1 ? fpM2 : 0) + K * PRIOR_FP_VAR) / Math.max(1, n + K - 1));
+          const xFp = clamp(st.firstPersonRate, curFpMean - 3 * curFpSd, curFpMean + 3 * curFpSd);
+
+          n++;
+          const dW = xW - wMean; wMean += dW / n; wM2 += dW * (xW - wMean);
+          const dFp = xFp - fpMean; fpMean += dFp / n; fpM2 += dFp * (xFp - fpMean);
+          const dT = st.tidiness - tMean; tMean += dT / n; tM2 += dT * (st.tidiness - tMean);
+          const dM = st.mattr25 - mMean; mMean += dM / n; mM2 += dM * (st.mattr25 - mMean);
+
+          if (st.contractionCount > 0) usesContractions = true;
+          if (st.endsPeriod) periodCount++;
+          for (let c = 0; c < 9; c++) lsmSum[c] += st.lsmVec[c];
+        });
+
+        const ebWordMean = (n * wMean + K * PRIOR_W_MEAN) / (n + K);
+        const ebWordSd = Math.sqrt((wM2 + K * PRIOR_W_VAR) / Math.max(1, n + K - 1));
+        const ebFpMean = (n * fpMean + K * PRIOR_FP_MEAN) / (n + K);
+        const ebFpSd = Math.sqrt((fpM2 + K * PRIOR_FP_VAR) / Math.max(1, n + K - 1));
+        const ebTidyMean = (n * tMean + K * PRIOR_TIDY_MEAN) / (n + K);
+        const ebMattrMean = (n * mMean + K * PRIOR_MATTR_MEAN) / (n + K);
+        const ebMattrSd = Math.sqrt((mM2 + K * PRIOR_MATTR_VAR) / Math.max(1, n + K - 1));
+
         return {
-          medianWords: median(statsList.map(function (s) { return s.wordCount; })),
-          avgTidiness: statsList.reduce(function (a, s) { return a + s.tidiness; }, 0) / n,
-          avgFirstPersonRate: statsList.reduce(function (a, s) { return a + s.firstPersonRate; }, 0) / n,
-          usesContractions: statsList.some(function (s) { return s.contractionCount > 0; }),
-          usuallyEndsPeriod: (statsList.filter(function (s) { return s.endsPeriod; }).length / n) >= 0.45
+          n: n,
+          ebWordMean: ebWordMean,
+          ebWordSd: ebWordSd,
+          ebFpMean: ebFpMean,
+          ebFpSd: ebFpSd,
+          ebTidyMean: ebTidyMean,
+          ebMattrMean: ebMattrMean,
+          ebMattrSd: ebMattrSd,
+          usesContractions: usesContractions,
+          usuallyEndsPeriod: (periodCount / n) >= 0.45,
+          lsmMean: lsmSum.map(function (v) { return v / n; })
         };
       }
 
@@ -2044,10 +2187,23 @@
         return true;
       }
 
-      function findPhraseMatches(text, ageBand, activeRegion, activeFrame) {
+      /* ======================================================================
+         8. MODEL S — 2-PASS SOFT-BAYESIAN 6-AXIS LOGISTIC ENGINE
+         ====================================================================== */
+      function findPhraseMatchesSoft(text, ageProbs, regProbs) {
         const candidates = [];
         const contrastMatch = CONTRAST_RE.exec(text);
         const contrastPos = contrastMatch ? contrastMatch.index : -1;
+
+        // Bayes-optimal smooth marginal weights (no cliff jumps!)
+        const pUnder25 = ageProbs.under25 || 0;
+        const p25to44 = ageProbs["25to44"] || 0;
+        const p45plus = ageProbs["45plus"] || 0;
+        const pLondon = regProbs.london || 0;
+
+        const bleachedMult = pUnder25 * 0.38 + p25to44 * 0.72 + p45plus * 1.00;
+        const formalNegMult = p45plus * 0.38 + (1 - p45plus) * 1.00;
+        const londonSlangMult = pLondon * 0.62 + (1 - pLondon) * 1.00;
 
         for (let i = 0; i < COMPILED_RULES.length; i++) {
           const rule = COMPILED_RULES[i];
@@ -2057,33 +2213,19 @@
             const start = match.index, end = start + match[0].length;
             if (!passesSyntaxFilter(rule, text, start, end)) continue;
 
-            let weight = CATEGORIES[rule.cat].baseWeight;
-            const lowPhrase = rule.phrase.toLowerCase();
-
-            // Age-calibrated pragmatic bleaching
-            if (BLEACHED_SLANG.has(lowPhrase)) {
-              if (ageBand === "under25") weight *= 0.38;
-              else if (ageBand === "25to44") weight *= 0.72;
-            }
-            if (rule.sub === "dist_formal" && ageBand === "45plus") weight *= 0.40;
-
-            // Regional MLE adjustment (London/SE uses "swear down", "allow it", "wallahi" more casually)
-            if (activeRegion === "london" && (lowPhrase === "allow it" || lowPhrase === "swear down" || lowPhrase === "wallahi")) {
-              weight *= 0.65;
-            }
-
-            // Conversational Avenue (CLEPM-style dynamic lens weighting)
-            if (activeFrame === "friendly_banter") weight *= 0.52;
-            else if (activeFrame === "high_tension_honest" && rule.cat === "hedge") weight *= 0.65;
-            else if (activeFrame === "guarded_evasive") weight *= 1.15;
+            let w = rule.baseW;
+            const low = rule.phrase.toLowerCase();
+            if (BLEACHED_SLANG.has(low)) w *= bleachedMult;
+            if (rule.sub === "dist_formal") w *= formalNegMult;
+            if (low === "allow it" || low === "swear down" || low === "wallahi") w *= londonSlangMult;
 
             const postContrast = contrastPos >= 0 && start > contrastPos;
-            if (postContrast) weight *= 1.30;
+            if (postContrast) w *= 1.30;
 
             candidates.push({
               start: start, end: end, matchedText: match[0], phrase: rule.phrase,
-              cat: rule.cat, sub: rule.sub, weight: weight, postContrast: postContrast,
-              bleached: BLEACHED_SLANG.has(lowPhrase) && ageBand === "under25",
+              cat: rule.cat, sub: rule.sub, weight: w, postContrast: postContrast,
+              bleached: BLEACHED_SLANG.has(low) && pUnder25 >= 0.45,
               length: match[0].length
             });
           }
@@ -2108,426 +2250,362 @@
         return selected;
       }
 
-      function detectStructuralShifts(msg, prevMsg, matches, baseline, ageBand, activeFrame) {
-        const shifts = [];
+      // Pass 1: Gather whole-thread soft Bayesian posteriors for Age, Region & Frame (order-invariant backward ripple)
+      function computeWholeThreadPosteriors(evidencePool, ageSetting, regionSetting) {
+        const lockAge = ageSetting !== "auto";
+        const lockRegion = regionSetting !== "auto";
+
+        const ageLog = initLogPriors(
+          lockAge
+            ? { under25: ageSetting === "under25" ? 0.998 : 0.001, "25to44": ageSetting === "25to44" ? 0.998 : 0.001, "45plus": ageSetting === "45plus" ? 0.998 : 0.001 }
+            : { under25: 0.30, "25to44": 0.45, "45plus": 0.25 }
+        );
+
+        const regLog = initLogPriors(
+          lockRegion
+            ? {
+                bristol: regionSetting === "bristol" ? 0.996 : 0.001,
+                london: regionSetting === "london" ? 0.996 : 0.001,
+                wales: regionSetting === "wales" ? 0.996 : 0.001,
+                midlands_north: regionSetting === "midlands_north" ? 0.996 : 0.001,
+                uk: regionSetting === "uk" ? 0.996 : 0.001
+              }
+            : { bristol: 0.20, london: 0.16, wales: 0.14, midlands_north: 0.16, uk: 0.34 }
+        );
+
+        const frameLog = initLogPriors({ neutral_chat: 0.44, friendly_banter: 0.24, high_tension_honest: 0.16, guarded_evasive: 0.16 });
+        let neutralCapAcc = 0; // Caps neutral accumulation so clean messages never drown out banter/dialect signals
+
+        evidencePool.forEach(function (msg) {
+          const text = msg.text || "";
+          const st = measureTextStats(text);
+
+          if (!lockAge) {
+            Object.keys(AGE_EVIDENCE).forEach(function (band) {
+              AGE_EVIDENCE[band].forEach(function (item) {
+                const hits = text.match(item.re);
+                if (hits && hits.length) ageLog[band] += Math.min(item.ll * 2.2, item.ll * hits.length);
+              });
+            });
+            if (st.wordCount >= 6 && !st.isAllCaps) {
+              if (st.endsPeriod && st.tidiness >= 0.7 && st.banterCount === 0) {
+                ageLog["45plus"] += 0.85; ageLog.under25 -= 0.45;
+              } else if (st.tidiness === 0 && !st.endsPeriod) {
+                ageLog.under25 += 0.35; ageLog["25to44"] += 0.25; ageLog["45plus"] -= 0.40;
+              }
+            }
+          }
+
+          if (!lockRegion) {
+            Object.keys(REGION_EVIDENCE).forEach(function (reg) {
+              REGION_EVIDENCE[reg].forEach(function (item) {
+                const hits = text.match(item.re);
+                if (hits && hits.length) regLog[reg] += Math.min(item.ll * 2.2, item.ll * hits.length);
+              });
+            });
+          }
+
+          // Banter & frame cues
+          if (st.banterCount >= 1) {
+            frameLog.friendly_banter += Math.min(3.0, 1.40 * st.banterCount);
+            frameLog.guarded_evasive -= 0.35;
+          } else if (neutralCapAcc < 1.10) {
+            frameLog.neutral_chat += 0.22;
+            neutralCapAcc += 0.22;
+          }
+
+          const hasDirectYesNo = msg.prevContext && /\?/.test(msg.prevContext.text || "") && DIRECT_YES_NO_RE.test(text);
+          const factCount = extractVerifiableFacts([msg]).length;
+          if (hasDirectYesNo || (factCount >= 2 && st.firstPersonCount >= 1)) {
+            frameLog.high_tension_honest += 0.95 + (hasDirectYesNo ? 0.55 : 0);
+          }
+        });
+
+        return {
+          ageProbs: normalizeLogProbs(ageLog),
+          regProbs: normalizeLogProbs(regLog),
+          frameLog: frameLog,
+          frameProbs: normalizeLogProbs(frameLog)
+        };
+      }
+
+      // Score a single turn across the 6 orthogonal axes [0..1] + L1-bounded Logistic Model
+      function scoreMessageModelS(msg, prevMsg, baseline, ageProbs, regProbs, frameProbs) {
         const stats = measureTextStats(msg.text);
+        const matches = findPhraseMatchesSoft(msg.text, ageProbs, regProbs);
+        const shifts = [];
+        const p45 = ageProbs["45plus"] || 0;
+        const pBanter = frameProbs.friendly_banter || 0;
+        const denom = Math.max(stats.wordCount, 10) / 10;
+
+        // Exponential saturation helper: S = 1 - exp(-sum / (max(W,10)/10))
+        const sat = function (wSum) { return wSum > 0 ? 1 - Math.exp(-wSum / denom) : 0; };
+
+        let wTruth = 0, wDeflect = 0, wDist = 0, wHedge = 0;
+        let hasCoach = false;
+        matches.forEach(function (m) {
+          if (m.cat === "truth") wTruth += m.weight;
+          else if (m.cat === "deflect") { wDeflect += m.weight; if (m.sub === "deflect_coach") hasCoach = true; }
+          else if (m.cat === "dist") wDist += m.weight;
+          else if (m.cat === "hedge") wHedge += m.weight;
+        });
+
+        // Axis 1: Credibility Oaths & Boosters
+        const x1 = sat(wTruth);
+
+        // Axis 2: Deflection, Excuses & Story-Coaching (story-coaching gets a direct floor boost)
+        const x2 = clamp(Math.max(sat(wDeflect), hasCoach ? 0.78 : 0), 0, 1);
+
+        // Axis 3: Psychological Distancing (passives + distal labels + EB 1st-person drop)
+        let distStruct = 0;
         const isRantAboutOther = stats.secondPersonCount >= 2 && stats.secondPersonCount > stats.firstPersonCount * 1.5;
-        const frameMult = activeFrame === "friendly_banter" ? 0.55 : (activeFrame === "guarded_evasive" ? 1.15 : 1.0);
-
-        const rehearsalNotes = [];
-        if (baseline) {
-          if (stats.wordCount >= 26 && baseline.medianWords >= 5 && stats.wordCount >= baseline.medianWords * 2.2) {
-            rehearsalNotes.push("over double their usual length (" + stats.wordCount + " words vs ~" + Math.round(baseline.medianWords) + " normal)");
-          }
-          if (ageBand !== "45plus" && stats.tidiness >= 0.7 && baseline.avgTidiness <= 0.30 && stats.wordCount >= 12) {
-            rehearsalNotes.push("suddenly much neater grammar and punctuation than normal");
-          }
-          if (stats.formalNegCount > 0 && baseline.usesContractions && ageBand !== "45plus") {
-            rehearsalNotes.push("uses stiff words like \"I did not\" even though they normally use contractions");
-          }
-        } else if (stats.formalNegCount > 0 && stats.contractionCount > 0 && ageBand !== "45plus") {
-          rehearsalNotes.push("switches between casual contractions and stiff denials like \"I did not\"");
-        }
-
-        if (rehearsalNotes.length > 0) {
-          shifts.push({
-            label: "Sounds Planned Out",
-            weight: 2.0 * frameMult,
-            reason: "This message looks carefully drafted or edited: " + rehearsalNotes.join(", and ") + ".",
-            psych: "When someone stops texting naturally and polishes an alibi, extra mental effort often shows up as a jump in length, neatness, or stiffness.",
-            tech: "Compared against the sender's median baseline under the converged " + AGE_LABELS[ageBand] + " model: " + rehearsalNotes.join("; ") + "."
-          });
-        }
-
         if (!isRantAboutOther && stats.wordCount >= 22 && stats.firstPersonCount === 0) {
+          distStruct = 0.75;
           shifts.push({
             label: "Avoiding 'I' or 'Me'",
-            weight: 2.0 * frameMult,
             reason: "A " + stats.wordCount + "-word message that never once says 'I', 'me', or 'my'.",
-            psych: "Computer-linguistic studies (Hauch et al., 2015) find that deceptive statements often distance the speaker from the event by dropping first-person pronouns.",
-            tech: "Contains " + stats.wordCount + " words with 0 first-person pronouns (including regional possessive 'me'), and is not a second-person message aimed at 'you'."
+            psych: "Meta-analyses (Hauch et al., 2015) link dropping first-person pronouns to psychological distancing when someone feels uncomfortable with a claim.",
+            tech: "Contains " + stats.wordCount + " words with 0 first-person pronouns (counting regional possessive 'me') and is not a second-person message aimed at 'you'."
           });
-        } else if (!isRantAboutOther && baseline && stats.wordCount >= 22 && baseline.avgFirstPersonRate >= 0.09 && stats.firstPersonRate < baseline.avgFirstPersonRate * 0.30) {
-          shifts.push({
-            label: "Avoiding 'I' or 'Me'",
-            weight: 1.8 * frameMult,
-            reason: "They suddenly stopped saying 'I' and 'me' compared to how they normally text.",
-            psych: "A sharp drop in self-reference relative to a person's own normal style can signal psychological distancing from what they are claiming.",
-            tech: "First-person rate dropped to " + Math.round(stats.firstPersonRate * 100) + "% vs their ~" + Math.round(baseline.avgFirstPersonRate * 100) + "% personal baseline."
-          });
+        } else if (!isRantAboutOther && baseline && stats.wordCount >= 22) {
+          const zFp = (baseline.ebFpMean - stats.firstPersonRate) / Math.max(0.03, baseline.ebFpSd);
+          if (zFp >= 1.8 && stats.firstPersonRate < baseline.ebFpMean * 0.35) {
+            distStruct = clamp((zFp - 1.2) / 2.2, 0.35, 0.75);
+            shifts.push({
+              label: "Avoiding 'I' or 'Me'",
+              reason: "They suddenly stopped saying 'I' and 'me' compared to their normal messages.",
+              psych: "A sharp drop in self-reference below a writer's own Empirical-Bayes baseline signals distancing from the event being described.",
+              tech: "First-person rate dropped to " + Math.round(stats.firstPersonRate * 100) + "% vs EB baseline " + Math.round(baseline.ebFpMean * 100) + "% (z = -" + zFp.toFixed(2) + "σ)."
+            });
+          }
         }
+        const x3 = clamp(Math.max(sat(wDist), distStruct, 0.5 * sat(wDist) + 0.6 * distStruct), 0, 1);
 
-        if (stats.justificationCount >= 3) {
-          shifts.push({
-            label: "Over-Explaining",
-            weight: 2.2 * frameMult,
-            reason: "Packed " + stats.justificationCount + " chained excuses ('because', 'cos', 'so then', 'and then') into one text.",
-            psych: "In interactive chats, people inventing an alibi often pad their message with chained justifications hoping volume of detail sounds convincing.",
-            tech: "Detected " + stats.justificationCount + " causal/temporal justification connectors inside a single " + stats.wordCount + "-word turn."
-          });
-        }
-
+        // Axis 4: Interactive Evasion (Dodged Question + TWP + Abrupt Period + Reply Delay + Hedge-in-Context)
+        let x4 = 0;
         if (TWP_CORE_RE.test(msg.text) && TWP_TRAIL_RE.test(msg.text) && stats.wordCount <= 22) {
+          x4 += 0.58;
           shifts.push({
             label: "Fake Warmth Buffer",
-            weight: 2.1 * frameMult,
             reason: "Pairs a cold or defensive message with a forced kiss, '!!', or friendly sign-off at the end.",
-            psych: "Terminal Warmth Paradox: bolting 'x', an emoji, or '!!' onto a guarded message softens conflict while keeping plausible deniability.",
-            tech: "Matched a defensive core phrase paired immediately with a trailing warmth token ('x'/'xx'/'!!'/emoji)."
+            psych: "Terminal Warmth Paradox: bolting 'x', an emoji, or '!!' onto a guarded core softens friction while preserving plausible deniability.",
+            tech: "Matched a defensive boundary core immediately paired with a trailing warmth token ('x'/'xx'/'!!'/emoji)."
           });
         }
 
-        if (ageBand !== "45plus" && stats.wordCount <= 5 && stats.wordCount >= 1 && stats.endsPeriod && baseline && !baseline.usuallyEndsPeriod) {
+        if (p45 < 0.55 && stats.wordCount >= 1 && stats.wordCount <= 5 && stats.endsPeriod && baseline && !baseline.usuallyEndsPeriod) {
+          x4 += 0.35 * (1 - p45);
           shifts.push({
             label: "Abrupt Full Stop",
-            weight: 1.4 * frameMult,
             reason: "Ended a short reply with a full stop even though they normally don't.",
-            psych: "Texting research (Gunraj et al., 2016) shows adding a period to a short text signals insincerity or guardedness when it breaks the sender's casual norm.",
-            tech: "Short " + stats.wordCount + "-word reply ends with a single period under the " + AGE_LABELS[ageBand] + " model, diverging from their non-period baseline."
+            psych: "Texting studies (Gunraj et al., 2016) find message-final periods on short casual texts signal insincerity or guardedness when breaking the sender's habit.",
+            tech: "Short " + stats.wordCount + "-word reply ends with a period against a non-period EB baseline (scaled by P(not 45+) = " + Math.round((1 - p45) * 100) + "%)."
           });
         }
 
         if (prevMsg && prevMsg.text) {
           const prevTrim = prevMsg.text.trim();
-          const prevIsQuestion = prevTrim.endsWith("?") || DIRECT_PAST_Q_RE.test(prevTrim);
+          const prevIsQ = prevTrim.endsWith("?") || DIRECT_PAST_Q_RE.test(prevTrim);
           const prevIsDirectPast = DIRECT_PAST_Q_RE.test(prevTrim);
-
-          if (prevIsQuestion) {
-            const hasDirectYesNo = DIRECT_YES_NO_RE.test(msg.text);
-            const hasHedgeOrDeflect = matches.some(function (m) { return m.cat === "hedge" || m.cat === "deflect" || m.cat === "truth"; });
+          if (prevIsQ) {
+            const hasYesNo = DIRECT_YES_NO_RE.test(msg.text);
+            const hasGuarded = matches.some(function (m) { return m.cat === "hedge" || m.cat === "deflect" || m.cat === "truth"; });
             const hasPresentGen = PRESENT_GEN_RE.test(msg.text);
-
-            if (!hasDirectYesNo && (hasHedgeOrDeflect || (prevIsDirectPast && hasPresentGen))) {
-              const qPreview = prevTrim.replace(/\s+/g, " ").slice(0, 65) + (prevTrim.length > 65 ? "..." : "");
+            if (!hasYesNo && (hasGuarded || (prevIsDirectPast && hasPresentGen))) {
+              x4 += 0.85;
+              const qPrev = prevTrim.replace(/\s+/g, " ").slice(0, 62) + (prevTrim.length > 62 ? "..." : "");
               shifts.push({
                 label: "Dodged the Question",
-                weight: 2.8 * frameMult,
                 reason: "A direct question was asked right before this, and they avoided a straight yes or no.",
-                psych: "Liars strongly avoid plain yes/no answers because direct facts are easy to catch out later. Pivoting to excuses, oaths, or vague wording buys cover.",
-                tech: "Followed a direct question (\"" + qPreview + "\") without opening with yes/no, paired with guarded or deflective phrasing."
+                psych: "Liars strongly avoid plain yes/no answers because direct facts are easy to disprove later; pivoting to excuses, oaths, or hedges buys cover.",
+                tech: "Followed a direct question (\"" + qPrev + "\") without opening with yes/no, paired with guarded wording."
               });
             }
-
             if (msg.tsMs && prevMsg.tsMs && msg.tsMs > prevMsg.tsMs) {
               const gapMins = Math.round((msg.tsMs - prevMsg.tsMs) / 60000);
-              if (gapMins >= 25 && gapMins <= 360 && (!hasDirectYesNo || matches.length > 0)) {
+              if (gapMins >= 25 && gapMins <= 360 && (!hasYesNo || matches.length > 0)) {
+                x4 += 0.45;
                 shifts.push({
                   label: "Long Pause (" + gapMins + " min)",
-                  weight: 1.8 * frameMult,
                   reason: "Waited " + gapMins + " minutes to reply right after a direct question.",
-                  psych: "Longer response delays can reflect pausing to construct or verify an excuse—though they could also just have been away from their phone.",
-                  tech: "Measured a " + gapMins + "-minute gap between the question timestamp and this reply inside the exported chat log."
+                  psych: "Elevated response latency after a direct question can signal pausing to construct an alibi—though they could also have been away from their phone.",
+                  tech: "Measured a " + gapMins + "-minute gap between question and reply timestamps in the exported WhatsApp log."
                 });
               }
             }
           }
         }
+        // Isolated hedges add only a small nudge (Hauch et al., 2015), scaling up if paired with evasion/excuses
+        x4 = clamp(x4 + sat(wHedge) * (x4 > 0 || x1 > 0 || x2 > 0 ? 0.45 : 0.22), 0, 1);
 
-        return shifts;
-      }
-
-      /* ======================================================================
-         8. CLOSED-LOOP BAYESIAN BELIEF-PROPAGATION & RIPPLE-BACK ENGINE
-         ====================================================================== */
-      function collectMessageEvidence(msg, stats, matches, shifts, msgFactsCount) {
-        const text = msg.text || "";
-        const ageLL = { under25: 0, "25to44": 0, "45plus": 0 };
-        const regLL = { bristol: 0, london: 0, wales: 0, midlands_north: 0, uk: 0.05 };
-        const frameLL = { neutral_chat: 0.08, friendly_banter: 0, high_tension_honest: 0, guarded_evasive: 0 };
-        const triggers = [];
-
-        // 1. Age log-likelihood cues
-        Object.keys(AGE_EVIDENCE).forEach(function (band) {
-          AGE_EVIDENCE[band].forEach(function (item) {
-            const hits = text.match(item.re);
-            if (hits && hits.length) {
-              const bump = Math.min(item.ll * 2.2, item.ll * hits.length);
-              ageLL[band] += bump;
-              if (bump >= 0.7) triggers.push(item.tag + " (\"" + hits[0].trim() + "\")");
+        // Axis 5: Within-Person Style Divergence (EB Length z >= 2.5 sigma + Over-Explaining + Formality/LSM shift)
+        let x5 = 0;
+        const styleNotes = [];
+        if (baseline) {
+          const zLen = (stats.wordCount - baseline.ebWordMean) / Math.max(4.5, baseline.ebWordSd);
+          if (stats.wordCount >= 32 && zLen >= 2.5) {
+            x5 += clamp((zLen - 2.0) / 2.5, 0.35, 0.70);
+            styleNotes.push("much longer than their Empirical-Bayes norm (" + stats.wordCount + " words vs ~" + Math.round(baseline.ebWordMean) + "w, z = +" + zLen.toFixed(1) + "σ)");
+          }
+          if (p45 < 0.55 && !stats.isAllCaps && stats.tidiness >= 0.70 && baseline.ebTidyMean <= 0.28 && stats.wordCount >= 14) {
+            x5 += 0.38 * (1 - p45);
+            styleNotes.push("suddenly stricter punctuation than normal");
+          }
+          if (p45 < 0.55 && stats.formalNegCount > 0 && baseline.usesContractions) {
+            x5 += 0.42 * (1 - p45);
+            styleNotes.push("uses stiff uncontracted negatives ('I did not') where they normally use contractions");
+          }
+          if (baseline.n >= 3 && stats.wordCount >= 20) {
+            const lsmSim = computeLsmSimilarity(stats.lsmVec, baseline.lsmMean);
+            if (lsmSim < 0.56) {
+              x5 += 0.32;
+              styleNotes.push("9-category function-word pattern shifted sharply from baseline (LSM = " + lsmSim.toFixed(2) + ")");
             }
+          }
+        }
+        if (styleNotes.length > 0) {
+          shifts.push({
+            label: "Sounds Planned Out",
+            reason: "This message shifted away from their usual style: " + styleNotes.join(", and ") + ".",
+            psych: "Drafting or rehearsing a story alters natural texting cadence—showing up as sudden jumps in length, neatness, or grammatical function-word ratios.",
+            tech: "Empirical-Bayes (k=3, Winsorized ±3σ) style divergence check: " + styleNotes.join("; ") + "."
           });
-        });
-
-        // Punctuation & formality structure cues for Age
-        if (stats.wordCount >= 6) {
-          if (stats.endsPeriod && stats.tidiness >= 0.7 && stats.banterCount === 0) {
-            ageLL["45plus"] += 0.85;
-            ageLL.under25 -= 0.45;
-            triggers.push("neat full-stop grammar");
-          } else if (stats.tidiness === 0 && !stats.endsPeriod) {
-            ageLL.under25 += 0.40;
-            ageLL["25to44"] += 0.25;
-            ageLL["45plus"] -= 0.45;
-          }
         }
-
-        // 2. Region log-likelihood cues
-        Object.keys(REGION_EVIDENCE).forEach(function (reg) {
-          REGION_EVIDENCE[reg].forEach(function (item) {
-            const hits = text.match(item.re);
-            if (hits && hits.length) {
-              const bump = Math.min(item.ll * 2.2, item.ll * hits.length);
-              regLL[reg] += bump;
-              if (bump >= 0.9) triggers.push(item.tag + " (\"" + hits[0].trim() + "\")");
-            }
+        if (stats.justificationCount >= 3) {
+          x5 += 0.55;
+          shifts.push({
+            label: "Over-Explaining",
+            reason: "Packed " + stats.justificationCount + " chained excuses ('because', 'cos', 'so then', 'and then') into one text.",
+            psych: "In interactive chats (Hancock et al.), people inventing an alibi often chain extra justifications together hoping volume of detail sounds convincing.",
+            tech: "Counted " + stats.justificationCount + " causal/temporal connectors inside a single " + stats.wordCount + "-word message."
           });
-        });
-
-        // 3. Conversational Avenue (CLEPM dynamic lens) cues
-        if (stats.banterCount >= 1) {
-          frameLL.friendly_banter += Math.min(3.2, 1.35 * stats.banterCount);
-          frameLL.guarded_evasive -= 0.45;
-          triggers.push("banter cues");
         }
+        x5 = clamp(x5, 0, 1);
 
-        const distinctCats = new Set();
-        matches.forEach(function (m) { distinctCats.add(m.cat); });
-        shifts.forEach(function () { distinctCats.add("struct"); });
-        const hasDodgedQ = shifts.some(function (s) { return s.label === "Dodged the Question"; });
-        const hasDirectYesNo = msg.prevContext && /\?/.test(msg.prevContext.text || "") && DIRECT_YES_NO_RE.test(text);
+        // Axis 6: Verifiability Anchor Offset (Protective Negative Weight — Nahari & Vrij)
+        const factCount = extractVerifiableFacts([msg]).length;
+        const x6 = clamp(factCount / 3, 0, 1);
 
-        if (distinctCats.size >= 2 || hasDodgedQ) {
-          frameLL.guarded_evasive += 1.35 + (distinctCats.size - 1) * 0.75 + (hasDodgedQ ? 1.15 : 0);
-          if (msgFactsCount === 0 && stats.wordCount >= 14) frameLL.guarded_evasive += 0.45;
-          triggers.push("clustered evasion cues");
-        } else if (matches.length === 0 && shifts.length === 0) {
-          frameLL.neutral_chat += 0.55;
+        // L1-Bounded 6-Axis Logistic Model (sum of positive weights = 4.00)
+        const b0 = -2.20; // Honest base rate p0 = 0.100
+        const p0 = sigmoid(b0);
+        const posAxes = [x1, x2, x3, x4, x5];
+        const activeAxesCount = posAxes.filter(function (v) { return v >= 0.28; }).length;
+        const clusterBonus = activeAxesCount >= 2 ? 0.60 : 0;
+        const localBanterPen = stats.banterCount > 0 ? Math.min(0.85, 0.42 * stats.banterCount) : 0;
+
+        const eta =
+          b0 +
+          0.90 * x1 +
+          1.05 * x2 +
+          0.65 * x3 +
+          0.95 * x4 +
+          0.45 * x5 -
+          0.65 * x6 +
+          clusterBonus -
+          1.20 * pBanter -
+          localBanterPen;
+
+        const rawProb = sigmoid(eta);
+        const confDamper = clamp(stats.wordCount / (stats.wordCount + 8), 0.15, 0.95);
+        let dampedProb = p0 + confDamper * (rawProb - p0);
+
+        // Pure isolated hedges (zero oaths/deflections/distancing/shifts) cannot exceed 0.28
+        if (wTruth === 0 && wDeflect === 0 && wDist === 0 && shifts.length === 0) {
+          dampedProb = Math.min(dampedProb, 0.25);
         }
-
-        if (hasDirectYesNo || (msgFactsCount >= 2 && stats.firstPersonCount >= 1 && !hasDodgedQ)) {
-          frameLL.high_tension_honest += 1.25 + (hasDirectYesNo ? 0.65 : 0);
-          frameLL.guarded_evasive -= 0.45;
-          if (hasDirectYesNo) triggers.push("direct yes/no + facts");
-        }
-
-        return { ageLL: ageLL, regLL: regLL, frameLL: frameLL, triggers: triggers };
-      }
-
-      function runClosedLoopBayesianAnalysis(activeMsgs, externalBaselinePool, ageSetting, regionSetting, savedBaseline) {
-        const MAX_PASSES = 6;
-        const lockAge = ageSetting !== "auto";
-        const lockRegion = regionSetting !== "auto";
-
-        // Base priors
-        const baseAgePrior = lockAge
-          ? { under25: ageSetting === "under25" ? 0.998 : 0.001, "25to44": ageSetting === "25to44" ? 0.998 : 0.001, "45plus": ageSetting === "45plus" ? 0.998 : 0.001 }
-          : { under25: 0.30, "25to44": 0.45, "45plus": 0.25 };
-
-        const baseRegPrior = lockRegion
-          ? {
-              bristol: regionSetting === "bristol" ? 0.996 : 0.001,
-              london: regionSetting === "london" ? 0.996 : 0.001,
-              wales: regionSetting === "wales" ? 0.996 : 0.001,
-              midlands_north: regionSetting === "midlands_north" ? 0.996 : 0.001,
-              uk: regionSetting === "uk" ? 0.996 : 0.001
-            }
-          : { bristol: 0.20, london: 0.16, wales: 0.14, midlands_north: 0.16, uk: 0.34 };
-
-        const baseFramePrior = { neutral_chat: 0.46, friendly_banter: 0.22, high_tension_honest: 0.16, guarded_evasive: 0.16 };
-
-        // Baseline pool (saved > external chat context > current active thread)
-        let baseline = savedBaseline || null;
-        if (!baseline && externalBaselinePool && externalBaselinePool.length >= 2) {
-          baseline = computeBaselineFromMessages(externalBaselinePool);
-        } else if (!baseline && activeMsgs.length >= 3) {
-          baseline = computeBaselineFromMessages(activeMsgs);
-        }
-
-        // Start with prior MAP hypotheses
-        let activeAge = lockAge ? ageSetting : "25to44";
-        let activeRegion = lockRegion ? regionSetting : "uk";
-        let activeFrame = "neutral_chat";
-
-        // Carry accumulated posterior knowledge across ripples (forward-backward smoothing)
-        let carriedAgeLog = initLogPriors(baseAgePrior);
-        let carriedRegLog = initLogPriors(baseRegPrior);
-        let carriedFrameLog = initLogPriors(baseFramePrior);
-
-        // If external context messages exist (e.g. exact-message mode with screenshots), prime priors from them first
-        if (externalBaselinePool && externalBaselinePool.length > 0) {
-          externalBaselinePool.forEach(function (ctxMsg) {
-            const st = measureTextStats(ctxMsg.text);
-            const ev = collectMessageEvidence(ctxMsg, st, [], [], extractVerifiableFacts([ctxMsg]).length);
-            if (!lockAge) Object.keys(carriedAgeLog).forEach(function (k) { carriedAgeLog[k] += ev.ageLL[k]; });
-            if (!lockRegion) Object.keys(carriedRegLog).forEach(function (k) { carriedRegLog[k] += ev.regLL[k]; });
-            Object.keys(carriedFrameLog).forEach(function (k) { carriedFrameLog[k] += ev.frameLL[k] * 0.5; });
-          });
-          if (!lockAge) activeAge = argMax(normalizeLogProbs(carriedAgeLog)).key;
-          if (!lockRegion) activeRegion = argMax(normalizeLogProbs(carriedRegLog)).key;
-          activeFrame = argMax(normalizeLogProbs(carriedFrameLog)).key;
-        }
-
-        const trace = [];
-        const visitedStates = new Set();
-        let finalAgeProbs = normalizeLogProbs(carriedAgeLog);
-        let finalRegProbs = normalizeLogProbs(carriedRegLog);
-        let finalFrameProbs = normalizeLogProbs(carriedFrameLog);
-        let passResults = [];
-        let prevScore = null;
-        let passesUsed = 0;
-
-        for (let pass = 1; pass <= MAX_PASSES; pass++) {
-          passesUsed = pass;
-          const stateKey = activeAge + "|" + activeRegion + "|" + activeFrame;
-          visitedStates.add(stateKey);
-
-          // Reset pass log-accumulators from base priors (+ any external context)
-          const passAgeLog = initLogPriors(baseAgePrior);
-          const passRegLog = initLogPriors(baseRegPrior);
-          const passFrameLog = initLogPriors(baseFramePrior);
-
-          if (externalBaselinePool && externalBaselinePool.length > 0) {
-            externalBaselinePool.forEach(function (ctxMsg) {
-              const st = measureTextStats(ctxMsg.text);
-              const ev = collectMessageEvidence(ctxMsg, st, [], [], extractVerifiableFacts([ctxMsg]).length);
-              if (!lockAge) Object.keys(passAgeLog).forEach(function (k) { passAgeLog[k] += ev.ageLL[k]; });
-              if (!lockRegion) Object.keys(passRegLog).forEach(function (k) { passRegLog[k] += ev.regLL[k]; });
-              Object.keys(passFrameLog).forEach(function (k) { passFrameLog[k] += ev.frameLL[k] * 0.5; });
-            });
-          }
-
-          let rippleTriggered = false;
-          const currentPassOutputs = [];
-          let passTotalScore = 0;
-
-          for (let i = 0; i < activeMsgs.length; i++) {
-            const msg = activeMsgs[i];
-            const stats = measureTextStats(msg.text);
-            const matches = findPhraseMatches(msg.text, activeAge, activeRegion, activeFrame);
-            const shifts = detectStructuralShifts(msg, msg.prevContext, matches, baseline, activeAge, activeFrame);
-            const msgFacts = extractVerifiableFacts([msg]).length;
-
-            // Per-turn score
-            const distinctCats = new Set();
-            let msgScore = 0;
-            matches.forEach(function (m) { msgScore += m.weight; distinctCats.add(m.cat); });
-            shifts.forEach(function (sh) { msgScore += sh.weight; distinctCats.add("struct"); });
-            if (distinctCats.size >= 3) msgScore *= 1.35;
-            else if (distinctCats.size === 2) msgScore *= 1.15;
-            if (stats.banterCount >= 1 && activeFrame !== "friendly_banter") {
-              msgScore *= stats.banterCount >= 2 ? 0.50 : 0.72;
-            }
-            passTotalScore += msgScore;
-
-            currentPassOutputs.push({ msg: msg, stats: stats, matches: matches, shifts: shifts, msgScore: msgScore });
-
-            // Update Bayesian posteriors with evidence from turn i
-            const ev = collectMessageEvidence(msg, stats, matches, shifts, msgFacts);
-            if (!lockAge) Object.keys(passAgeLog).forEach(function (k) { passAgeLog[k] += ev.ageLL[k]; });
-            if (!lockRegion) Object.keys(passRegLog).forEach(function (k) { passRegLog[k] += ev.regLL[k]; });
-            Object.keys(passFrameLog).forEach(function (k) { passFrameLog[k] += ev.frameLL[k]; });
-
-            const agePost = normalizeLogProbs(passAgeLog);
-            const regPost = normalizeLogProbs(passRegLog);
-            const framePost = normalizeLogProbs(passFrameLog);
-
-            const topAge = argMax(agePost);
-            const topReg = argMax(regPost);
-            const topFrame = argMax(framePost);
-
-            // Check if a better hypothesis just opened up mid-stream -> HALT & RIPPLE BACK!
-            let nextAge = activeAge, nextRegion = activeRegion, nextFrame = activeFrame;
-            const flipReasons = [];
-
-            if (!lockAge && topAge.key !== activeAge && topAge.prob >= 0.54) {
-              flipReasons.push("Age/Style → " + AGE_LABELS[topAge.key] + " (" + Math.round(topAge.prob * 100) + "%)");
-              nextAge = topAge.key;
-            }
-            if (!lockRegion && topReg.key !== activeRegion && topReg.prob >= 0.48) {
-              flipReasons.push("Region → " + REGION_LABELS[topReg.key] + " (" + Math.round(topReg.prob * 100) + "%)");
-              nextRegion = topReg.key;
-            }
-            if (topFrame.key !== activeFrame && topFrame.prob >= 0.52) {
-              flipReasons.push("Avenue → " + FRAME_LABELS[topFrame.key] + " (" + Math.round(topFrame.prob * 100) + "%)");
-              nextFrame = topFrame.key;
-            }
-
-            if (flipReasons.length > 0 && pass < MAX_PASSES) {
-              const candidateStateKey = nextAge + "|" + nextRegion + "|" + nextFrame;
-              if (!visitedStates.has(candidateStateKey)) {
-                const cueSummary = ev.triggers.length ? " via " + ev.triggers.slice(0, 2).join(", ") : "";
-                trace.push({
-                  type: "ripple",
-                  text: "Pass " + pass + " halted at Message #" + (i + 1) + cueSummary + ": switched " + flipReasons.join(" · ") + ". Rippling changes back to Message #1."
-                });
-                activeAge = nextAge;
-                activeRegion = nextRegion;
-                activeFrame = nextFrame;
-                finalAgeProbs = agePost;
-                finalRegProbs = regPost;
-                finalFrameProbs = framePost;
-                rippleTriggered = true;
-                break; // Stop forward scan immediately and ripple-recompute from Message #1
-              }
-            }
-          }
-
-          if (rippleTriggered) continue;
-
-          // Completed a full forward pass cleanly without mid-stream flips
-          finalAgeProbs = normalizeLogProbs(passAgeLog);
-          finalRegProbs = normalizeLogProbs(passRegLog);
-          finalFrameProbs = normalizeLogProbs(passFrameLog);
-          passResults = currentPassOutputs;
-
-          // Check end-of-pass MAP alignment & fixed-point convergence
-          const endAge = lockAge ? activeAge : argMax(finalAgeProbs).key;
-          const endReg = lockRegion ? activeRegion : argMax(finalRegProbs).key;
-          const endFrame = argMax(finalFrameProbs).key;
-          const endStateKey = endAge + "|" + endReg + "|" + endFrame;
-
-          const scoreDelta = prevScore === null ? 0 : Math.abs(passTotalScore - prevScore);
-          prevScore = passTotalScore;
-
-          if (endStateKey !== stateKey && !visitedStates.has(endStateKey) && pass < MAX_PASSES) {
-            trace.push({
-              type: "ripple",
-              text: "Pass " + pass + " finished with stronger full-thread evidence (" + AGE_LABELS[endAge] + " · " + REGION_LABELS[endReg] + " · " + FRAME_LABELS[endFrame] + "). Rippling back for a clean pass."
-            });
-            activeAge = endAge;
-            activeRegion = endReg;
-            activeFrame = endFrame;
-            continue;
-          }
-
-          if (scoreDelta < 0.25 || pass === MAX_PASSES) {
-            trace.push({
-              type: "lock",
-              text: "Pass " + pass + " converged cleanly (no further hypothesis flips). Locked final lens: " + AGE_LABELS[activeAge] + " · " + REGION_LABELS[activeRegion] + " · " + FRAME_LABELS[activeFrame] + "."
-            });
-            break;
-          }
-        }
+        dampedProb = clamp(dampedProb, 0.03, 0.78);
 
         return {
-          activeAge: activeAge,
-          activeRegion: activeRegion,
-          activeFrame: activeFrame,
-          ageProbs: finalAgeProbs,
-          regProbs: finalRegProbs,
+          msg: msg,
+          stats: stats,
+          matches: matches,
+          shifts: shifts,
+          axes: { x1: x1, x2: x2, x3: x3, x4: x4, x5: x5, x6: x6 },
+          prob: dampedProb,
+          factCount: factCount,
+          activeAxesCount: activeAxesCount
+        };
+      }
+
+      // Full 2-Pass Model S Pipeline (with 1 Lipschitz-contractive EM frame refinement)
+      function runModelSAnalysis(activeMsgs, externalBaselinePool, ageSetting, regionSetting, savedBaseline) {
+        const evidencePool = (externalBaselinePool && externalBaselinePool.length ? externalBaselinePool : []).concat(activeMsgs);
+
+        // Empirical Bayes Baseline (Saved > External Chat Context > Active Thread)
+        let baseline = savedBaseline || null;
+        if (!baseline && externalBaselinePool && externalBaselinePool.length >= 2) {
+          baseline = computeEBBaseline(externalBaselinePool);
+        } else if (!baseline && activeMsgs.length >= 2) {
+          baseline = computeEBBaseline(activeMsgs);
+        }
+
+        // Pass 1: Whole-thread Soft Bayesian Posteriors
+        const p1 = computeWholeThreadPosteriors(evidencePool, ageSetting, regionSetting);
+
+        // Pass 2a: Score messages under Pass-1 posteriors & run 1 contractive EM update on Frame
+        const pass2a = activeMsgs.map(function (m) {
+          return scoreMessageModelS(m, m.prevContext, baseline, p1.ageProbs, p1.regProbs, p1.frameProbs);
+        });
+
+        const refinedFrameLog = Object.assign({}, p1.frameLog);
+        pass2a.forEach(function (res) {
+          if (res.activeAxesCount >= 2 || res.prob >= 0.45) {
+            refinedFrameLog.guarded_evasive += clamp(res.prob * 1.4, 0, 1.1);
+          } else if (res.prob <= 0.16 && res.factCount >= 1) {
+            refinedFrameLog.high_tension_honest += 0.45;
+          }
+        });
+        const finalFrameProbs = normalizeLogProbs(refinedFrameLog);
+
+        // Pass 2b: Final Bayes-optimal scores under converged posteriors
+        const outputs = activeMsgs.map(function (m) {
+          return scoreMessageModelS(m, m.prevContext, baseline, p1.ageProbs, p1.regProbs, finalFrameProbs);
+        });
+
+        // Non-Inflating Thread Aggregation (Thresholded Noisy-OR, p_floor = 0.35, alpha = 0.25, cap = 0.78)
+        let pMax = 0.10, peakIdx = 0;
+        for (let i = 0; i < outputs.length; i++) {
+          if (outputs[i].prob > pMax) { pMax = outputs[i].prob; peakIdx = i; }
+        }
+        let prod = 1.0;
+        for (let i = 0; i < outputs.length; i++) {
+          if (i === peakIdx) continue;
+          const excess = Math.max(0, outputs[i].prob - 0.35);
+          prod *= (1 - 0.25 * excess);
+        }
+        const threadProb = outputs.length === 0 ? 0.10 : clamp(pMax + (1 - pMax) * (1 - prod), 0.03, 0.78);
+
+        return {
+          ageProbs: p1.ageProbs,
+          regProbs: p1.regProbs,
           frameProbs: finalFrameProbs,
-          passesUsed: passesUsed,
-          trace: trace,
-          outputs: passResults,
-          baseline: baseline
+          topAge: argMax(p1.ageProbs).key,
+          topReg: argMax(p1.regProbs).key,
+          topFrame: argMax(finalFrameProbs).key,
+          baseline: baseline,
+          outputs: outputs,
+          peakOutput: outputs[peakIdx] || null,
+          threadProb: threadProb
         };
       }
 
       /* ======================================================================
-         9. RENDERING, BAYESIAN TRACE UI & INTERACTIVE BREAKDOWN
+         9. RENDERING & INTERACTIVE BREAKDOWN
          ====================================================================== */
       const scanBtn = document.getElementById("scanBtn");
       const clearBtn = document.getElementById("clearBtn");
       const resultsSection = document.getElementById("resultsSection");
       const signalDot = document.getElementById("signalDot");
       const signalLabel = document.getElementById("signalLabel");
+      const signalPctPill = document.getElementById("signalPctPill");
       const summaryCounts = document.getElementById("summaryCounts");
       const summaryVerdictLine = document.getElementById("summaryVerdictLine");
       const summaryFilterTag = document.getElementById("summaryFilterTag");
       const bayesSummaryTitle = document.getElementById("bayesSummaryTitle");
-      const bayesPassBadge = document.getElementById("bayesPassBadge");
       const probGrid = document.getElementById("probGrid");
-      const traceList = document.getElementById("traceList");
+      const axisGrid = document.getElementById("axisGrid");
+      const ebStatsNote = document.getElementById("ebStatsNote");
       const banterNotice = document.getElementById("banterNotice");
       const innocentBox = document.getElementById("innocentBox");
       const innocentText = document.getElementById("innocentText");
@@ -2573,20 +2651,19 @@
         if (chev) chev.textContent = willOpen ? "Hide ▴" : "More ▾";
       }
 
-      function buildPhraseTechnical(fullText, match, totalMatchesInMsg, activeAge, activeRegion, activeFrame) {
+      function buildPhraseTechnical(fullText, match, totalMatchesInMsg, topAge, topFrame) {
         const info = SUBTYPE_INFO[match.sub] || { techRole: "a guarded phrasing marker" };
         const snippet = getSentenceContext(fullText, match.start, match.end);
         const notes = [];
         notes.push("Matched as " + info.techRole + " inside \"" + snippet + "\".");
-        if (match.postContrast) notes.push("Appears after a contrast pivot ('but'/'though'), where real intent typically lands.");
-        if (match.bleached) notes.push("Weight reduced for " + AGE_LABELS[activeAge] + " slang habits.");
-        else if (match.sub === "dist_formal" && activeAge === "45plus") notes.push("Weight reduced for 45+ formal typing habits.");
-        if (activeFrame === "friendly_banter") notes.push("Dampened because the closed-loop engine classified this thread as Friendly Banter.");
+        if (match.postContrast) notes.push("Appears after a contrast pivot ('but'/'though'), weighted 1.3×.");
+        if (match.bleached) notes.push("Softened via soft-Bayesian Age weighting (" + AGE_LABELS[topAge] + ").");
+        if (topFrame === "friendly_banter") notes.push("Dampened by Friendly Banter posterior across this chat.");
         if (totalMatchesInMsg > 1) notes.push("Clustered with " + (totalMatchesInMsg - 1) + " other cue" + (totalMatchesInMsg - 1 === 1 ? "" : "s") + " in the same message.");
         return notes.join(" ");
       }
 
-      function buildHighlightedHTML(text, matches, msgIndex, activeAge, activeRegion, activeFrame) {
+      function buildHighlightedHTML(text, matches, msgIndex, topAge, topFrame) {
         let html = "", cursor = 0;
         for (let i = 0; i < matches.length; i++) {
           const m = matches[i];
@@ -2598,7 +2675,7 @@
             displayPhrase: "\"" + m.matchedText + "\"",
             reason: CATEGORIES[m.cat].reason,
             psych: subInfo.psych,
-            tech: buildPhraseTechnical(text, m, matches.length, activeAge, activeRegion, activeFrame)
+            tech: buildPhraseTechnical(text, m, matches.length, topAge, topFrame)
           });
           html += '<mark class="flag cat-' + m.cat + '" data-flag-id="' + flagId + '" data-cat="' + m.cat + '" tabindex="0">' + escapeHTML(text.slice(m.start, m.end)) + "</mark>";
           cursor = m.end;
@@ -2607,22 +2684,28 @@
         return html;
       }
 
-      function getVerdict(totalFlags, score) {
-        if (totalFlags === 0 || score < 1.2) return { label: "Looks Honest", color: "var(--sig-low)", line: "No convincing warning signs of a lie stood out." };
-        if (score < 4.5) return { label: "A Bit Dodgy", color: "var(--sig-mild)", line: "A couple of mild warning signs—worth checking a plain fact before jumping to conclusions." };
-        if (score < 9.5) return { label: "Looks Dodgy", color: "var(--sig-dodgy)", line: "Multiple clustered warning signs suggest they may be dodging or softening the truth." };
-        return { label: "Very Likely a Lie", color: "var(--sig-high)", line: "Strong clusters of oaths, excuses, and question-dodging point heavily toward deception." };
+      function getVerdictFromProb(prob, totalFlags) {
+        if (totalFlags === 0 || prob < 0.26) {
+          return { label: "Looks Honest", color: "var(--sig-low)", line: "No strong warning signs of a lie stood out." };
+        }
+        if (prob < 0.44) {
+          return { label: "A Bit Dodgy", color: "var(--sig-mild)", line: "A few mild signs—worth checking a plain fact before jumping to conclusions." };
+        }
+        if (prob < 0.62) {
+          return { label: "Looks Dodgy", color: "var(--sig-dodgy)", line: "Multiple clustered warning signs suggest they may be dodging or softening the truth." };
+        }
+        return { label: "High Warning Signal", color: "var(--sig-high)", line: "Strong clusters of oaths, excuses, coaching, or question-dodging point heavily toward deception." };
       }
 
-      function buildInnocentAlternative(catCounts, totalBanter, activeAge, activeFrame, factChipsCount) {
-        if (activeFrame === "friendly_banter" || totalBanter >= 2) {
-          return "The closed-loop model spotted strong UK banter/joking cues—exaggerated words or slagging each other off can look defensive out of context.";
+      function buildInnocentAlternative(catCounts, pBanter, topAge, factChipsCount) {
+        if (pBanter >= 0.42) {
+          return "Strong UK banter/joking cues were found across this thread—exaggerated words or slagging each other off can look defensive out of context.";
         }
-        if (catCounts.hedge > 0 && catCounts.truth === 0 && catCounts.deflect === 0) {
+        if (catCounts.hedge > 0 && catCounts.truth === 0 && catCounts.deflect === 0 && catCounts.struct === 0) {
           return "Uncertain words alone do not prove a lie (research shows honest people hedge when tired or genuinely unsure about exact details).";
         }
-        if (activeAge === "under25" && catCounts.truth > 0) {
-          return "Under-25s frequently drop words like 'literally', 'honestly', or 'no cap' just for emphasis in everyday chats.";
+        if (topAge === "under25" && catCounts.truth > 0) {
+          return "Under-25s frequently drop words like 'literally', 'honestly', or 'no cap' just for everyday emphasis.";
         }
         if (factChipsCount >= 3) {
           return "They included several checkable facts (times, places, or names) below—verify one directly rather than guessing.";
@@ -2646,6 +2729,26 @@
         });
         html += "</div>";
         return html;
+      }
+
+      function renderAxisBars(axes) {
+        const rows = [
+          { label: "x₁ Oaths / Boosters (+0.90)", val: axes.x1, protect: false },
+          { label: "x₂ Excuses / Coaching (+1.05)", val: axes.x2, protect: false },
+          { label: "x₃ Distancing (+0.65)", val: axes.x3, protect: false },
+          { label: "x₄ Evasion / TWP (+0.95)", val: axes.x4, protect: false },
+          { label: "x₅ EB Style Shift (+0.45)", val: axes.x5, protect: false },
+          { label: "x₆ Checkable Facts (−0.65)", val: axes.x6, protect: true }
+        ];
+        return rows.map(function (r) {
+          const pct = Math.round(r.val * 100);
+          return (
+            '<div class="prob-row">' +
+              '<div class="prob-row-top"><span>' + escapeHTML(r.label) + "</span><span>" + pct + "%</span></div>" +
+              '<div class="prob-bar-bg"><div class="prob-bar-fill ' + (r.protect ? "protect" : (pct >= 28 ? "winner" : "")) + '" style="width:' + pct + '%"></div></div>' +
+            "</div>"
+          );
+        }).join("");
       }
 
       function applyFilters() {
@@ -2675,8 +2778,7 @@
         const savedKey = profileSelect.value;
         const savedBaseline = (savedKey && savedMap[savedKey]) ? savedMap[savedKey] : null;
 
-        // Run the Closed-Loop Bayesian Engine until convergence
-        const loop = runClosedLoopBayesianAnalysis(
+        const model = runModelSAnalysis(
           activeMsgs,
           state.focusExact ? state.externalBaselinePool : null,
           getAgeSetting(),
@@ -2684,14 +2786,13 @@
           savedBaseline
         );
 
-        // Map converged per-message outputs back to message references
-        const outputByMsg = new Map();
-        loop.outputs.forEach(function (o) { outputByMsg.set(o.msg, o); });
+        const outByMsg = new Map();
+        model.outputs.forEach(function (o) { outByMsg.set(o.msg, o); });
 
         flagRegistry = [];
         messagesContainer.innerHTML = "";
 
-        let totalFlags = 0, maxMsgScore = 0, totalScore = 0, totalBanterHits = 0;
+        let totalFlags = 0;
         const catCounts = { truth: 0, dist: 0, hedge: 0, deflect: 0, struct: 0 };
         const allowIgnoreToggle = state.targetMessages.length > 1 || state.hasSourceFile;
 
@@ -2699,8 +2800,8 @@
           if (msg.ignored) {
             const bar = document.createElement("div");
             bar.className = "msg-card ignored-card";
-            const preview = msg.text.replace(/\s+/g, " ").slice(0, 72) + (msg.text.length > 72 ? "..." : "");
-            const label = msg.autoReason ? "Skipped (" + msg.autoReason + ")" : "Ignored message";
+            const preview = msg.text.replace(/\s+/g, " ").slice(0, 68) + (msg.text.length > 68 ? "..." : "");
+            const label = msg.autoReason ? "Skipped (" + msg.autoReason + ")" : "Ignored";
             const info = document.createElement("div");
             info.className = "ignored-text";
             info.innerHTML = '<span class="ignored-label">' + escapeHTML(label) + ':</span> "' + escapeHTML(preview) + '"';
@@ -2713,17 +2814,13 @@
             return;
           }
 
-          const out = outputByMsg.get(msg);
-          const stats = out ? out.stats : measureTextStats(msg.text);
+          const out = outByMsg.get(msg);
           const matches = out ? out.matches : [];
           const shifts = out ? out.shifts : [];
-          const msgScore = out ? out.msgScore : 0;
+          const msgPct = Math.round((out ? out.prob : 0.10) * 100);
 
-          totalBanterHits += stats.banterCount;
           matches.forEach(function (m) { catCounts[m.cat]++; });
           shifts.forEach(function () { catCounts.struct++; });
-          if (msgScore > maxMsgScore) maxMsgScore = msgScore;
-          totalScore += msgScore;
           totalFlags += matches.length + shifts.length;
 
           const card = document.createElement("div");
@@ -2732,11 +2829,17 @@
           if (msg.sender || msg.time || allowIgnoreToggle) {
             const header = document.createElement("div");
             header.className = "msg-header";
-            const rightLabel = state.focusExact && state.hasSourceFile ? "Checked using chat context" : (msg.time || "");
+            const rightLabel = state.focusExact && state.hasSourceFile ? "With chat context" : (msg.time || "");
+            const probClass = msgPct >= 44 ? "hot" : (msgPct >= 26 ? "warm" : "");
+
             const leftDiv = document.createElement("div");
             leftDiv.className = "msg-header-left";
-            leftDiv.innerHTML = '<span class="msg-sender">' + escapeHTML(msg.sender || "Message " + (idx + 1)) + "</span>" + (rightLabel ? '<span class="msg-time">' + escapeHTML(rightLabel) + "</span>" : "");
+            leftDiv.innerHTML =
+              '<span class="msg-sender">' + escapeHTML(msg.sender || "Message " + (idx + 1)) + "</span>" +
+              (rightLabel ? '<span class="msg-time">' + escapeHTML(rightLabel) + "</span>" : "") +
+              '<span class="msg-prob-badge ' + probClass + '">' + msgPct + "%</span>";
             header.appendChild(leftDiv);
+
             if (allowIgnoreToggle) {
               const ignoreBtn = document.createElement("button");
               ignoreBtn.type = "button"; ignoreBtn.className = "msg-toggle-btn";
@@ -2748,7 +2851,7 @@
 
           const body = document.createElement("div");
           body.className = "msg-body";
-          body.innerHTML = buildHighlightedHTML(msg.text, matches, idx, loop.activeAge, loop.activeRegion, loop.activeFrame);
+          body.innerHTML = buildHighlightedHTML(msg.text, matches, idx, model.topAge, model.topFrame);
           card.appendChild(body);
 
           if (shifts.length > 0) {
@@ -2772,57 +2875,48 @@
           messagesContainer.appendChild(card);
         });
 
-        let effectiveScore = activeMsgs.length >= 4 ? maxMsgScore + (totalScore - maxMsgScore) * 0.28 : totalScore;
-        if (catCounts.truth === 0 && catCounts.deflect === 0 && catCounts.struct === 0 && catCounts.dist === 0) {
-          effectiveScore = Math.min(effectiveScore, 3.2);
-        }
-
-        const verdict = getVerdict(totalFlags, effectiveScore);
+        const verdict = getVerdictFromProb(model.threadProb, totalFlags);
         signalDot.style.backgroundColor = verdict.color;
         signalLabel.textContent = verdict.label;
+        signalPctPill.textContent = Math.round(model.threadProb * 100) + "% signal";
         summaryVerdictLine.textContent = activeMsgs.length === 0
           ? "All messages are currently ignored or skipped. Tap Include or Undo below."
           : verdict.line;
-        summaryCounts.textContent = totalFlags + " warning sign" + (totalFlags === 1 ? "" : "s") + " found";
+        summaryCounts.textContent = totalFlags + " warning sign" + (totalFlags === 1 ? "" : "s");
 
-        const agePct = Math.round((loop.ageProbs[loop.activeAge] || 0) * 100);
-        const regPct = Math.round((loop.regProbs[loop.activeRegion] || 0) * 100);
-        const framePct = Math.round((loop.frameProbs[loop.activeFrame] || 0) * 100);
+        const agePct = Math.round((model.ageProbs[model.topAge] || 0) * 100);
+        const regPct = Math.round((model.regProbs[model.topReg] || 0) * 100);
+        const framePct = Math.round((model.frameProbs[model.topFrame] || 0) * 100);
 
-        const inferredLine =
-          (getAgeSetting() === "auto" ? "Inferred: " : "Locked: ") +
-          AGE_LABELS[loop.activeAge] + " (" + agePct + "%) · " +
-          REGION_LABELS[loop.activeRegion] + " (" + regPct + "%) · " +
-          FRAME_LABELS[loop.activeFrame] + " (" + framePct + "%)" +
-          (savedKey ? " · Saved style: " + savedKey : "");
+        const parts = [];
+        if (state.filterTagText) parts.push(state.filterTagText);
+        if (state.mergedOverlapCount > 0) {
+          parts.push("Merged " + state.mergedOverlapCount + " overlapping bubble" + (state.mergedOverlapCount === 1 ? "" : "s"));
+        }
+        parts.push(AGE_LABELS[model.topAge] + " (" + agePct + "%) · " + REGION_LABELS[model.topReg] + " (" + regPct + "%) · " + FRAME_LABELS[model.topFrame] + " (" + framePct + "%)");
+        if (savedKey) parts.push("Saved style: " + savedKey);
 
-        summaryFilterTag.textContent = (state.filterTagText ? state.filterTagText + " — " : "") + inferredLine;
+        summaryFilterTag.textContent = parts.join(" — ");
         summaryFilterTag.classList.add("visible");
 
-        // Populate Collapsible Closed-Loop Bayesian Panel
-        const rippleCount = loop.trace.filter(function (t) { return t.type === "ripple"; }).length;
-        bayesSummaryTitle.textContent = rippleCount > 0
-          ? "How it worked this out (" + rippleCount + " ripple-back" + (rippleCount === 1 ? "" : "s") + " applied)"
-          : "How it worked this out (Bayesian Closed-Loop)";
-        bayesPassBadge.textContent = "Converged · " + loop.passesUsed + " pass" + (loop.passesUsed === 1 ? "" : "es");
-
+        // Populate Model S Panel
+        bayesSummaryTitle.textContent = "How Model S worked this out (" + FRAME_LABELS[model.topFrame] + ")";
         probGrid.innerHTML =
-          renderProbCard("Age / Style", loop.ageProbs, AGE_LABELS, loop.activeAge) +
-          renderProbCard("UK Region", loop.regProbs, REGION_LABELS, loop.activeRegion) +
-          renderProbCard("Active Avenue", loop.frameProbs, FRAME_LABELS, loop.activeFrame);
+          renderProbCard("Age / Style", model.ageProbs, AGE_LABELS, model.topAge) +
+          renderProbCard("UK Region", model.regProbs, REGION_LABELS, model.topReg) +
+          renderProbCard("Chat Frame", model.frameProbs, FRAME_LABELS, model.topFrame);
 
-        traceList.innerHTML = "";
-        loop.trace.forEach(function (step) {
-          const li = document.createElement("li");
-          li.className = step.type === "ripple" ? "trace-ripple" : "trace-lock";
-          li.textContent = step.text;
-          traceList.appendChild(li);
-        });
+        axisGrid.innerHTML = model.peakOutput
+          ? renderAxisBars(model.peakOutput.axes)
+          : '<div style="color:var(--text-muted)">No active messages scored.</div>';
 
-        if ((loop.activeFrame === "friendly_banter" || totalBanterHits >= 1) && activeMsgs.length > 0) {
-          banterNotice.textContent = loop.activeFrame === "friendly_banter"
-            ? "Closed-loop engine switched to Friendly Banter mode — scores softened across the thread to prevent false alarms."
-            : "Friendly UK banter / joking cues spotted (" + totalBanterHits + ") — score softened.";
+        ebStatsNote.textContent = model.baseline
+          ? "Empirical-Bayes baseline (k=3, ±3σ Winsorized, n=" + model.baseline.n + "): avg length " + model.baseline.ebWordMean.toFixed(1) + " ± " + model.baseline.ebWordSd.toFixed(1) + " words · 1st-person rate " + Math.round(model.baseline.ebFpMean * 100) + "%."
+          : "Single-message mode: using UK chat population priors (μ₀=16w, p₀=10%, short-text damper active).";
+
+        const pBanter = model.frameProbs.friendly_banter || 0;
+        if (pBanter >= 0.42 && activeMsgs.length > 0) {
+          banterNotice.textContent = "Friendly Banter detected (" + Math.round(pBanter * 100) + "%) — Model S smoothly softened scores across the whole thread.";
           banterNotice.classList.add("visible");
         } else {
           banterNotice.classList.remove("visible");
@@ -2847,7 +2941,7 @@
         }
 
         if (totalFlags > 0 && activeMsgs.length > 0) {
-          innocentText.textContent = buildInnocentAlternative(catCounts, totalBanterHits, loop.activeAge, loop.activeFrame, factChips.length);
+          innocentText.textContent = buildInnocentAlternative(catCounts, pBanter, model.topAge, factChips.length);
           innocentBox.classList.add("visible");
         } else {
           innocentBox.classList.remove("visible");
@@ -2896,13 +2990,13 @@
         const hasShots = screenshots.length > 0, hasTxt = Boolean(importedTxtChat);
 
         if (!boxText && !hasShots && !hasTxt) {
-          showError("Please add a screenshot, import a WhatsApp .txt chat, or paste a message first.");
+          showError("Add screenshots, import a WhatsApp .txt chat, or paste a message first.");
           resultsSection.classList.remove("visible");
           return;
         }
 
         const chatApp = getChatApp(), targetSide = getTargetSide(), mediaMode = getMediaMode();
-        let allContextTurns = [], targetContextTurns = [], sourceTag = "";
+        let allContextTurns = [], targetContextTurns = [], sourceTag = "", mergedOverlapCount = 0;
 
         if (hasTxt) {
           const chosenSpeaker = txtSpeakerSelect.value;
@@ -2917,18 +3011,20 @@
           scanBtn.disabled = false;
           if (!ok && !boxText) { resultsSection.classList.remove("visible"); return; }
           if (ok) {
-            allContextTurns = buildScreenshotBubbles(chatApp, targetSide, mediaMode);
+            const built = buildScreenshotBubbles(chatApp, targetSide, mediaMode);
+            allContextTurns = built.bubbles;
+            mergedOverlapCount = built.mergedCount;
             targetContextTurns = allContextTurns.filter(function (b) { return b.isTarget; });
           }
           if (ok && allContextTurns.length === 0 && !boxText) {
-            showError("Could not find readable chat text in the screenshots. Try a clearer image or import a WhatsApp .txt export.");
+            showError("Could not find readable chat text in the screenshots. Try a clearer image or WhatsApp .txt export.");
             resultsSection.classList.remove("visible"); return;
           }
           if (ok && targetContextTurns.length === 0 && !boxText) {
-            showError("No messages found on the " + targetSide + " bubble side. Switch the bubble side above and check again.");
+            showError("No messages found on the " + targetSide + " bubble side. Switch Left/Right above and check again.");
             resultsSection.classList.remove("visible"); return;
           }
-          sourceTag = (chatApp === "whatsapp" ? "WhatsApp" : "SMS") + " · " + (targetSide === "left" ? "Left bubbles" : "Right bubbles");
+          sourceTag = (chatApp === "whatsapp" ? "WhatsApp" : "SMS") + " · " + (targetSide === "left" ? "Left" : "Right");
         }
 
         const hasSourceFile = hasTxt || hasShots;
@@ -2938,7 +3034,12 @@
         if (hasSourceFile && mode === "exact" && boxText) {
           focusExact = true;
           const parsedExact = parseMessages(boxText, "Exact Message");
-          externalBaselinePool = targetContextTurns.filter(function (b) { return !detectStoryOrPastedText(b.text, b.hadReadMore); });
+          let prevWasStory = false;
+          externalBaselinePool = targetContextTurns.filter(function (b) {
+            const r = detectStoryOrPastedText(b.text, b.hadReadMore, prevWasStory);
+            prevWasStory = Boolean(r);
+            return !r;
+          });
           let lastOtherQuestion = null;
           for (let i = allContextTurns.length - 1; i >= 0; i--) {
             if (!allContextTurns[i].isTarget) {
@@ -2950,22 +3051,30 @@
             return { sender: m.sender, time: m.time, tsMs: m.tsMs, text: m.text, prevContext: idx === 0 ? lastOtherQuestion : parsedExact[idx - 1], ignored: false, autoReason: null };
           });
         } else if (hasSourceFile && mode === "all") {
+          // Strict isolation: Full-Chat mode checks ONLY the chat's target speaker bubbles (never leaks Box 2 in)
+          let prevWasStory = false;
           allContextTurns.forEach(function (b, idx) {
             if (b.isTarget) {
-              const storyReason = detectStoryOrPastedText(b.text, b.hadReadMore);
-              targetMessages.push({ sender: b.sender, time: b.time, tsMs: b.tsMs, text: b.text, prevContext: idx > 0 ? allContextTurns[idx - 1] : null, ignored: Boolean(storyReason), autoReason: storyReason });
+              const storyReason = detectStoryOrPastedText(b.text, b.hadReadMore, prevWasStory);
+              prevWasStory = Boolean(storyReason);
+              targetMessages.push({
+                sender: b.sender, time: b.time, tsMs: b.tsMs, text: b.text,
+                prevContext: idx > 0 ? allContextTurns[idx - 1] : null,
+                ignored: Boolean(storyReason), autoReason: storyReason
+              });
             }
           });
-          if (boxText) {
-            parseMessages(boxText, "Exact Message").forEach(function (m) {
-              targetMessages.push({ sender: m.sender, time: m.time, tsMs: m.tsMs, text: m.text, prevContext: allContextTurns.length ? allContextTurns[allContextTurns.length - 1] : null, ignored: false, autoReason: null });
-            });
-          }
         } else {
           const parsedOnly = parseMessages(boxText, "");
+          let prevWasStory = false;
           targetMessages = parsedOnly.map(function (m, idx) {
-            const storyReason = parsedOnly.length > 1 ? detectStoryOrPastedText(m.text, false) : null;
-            return { sender: m.sender, time: m.time, tsMs: m.tsMs, text: m.text, prevContext: idx > 0 ? parsedOnly[idx - 1] : null, ignored: Boolean(storyReason), autoReason: storyReason };
+            const storyReason = parsedOnly.length > 1 ? detectStoryOrPastedText(m.text, false, prevWasStory) : null;
+            prevWasStory = Boolean(storyReason);
+            return {
+              sender: m.sender, time: m.time, tsMs: m.tsMs, text: m.text,
+              prevContext: idx > 0 ? parsedOnly[idx - 1] : null,
+              ignored: Boolean(storyReason), autoReason: storyReason
+            };
           });
         }
 
@@ -2976,7 +3085,8 @@
           externalBaselinePool: externalBaselinePool,
           focusExact: focusExact,
           hasSourceFile: hasSourceFile,
-          filterTagText: sourceTag
+          filterTagText: sourceTag,
+          mergedOverlapCount: mergedOverlapCount
         };
         renderAnalysisFromState();
       }
